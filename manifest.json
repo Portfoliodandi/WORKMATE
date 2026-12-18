@@ -1,0 +1,16 @@
+{
+  "name": "Kerja, Dan! — Personal Work Assistant",
+  "short_name": "Kerja,Dan!",
+  "description": "Asisten kerja pribadi: task, kalender, pengingat suara, statistik, dan asisten suara.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F0E0E",
+  "theme_color": "#FE2E4B",
+  "lang": "id",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

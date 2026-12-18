@@ -2,6 +2,13 @@
 <html lang="id"><head><meta charset="utf-8">
 <title>Kerja, Dan! — Personal Work Assistant</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FE2E4B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
 <style>
 :root{
   --bg:#0F0E0E;--bg2:#161316;--acc:#FE2E4B;--acc2:#FF8A9A;--on:#FFFFFF;
@@ -272,7 +279,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 .pg{animation:pgIn var(--dur) var(--ease) both;will-change:transform,opacity,filter}
 @keyframes pgIn{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 
-/* ===== FLOATING DOT NAV (absolute di dalam #nav) ===== */
+/* ===== FLOATING DOT NAV ===== */
 .fab-dot{
   display:none;
   position:absolute;
@@ -284,11 +291,11 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
     linear-gradient(160deg,var(--acc),color-mix(in srgb,var(--acc) 62%,#000));
   color:#fff;
   place-items:center;
-  font-size:21px;
-    box-shadow:
-    0 10px 22px color-mix(in srgb,var(--acc) 70%,transparent),
-    0 0 0 7px rgba(15,14,14,.60),
-    0 0 30px color-mix(in srgb,var(--acc) 60%,transparent),
+  font-size:24px;
+  box-shadow:
+    0 12px 26px color-mix(in srgb,var(--acc) 75%,transparent),
+    0 0 0 7px rgba(15,14,14,.85),
+    0 0 26px color-mix(in srgb,var(--acc) 65%,transparent),
     inset 0 2px 0 rgba(255,255,255,.55);
   pointer-events:none;
   transform:translate(-50%,-50%);
@@ -299,7 +306,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
     opacity .2s ease;
   will-change:left,top;
 }
-.fab-dot b{display:grid;place-items:center;font-size:21px;line-height:1}
+.fab-dot b{display:grid;place-items:center;font-size:24px;line-height:1}
 
 @media(max-width:760px){
   #app{flex-direction:column!important;padding:6px 6px 104px 6px!important;gap:6px!important;height:100dvh!important;max-width:100vw!important;overflow:hidden!important}
@@ -434,6 +441,22 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
   .lamp,.lamp-glow{transform:none!important}
   .lamp-glow.on{width:80vmin;height:80vmin}
 }
+
+/* Tombol install PWA */
+#installBtn{
+  position:fixed;
+  left:50%;transform:translateX(-50%);
+  bottom:calc(96px + env(safe-area-inset-bottom,0px));
+  z-index:55;
+  display:none;
+  align-items:center;gap:8px;
+  padding:10px 16px;border-radius:999px;
+  background:var(--acc);color:#fff;font-weight:700;font-size:13px;
+  box-shadow:0 10px 26px rgba(254,46,75,.55);
+  animation:pop .4s var(--ease-back);
+}
+#installBtn.show{display:flex}
+@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
 </style></head>
 <body>
 
@@ -494,6 +517,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 </header>
 <main id="main"></main></div></div>
 <button id="fab" onclick="micGo()" aria-label="Bicara dengan Workmate">🎙</button>
+<button id="installBtn" onclick="doInstall()">⬇ Install App</button>
 <div id="np" class="glass" hidden></div>
 <div id="toasts" aria-live="polite"></div>
 <dialog id="dlg"><h3 id="dt">Task</h3><div class="fm">
@@ -518,6 +542,33 @@ let S,Q='',F='all',CM=new Date(),pend=null;
 const CH_KEY='workmate_chat',USER_KEY='workmate_user';
 let CH=JSON.parse(localStorage.getItem(CH_KEY)||'null')||[{u:0,t:'Halo! Saya Asisten kamu sob. Tanyakan pekerjaan hari ini, atau katakan: "Tambahkan task laporan marketing besok jam 10 pagi".'}];
 CM.setDate(1);
+
+/* ===== PWA INSTALL ===== */
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  const b=$('#installBtn');if(b)b.classList.add('show');
+});
+window.addEventListener('appinstalled',()=>{
+  const b=$('#installBtn');if(b)b.classList.remove('show');
+  deferredPrompt=null;
+  toast('Aplikasi berhasil di-install ke home screen');
+});
+function doInstall(){
+  if(!deferredPrompt){toast('Gunakan menu browser → Add to Home Screen');return}
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(c=>{
+    if(c.outcome==='accepted')toast('Installing…');
+    deferredPrompt=null;
+    const b=$('#installBtn');if(b)b.classList.remove('show');
+  });
+}
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
 
 /* ===== LAMP + CORD ===== */
 function setLamp(on){
@@ -645,17 +696,12 @@ return `<div class="glass p sec"><h3>Profil</h3><div class="fm"><label>Nama<inpu
 function render(opts){
   opts=opts||{};
   const r=document.documentElement;r.dataset.theme=S.theme;r.dataset.glass=S.glass?'on':'off';
-
-  // Bangun ulang nav cuma kalau belum ada / diminta / view tak valid
   if(!$('#nav').childElementCount||opts.rebuildNav){
     $('#nav').innerHTML=NAV.map(([k,n,i])=>`<button class="${S.view==k?'on':''}" onclick="go('${k}',event)" data-v="${k}"><b>${IC[k]}</b><span>${n}</span></button>`).join('')+`<div class="fab-dot" id="fabDot"></div>`;
   }else{
-    // Cuma update class .on tanpa rebuild
     document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
-    // Pastiin dot masih ada
     if(!$('#fabDot'))$('#nav').insertAdjacentHTML('beforeend','<div class="fab-dot" id="fabDot"></div>');
   }
-
   $('aside').classList.toggle('c',S.col);
   $('#av').textContent=(S.name||'?').trim().charAt(0).toUpperCase();
   $('#av').title=S.name;
@@ -667,7 +713,6 @@ function render(opts){
   moveDot();
 }
 
-/* ===== RIPPLE + TRANSISI + DOT ===== */
 function ripple(e,el){
   const r=el.getBoundingClientRect(),s=Math.max(r.width,r.height)*1.8;
   const d=document.createElement('span');
@@ -692,11 +737,9 @@ function moveDot(){
   if(!r.width||!nr.width||!icon){_dotTries++;if(_dotTries<20)setTimeout(moveDot,60);return}
   _dotTries=0;
   const nx=(r.left-nr.left+r.width/2)+'px';
-  const ny=(r.top-nr.top-8)+'px';
-  // Set posisi & ikon — transisi CSS yang bikin geser halus
+  const ny=(r.top-nr.top-12)+'px';
   dot.innerHTML=`<b>${icon.innerHTML}</b>`;
-  dot.style.left=nx;
-  dot.style.top=ny;
+  dot.style.left=nx;dot.style.top=ny;
   if(!dot.style.opacity||dot.style.opacity==='0'){
     requestAnimationFrame(()=>{dot.style.opacity='1'});
   }
@@ -707,10 +750,8 @@ function go(v,ev){
   const btn=ev&&ev.currentTarget;
   if(btn&&window.matchMedia('(max-width:760px)').matches&&ev){ripple(ev,btn)}
   S.view=v;save();
-  // Update dot langsung — animasi geser mulai dari posisi lama ke baru
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
   requestAnimationFrame(moveDot);
-  // Transisi konten
   const main=$('#main');
   main.style.transition='opacity 180ms ease, transform 180ms ease';
   main.style.opacity='0';main.style.transform='translateY(6px)';
