@@ -276,6 +276,28 @@ return{title:t,desc:'Dibuat oleh AI Assistant',pri:'med',due:iso(d),cat:/meeting
 function ask(q,v){q=(q||'').trim();if(!q)return;say(1,q);const l=q.toLowerCase(),T=S.tasks,open=T.filter(t=>t.status!='done'),list=a=>a.map(t=>`• ${t.title} (${fd(t.due)})`).join('\n');let a;
 if(pend){if(/^(ya|iya|ok|oke|yes|lanjut|boleh)/.test(l)){S.tasks.push({...pend,id:S.id++});save();a=`Task "${pend.title}" sudah dibuat untuk ${fd(pend.due)}.`}else a='Baik, dibatalkan. Tidak ada data yang diubah.';pend=null}
 else if(/belum selesai|pending/.test(l))a=open.length?`Ada ${open.length} pekerjaan belum selesai:\n${list(open.sort(byDue))}`:'Semua pekerjaan sudah selesai. Kerja bagus!';
+else if(/minggu ini/.test(l) && /(jadwal|kerja|agenda|task|tugas)/.test(l)){
+  const nowD=now(), start=new Date(nowD), end=new Date(nowD);
+  start.setDate(nowD.getDate()-nowD.getDay()); // Minggu
+  end.setDate(start.getDate()+6); // Sabtu
+  const td=T.filter(t=>t.due&&new Date(t.due)>=start&&new Date(t.due)<=new Date(end.setHours(23,59,59))).sort(byDue);
+  a=td.length?`Jadwal minggu ini:\n${list(td)}`:'Tidak ada jadwal minggu ini.';
+}
+else if(/minggu depan/.test(l)){
+  const nowD=now(), start=new Date(nowD), end=new Date(nowD);
+  start.setDate(nowD.getDate()+(7-nowD.getDay())); // Senin minggu depan (kalau minggu mulai senin) atau Minggu depan
+  start.setDate(nowD.getDate()+(7-nowD.getDay()%7));
+  end.setDate(start.getDate()+6);
+  const td=T.filter(t=>t.due&&new Date(t.due)>=start&&new Date(t.due)<=new Date(end.setHours(23,59,59))).sort(byDue);
+  a=td.length?`Jadwal minggu depan:\n${list(td)}`:'Tidak ada jadwal minggu depan.';
+}
+else if(/(\d+)\s*minggu\s*(ke\s*depan|kedepan)/.test(l)){
+  const n=+l.match(/(\d+)\s*minggu/)[1]||1;
+  const nowD=now(), end=new Date(nowD);
+  end.setDate(nowD.getDate()+n*7);
+  const td=T.filter(t=>t.due&&new Date(t.due)>=nowD&&new Date(t.due)<=new Date(end.setHours(23,59,59))).sort(byDue);
+  a=td.length?`Jadwal ${n} minggu ke depan:\n${list(td)}`:`Tidak ada jadwal dalam ${n} minggu ke depan.`;
+}
 else if(/minggu ini/.test(l)){const w=wk()[0].reduce((s,x)=>s+x,0);a=`Anda menyelesaikan ${w} pekerjaan dalam 7 hari terakhir.`}
 else if(/mendesak|prioritas|urgent/.test(l)){const u=open.filter(t=>t.due).sort((x,y)=>(x.pri=='high'?0:1)-(y.pri=='high'?0:1)||byDue(x,y))[0];a=u?`Yang paling mendesak: "${u.title}", prioritas ${PL[u.pri]}, deadline ${fd(u.due)}. Kerjakan ini lebih dulu.`:'Tidak ada task yang mendesak.'}
 else if(/(tambah|buat|jadwalkan|ingatkan)/.test(l)){pend=parse(q);a=`Saya akan membuat "${pend.title}" pada ${fd(pend.due)}. Lanjutkan? (ya/tidak)`}
