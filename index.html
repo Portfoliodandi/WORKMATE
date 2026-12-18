@@ -279,6 +279,28 @@ else if(/belum selesai|pending/.test(l))a=open.length?`Ada ${open.length} pekerj
 else if(/minggu ini/.test(l)){const w=wk()[0].reduce((s,x)=>s+x,0);a=`Anda menyelesaikan ${w} pekerjaan dalam 7 hari terakhir.`}
 else if(/mendesak|prioritas|urgent/.test(l)){const u=open.filter(t=>t.due).sort((x,y)=>(x.pri=='high'?0:1)-(y.pri=='high'?0:1)||byDue(x,y))[0];a=u?`Yang paling mendesak: "${u.title}", prioritas ${PL[u.pri]}, deadline ${fd(u.due)}. Kerjakan ini lebih dulu.`:'Tidak ada task yang mendesak.'}
 else if(/(tambah|buat|jadwalkan|ingatkan)/.test(l)){pend=parse(q);a=`Saya akan membuat "${pend.title}" pada ${fd(pend.due)}. Lanjutkan? (ya/tidak)`}
+else if(/tanggal\s*(\d{1,2})|tgl\s*(\d{1,2})|(\d{1,2})\s*(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)/i.test(l)){
+  const bln={januari:1,februari:2,maret:3,april:4,mei:5,juni:6,juli:7,agustus:8,september:9,oktober:10,november:11,desember:12};
+  let d=null;
+  const m1=l.match(/(?:tanggal|tgl)\s*(\d{1,2})/i);
+  const m2=l.match(/(\d{1,2})\s*(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)/i);
+  if(m1){
+    const day=+m1[1], nowD=new Date();
+    d=new Date(nowD.getFullYear(), nowD.getMonth(), day);
+    if(d.getDate()!==day) d=null;
+  } else if(m2){
+    const day=+m2[1], mon=bln[m2[2].toLowerCase()], nowD=new Date();
+    d=new Date(nowD.getFullYear(), mon-1, day);
+    if(d.getDate()!==day) d=null;
+  }
+  if(d){
+    const k=ymd(d), td=T.filter(t=>t.due&&t.due.slice(0,10)==k).sort(byDue);
+    const label=d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+    a=td.length?`Pekerjaan pada ${label}:\n${list(td)}`:`Tidak ada pekerjaan pada ${label}.`;
+  } else {
+    a='Tanggal yang kamu sebut tidak valid.';
+  }
+}
 else if(/hari ini|jadwal/.test(l)){const td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(now())).sort(byDue);a=td.length?`Pekerjaan hari ini:\n${list(td)}`:'Tidak ada pekerjaan hari ini.'}
 else a='Saya bisa membacakan pekerjaan hari ini, menampilkan task belum selesai, mencari yang paling mendesak, atau membuat task dan reminder baru.';
 say(0,a);if(v||S.aiv)speak(a.replace(/\n•/g,'. '))}
