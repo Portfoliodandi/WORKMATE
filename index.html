@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>WORKMATE — Personal Work Assistant</title>
-<meta name="claude:search" content="Aplikasi asisten kerja pribadi dengan daftar tugas, kalender, pengingat suara, catatan, statistik produktivitas, dan asisten suara berbahasa Indonesia. Tampil sebagai dashboard SaaS gelap dengan efek kaca dan enam tema warna. Mirip Todoist atau Notion dengan asisten suara.">
+<meta name="claude:search" content="Aplikasi asisten kerja pribadi dengan daftar tugas, kalender, pengingat suara, statistik produktivitas, dan asisten suara berbahasa Indonesia.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -13,11 +13,15 @@ html[data-theme=ocean]{--bg:#0a2a33;--bg2:#0f4050;--acc:#22d3ee;--acc2:#9dd8ff;-
 html[data-theme=light]{--bg:#eef1f8;--bg2:#fff;--acc:#2f5bea;--acc2:#5b7cff;--tx:#151b33;--mu:#667091;--pn:rgba(255,255,255,.72);--ln:rgba(20,30,70,.12);--sh:0 8px 28px rgba(40,60,120,.14);--g1:rgba(255,255,255,.85);--g2:rgba(255,255,255,.4);--ed:#fff}
 html[data-theme=emerald]{--bg:#0c2a20;--bg2:#12402f;--acc:#10b981;--acc2:#a7f3d0;--tx:#eafff6;--mu:#8cc4ad;--on:#03241a}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;height:100%;font:14px/1.45 'Instrument Sans',system-ui,sans-serif;color:var(--tx);background:radial-gradient(800px 500px at 90% -10%,color-mix(in srgb,var(--acc) 30%,transparent),transparent),radial-gradient(600px 400px at -5% 100%,color-mix(in srgb,var(--acc) 14%,transparent),transparent),var(--bg);transition:background .4s}
+body{margin:0;height:100%;font:14px/1.45 'Instrument Sans',system-ui,sans-serif;color:var(--tx);background:radial-gradient(800px 500px at 90% -10%,color-mix(in srgb,var(--acc) 30%,transparent),transparent),radial-gradient(600px 400px at -5% 100%,color-mix(in srgb,var(--acc) 14%,transparent),transparent),var(--bg);transition:background .4s;overflow-x:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
-.glass{background:linear-gradient(135deg,var(--g1),var(--g2));border:1px solid var(--ed);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border-radius:24px;box-shadow:var(--sh),inset 0 1px 0 var(--ed)}body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:-1;animation:dr 20s infinite alternate}body::before{width:46vmax;height:46vmax;left:-12vmax;top:35%;background:var(--acc);opacity:.4}body::after{width:40vmax;height:40vmax;right:-8vmax;top:-12vmax;background:var(--acc2);opacity:.25}@keyframes dr{to{transform:translate(7vmax,-5vmax)}}
+.glass{background:linear-gradient(135deg,var(--g1),var(--g2));border:1px solid var(--ed);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border-radius:24px;box-shadow:var(--sh),inset 0 1px 0 var(--ed)}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:-1;animation:dr 20s infinite alternate;pointer-events:none}
+body::before{width:46vmax;height:46vmax;left:-12vmax;top:35%;background:var(--acc);opacity:.4}
+body::after{width:40vmax;height:40vmax;right:-8vmax;top:-12vmax;background:var(--acc2);opacity:.25}
+@keyframes dr{to{transform:translate(7vmax,-5vmax)}}
 html[data-glass=off] .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2)}
 #app{display:flex;height:100%;gap:14px;padding:14px}
 aside{width:224px;flex:none;display:flex;flex-direction:column;padding:14px 10px;transition:width .25s}
@@ -94,18 +98,12 @@ dialog::backdrop{background:rgba(0,0,0,.5);backdrop-filter:blur(4px)}
 @keyframes sl{from{transform:translateX(120%)}}
 #np{position:absolute;top:56px;right:10px;width:min(340px,92vw);max-height:60vh;overflow:auto;padding:12px;z-index:50;background:var(--bg2)}
 .sec{margin-bottom:14px}.sec h3{margin-bottom:12px}.tg{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
-@media(max-width:760px){
-#app{flex-direction:column-reverse;padding:8px;gap:8px}
-aside{width:auto!important;flex-direction:row;padding:4px;position:sticky;bottom:0;z-index:20}.lg,.cl{display:none}
-#nav{flex-direction:row;overflow-x:auto}#nav button{flex-direction:column;gap:0;padding:6px 10px;font-size:10px}
-aside span{display:block!important;white-space:nowrap}
-#fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}h1{font-size:21px}.dc{min-height:60px}}
 
 /* ===== revisi tampilan ===== */
 :root{--bg:#0b1222;--bg2:#141d36;--acc:#f5b942;--acc2:#ffd98a;--on:#1b1404;--tx:#f1f3fa;--mu:#9ca7c6;--pn:rgba(255,255,255,.09);--ln:rgba(255,255,255,.16);--g1:rgba(255,255,255,.26);--g2:rgba(255,255,255,.06);--ed:rgba(255,255,255,.34);--o1:#2f4bff;--o2:#ff8a3d}
 html[data-theme=graphite]{--o1:#7b8cab;--o2:#3d4a66}html[data-theme=aurora]{--on:#fff;--o1:#8b5cff;--o2:#ff5fa2}html[data-theme=ocean]{--o1:#22d3ee;--o2:#2b6fff}html[data-theme=light]{--o1:#7aa2ff;--o2:#ffb48a}html[data-theme=emerald]{--o1:#10b981;--o2:#d4e86a}
 h1,h3,.lg,.st b{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif}
-body::before,body::after,#app::before{content:"";position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;animation:dr 45s infinite alternate ease-in-out}
+body::before,body::after,#app::before{content:"";position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;animation:dr 45s infinite alternate ease-in-out;pointer-events:none}
 body::before{width:50vmax;height:50vmax;left:-14vmax;top:30%;background:var(--o1);opacity:.75}
 body::after{width:42vmax;height:42vmax;right:-8vmax;top:-12vmax;background:var(--o2);opacity:.6}
 #app::before{width:34vmax;height:34vmax;right:12vmax;bottom:-16vmax;background:var(--o1);opacity:.5}
@@ -130,47 +128,62 @@ input,select,textarea{background:rgba(0,0,0,.14)}html[data-theme=light] input,ht
 body[data-v=ai] #fab{display:none}
 #av{border:0;cursor:pointer;transition:filter .15s}#av:hover{filter:brightness(1.12)}body[data-v=set] #av{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
 .big{display:block;font:600 28px/1.1 'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;margin-bottom:6px}
-@media(max-width:760px){h1{font-size:22px}#np{top:12px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* Banner Hero ala referensi */
-.hero-banner{
-  background:linear-gradient(135deg,#4f6bff,#6b7cff 60%,#7b8cff);
-  border-radius:22px;
-  padding:22px 26px;
-  margin-bottom:16px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  position:relative;
-  overflow:hidden;
-  color:#fff;
-  box-shadow:0 14px 36px rgba(79,107,255,.35);
-  border:1px solid rgba(255,255,255,.25);
-}
-.hero-banner::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(400px 200px at 85% 20%,rgba(255,255,255,.22),transparent 70%);
-  pointer-events:none;
-}
-.hb-txt{position:relative;z-index:1;max-width:60%}
-.hb-txt h2{margin:0 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#fff}
-.hb-txt p{margin:0 0 10px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.92)}
-.hb-txt p b{color:#fff}
-.hb-link{
-  background:none;border:0;padding:0;
-  color:#fff;font-weight:700;font-size:14px;
-  text-decoration:underline;text-underline-offset:4px;
-  cursor:pointer;transition:opacity .2s;
-}
-.hb-link:hover{opacity:.8}
-.hb-art{position:relative;z-index:1;flex:none;display:flex;align-items:center;justify-content:center}
-.hb-art svg{display:block;max-width:100%;height:auto}
-@media(max-width:720px){
-  .hero-banner{flex-direction:column;text-align:left;padding:18px}
-  .hb-txt{max-width:100%}
-  .hb-art svg{width:180px;height:135px}
+/* ===== RESPONSIVE MOBILE ===== */
+@media(max-width:760px){
+  html,body{height:100%;overflow-x:hidden}
+  #app{flex-direction:column-reverse!important;padding:6px!important;gap:6px!important;height:100dvh!important;max-width:100vw!important;overflow:hidden!important}
+  .wrap{flex:1 1 auto!important;min-height:0!important;min-width:0!important;gap:8px!important;width:100%!important;overflow:hidden!important}
+  aside{width:100%!important;max-width:100%!important;min-width:0!important;flex-direction:row!important;padding:4px 6px!important;border-radius:16px!important;position:relative!important;bottom:auto!important;z-index:20!important;overflow:visible!important;box-sizing:border-box!important;flex:none!important}
+  .lg,.cl{display:none!important}
+  #nav{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:1 1 auto!important;gap:2px!important;touch-action:pan-x!important}
+  #nav::-webkit-scrollbar{display:none!important}
+  #nav button{flex:0 0 auto!important;flex-shrink:0!important;flex-direction:column!important;gap:2px!important;padding:6px 8px!important;font-size:9.5px!important;min-width:58px!important;justify-content:center!important;white-space:nowrap!important;box-shadow:none!important;border-radius:10px!important}
+  #nav button.on{box-shadow:inset 0 -2px 0 var(--acc)!important}
+  #nav button b{font-size:15px!important;width:auto!important}
+  aside span{display:block!important;white-space:nowrap!important}
+  header{flex-wrap:wrap!important;gap:6px!important;padding:8px!important;flex:none!important}
+  header input{flex:1 1 100%!important;order:-1!important;width:100%!important;padding:8px 10px!important;font-size:13px!important}
+  header .b{padding:7px 10px!important;font-size:12px!important}
+  header .ic{width:32px!important;height:32px!important}
+  #av{width:32px!important;height:32px!important}
+  #main{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding-right:0!important}
+  .stats{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:8px!important;width:100%!important}
+  .st{border-right:0!important;padding:6px 8px!important;margin:0!important;background:var(--pn)!important;border:1px solid var(--ln)!important;border-radius:10px!important;text-align:center!important}
+  .st b{font-size:22px!important}
+  .hero{padding:4px 2px 12px!important;gap:10px!important}
+  .hero h1{font-size:20px!important}
+  .g3,.g2,.cards,.kan{grid-template-columns:1fr!important;gap:10px!important}
+  .p{padding:12px!important}
+  .glass{border-radius:16px!important}
+  .tb{gap:6px!important}
+  .tb .b,.tb .g{padding:7px 10px!important;font-size:12px!important}
+  .tb select{width:100%!important}
+  .fm{grid-template-columns:1fr!important;gap:8px!important}
+  dialog{width:94vw!important;padding:14px!important;border-radius:16px!important}
+  dialog h3{font-size:15px!important}
+  .cal{gap:2px!important}
+  .dc{min-height:56px!important;padding:2px!important;border-radius:8px!important}
+  .dc b{font-size:11px!important}
+  .ch{font-size:8px!important;padding:0 3px!important;margin-top:1px!important}
+  .chat{height:42vh!important}
+  .m{max-width:92%!important;font-size:13px!important;padding:8px 11px!important}
+  #ci{font-size:13px!important}
+  .tg{padding:4px 0!important;font-size:12.5px!important}
+  .tg button{width:40px!important;height:24px!important}
+  .tg button::after{width:16px!important;height:16px!important}
+  .tg button.on::after{left:20px!important}
+  h1{font-size:21px!important}
+  h3{font-size:13px!important}
+  .big{font-size:22px!important}
+  .row{padding:8px 4px!important;gap:8px!important}
+  .gr b{font-size:13px!important}
+  .tags i{font-size:10px!important;padding:1px 6px!important}
+  .ck{width:22px!important;height:22px!important}
+  #np{left:8px!important;right:8px!important;width:auto!important;top:64px!important}
+  #toasts{left:8px!important;right:8px!important;max-width:unset!important}
+  #fab{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;right:14px!important;width:48px!important;height:48px!important;font-size:19px!important}
+  .gr b,.gr small,.tl b,.tl small{overflow-wrap:anywhere;word-break:break-word}
 }
 </style></head>
 <body>
@@ -203,8 +216,8 @@ body[data-v=ai] #fab{display:none}
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),now=()=>new Date();
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`,ymd=d=>iso(d).slice(0,10);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const NAV=[['dash','Ringkasan','◧'],['tasks','Task saya','☑'],['cal','Kalender','▦'],['rem','Pengingat','◔'],['notes','Catatan','✎'],['proj','Proyek','◫'],['prod','Produktivitas','↗'],['ai','Asisten','✦'],['set','Pengaturan','⚙']];
-const sv=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,IC={dash:sv('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),tasks:sv('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'),cal:sv('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),rem:sv('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),notes:sv('<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/>'),proj:sv('<path d="M3 7h6l2 2h10v10H3z"/>'),prod:sv('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),ai:sv('<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>'),set:sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>')},MIC=sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),BELL=sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>');
+const NAV=[['dash','Ringkasan','◧'],['tasks','Task saya','☑'],['cal','Kalender','▦'],['rem','Pengingat','◔'],['proj','Proyek','◫'],['ai','Asisten','✦'],['set','Pengaturan','⚙']];
+const sv=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,IC={dash:sv('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),tasks:sv('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'),cal:sv('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),rem:sv('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),proj:sv('<path d="M3 7h6l2 2h10v10H3z"/>'),ai:sv('<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>'),set:sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>')},MIC=sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),BELL=sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>');
 const EDIT=sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),XI=sv('<path d="M6 6l12 12M18 6L6 18"/>');const PL={high:'Tinggi',med:'Sedang',low:'Rendah'},SL={todo:'Belum mulai',prog:'Dikerjakan',pend:'Tertunda',done:'Selesai',over:'Terlambat'},PC={high:'#ef4444',med:'#f59e0b',low:'#3b82f6'};
 const TH=[['midnight','Midnight Blue','#5b7cff'],['graphite','Dark Graphite','#8b9bb4'],['aurora','Aurora Purple','#8b7bff'],['ocean','Ocean Breeze','#22d3ee'],['light','Soft Light','#2f5bea'],['emerald','Emerald Pro','#10b981']];
 let S,Q='',F='all',CM=new Date(),pend=null;
@@ -217,8 +230,7 @@ if(!S){const at=(d,h,m=0)=>{const x=new Date();x.setDate(x.getDate()+d);x.setHou
 const T=(id,title,desc,pri,due,cat,status,rem,est,done)=>({id,title,desc,pri,due,cat,status,rem,est,cr:at(-6,9),done:done||null});
 S={mb:true,mbt:'07:00',rate:.95,pitch:1,vn:'',mbd:'',name:'Pengguna',theme:matchMedia('(prefers-color-scheme: light)').matches?'light':'midnight',glass:true,col:false,lang:'id',gender:'f',vol:.8,off:15,rep:0,sound:true,voice:true,browser:false,aiv:false,view:'dash',tv:'list',id:20,nt:[],
 tasks:[T(1,'Finalisasi desain presentasi','Slide untuk review klien','high',at(0,23,30),'Design','prog',30,90),T(2,'Meeting tim Business Development','Bahas target kuartal','med',at(0,23,0),'Meeting','todo',15,45),T(3,'Follow up client','Kirim penawaran revisi','high',at(1,11),'Sales','todo',5,30),T(4,'Laporan marketing mingguan','Ringkas performa kampanye','med',at(1,10),'Marketing','todo',15,60),T(5,'Review proposal vendor','Bandingkan 3 penawaran','low',at(3,13),'Operasional','pend',60,45),
-T(6,'Update roadmap produk','','med',at(-1,15),'Design','done',-1,60,at(-1,15)),T(7,'Rapikan arsip dokumen','','low',at(-2,12),'Operasional','done',-1,30,at(-2,12)),T(8,'Kirim invoice','','high',at(-3,10),'Sales','done',-1,20,at(-3,10)),T(9,'Standup mingguan','','low',at(-3,9),'Meeting','done',-1,15,at(-3,9)),T(10,'Riset kompetitor','','med',at(-5,14),'Marketing','done',-1,90,at(-5,14))],
-notes:[{id:1,t:'Ide: tambah template laporan otomatis untuk tim marketing.',l:'Ide',pin:1}]}}}
+T(6,'Update roadmap produk','','med',at(-1,15),'Design','done',-1,60,at(-1,15)),T(7,'Rapikan arsip dokumen','','low',at(-2,12),'Operasional','done',-1,30,at(-2,12)),T(8,'Kirim invoice','','high',at(-3,10),'Sales','done',-1,20,at(-3,10)),T(9,'Standup mingguan','','low',at(-3,9),'Meeting','done',-1,15,at(-3,9)),T(10,'Riset kompetitor','','med',at(-5,14),'Marketing','done',-1,90,at(-5,14))]}}}
 function save(){try{localStorage.setItem('workmate',JSON.stringify(S))}catch(e){}}
 const find=id=>S.tasks.find(t=>t.id==id),st=t=>t.status!='done'&&t.due&&new Date(t.due)<now()?'over':t.status;
 const cc=t=>{const s=st(t);return s=='done'?'#22c55e':s=='over'?'#ef4444':PC[t.pri]};
@@ -234,49 +246,13 @@ const empty=m=>`<p class="mu">${m}</p>`;
 const V={
 dash(){const{T,dn,pe,rate,score}=sums(),n=now(),H=n.getHours(),g=H<11?'Selamat pagi':H<15?'Selamat siang':H<19?'Selamat sore':'Selamat malam',ov=T.filter(t=>st(t)=='over').length,td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(n)).sort(byDue),
 up=T.filter(t=>t.status!='done'&&t.due&&new Date(t.due)>n).sort(byDue),w=wk();
-const sisa=td.filter(t=>t.status!='done').length;
-return `
-<div class="hero-banner">
-  <div class="hb-txt">
-    <h2>Hello ${esc(S.name)}!</h2>
-    <p>${sisa>0?`Kamu punya <b>${sisa} task baru</b> hari ini! Ada banyak kerjaan hari ini, yuk mulai.`:'Belum ada task baru hari ini. Santai dulu atau tambah task baru.'}</p>
-    <button class="hb-link" onclick="go('tasks')">review it!</button>
-  </div>
-  <div class="hb-art">
-    <svg viewBox="0 0 240 180" width="240" height="180" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="30" y="40" width="70" height="55" rx="6" fill="#1e293b"/>
-      <rect x="35" y="45" width="60" height="45" rx="3" fill="#334155"/>
-      <rect x="58" y="95" width="14" height="18" fill="#475569"/>
-      <rect x="45" y="113" width="40" height="6" rx="3" fill="#475569"/>
-      <path d="M95 55 L115 55" stroke="#cbd5e1" stroke-width="3"/>
-      <line x1="45" y1="126" x2="185" y2="126" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
-      <line x1="60" y1="126" x2="55" y2="168" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-      <line x1="170" y1="126" x2="175" y2="168" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-      <rect x="135" y="85" width="40" height="30" rx="5" fill="#334155"/>
-      <circle cx="120" cy="58" r="20" fill="#fde68a"/>
-      <path d="M100 52 Q120 30 140 52" fill="#1e293b"/>
-      <ellipse cx="120" cy="36" rx="26" ry="6" fill="#475569"/>
-      <rect x="108" y="56" width="8" height="6" rx="3" fill="#1e293b"/>
-      <rect x="124" y="56" width="8" height="6" rx="3" fill="#1e293b"/>
-      <path d="M114 68 Q120 72 126 68" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
-      <path d="M102 78 Q90 95 110 110" stroke="#2563eb" stroke-width="12" stroke-linecap="round"/>
-      <path d="M138 78 Q150 95 130 110" stroke="#2563eb" stroke-width="12" stroke-linecap="round"/>
-      <path d="M145 70 L165 45" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="167" cy="43" r="5" fill="#fde68a"/>
-      <rect x="175" y="35" width="26" height="36" rx="3" fill="#be123c"/>
-      <rect x="178" y="38" width="20" height="22" rx="2" fill="#fb7185"/>
-      <rect x="26" y="145" width="18" height="22" rx="3" fill="#7c3aed"/>
-      <path d="M20 145 Q35 120 50 145 Z" fill="#10b981"/>
-    </svg>
-  </div>
-</div>
-<div class="hero"><div><h1>${g}, ${esc(S.name)}</h1><p style="margin:0 0 6px">${td.length?td.length+' task dijadwalkan hari ini':'Belum ada task hari ini'}${ov?', '+ov+' terlambat':''}. Target hari ini: ${T.filter(t=>t.done&&t.done.slice(0,10)==ymd(n)).length} dari ${S.goal||3} selesai.</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small></div><div class="stats">${stat(td.length,'Task hari ini')}${stat(pe,'Tertunda')}${stat(dn,'Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'Deadline 7 hari')}</div></div>
+return `<div class="hero"><div><h1>${g}, ${esc(S.name)}</h1><p style="margin:0 0 6px">${td.length?td.length+' task dijadwalkan hari ini':'Belum ada task hari ini'}${ov?', '+ov+' terlambat':''}. Target hari ini: ${T.filter(t=>t.done&&t.done.slice(0,10)==ymd(n)).length} dari ${S.goal||3} selesai.</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small></div><div class="stats">${stat(td.length,'Task hari ini')}${stat(pe,'Tertunda')}${stat(dn,'Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'Deadline 7 hari')}</div></div>
 <div class="g3"><div class="glass p"><h3>Penyelesaian task</h3>${ring(rate)}</div><div class="glass p"><h3>Produktivitas 7 hari</h3>${bars(w[0],w[1])}</div><div class="glass p"><h3>Skor produktivitas</h3>${ring(Math.max(0,score))}<div class="pr"><i style="width:${rate}%"></i></div><small>Completed ${dn} dari ${T.length} task, pending ${pe}</small></div></div>
 <div class="g2"><div class="glass p"><h3>Task hari ini</h3>${td.map(row).join('')||empty('Tidak ada task hari ini. Tekan “+ Task” untuk menambah.')}</div><div class="glass p"><h3>Jadwal mendatang</h3><div class="tl">${up.slice(0,6).map(t=>`<div><b>${esc(t.title)}</b><small style="display:block">${fd(t.due)}, ${esc(t.cat)}</small></div>`).join('')||empty('Belum ada jadwal.')}</div></div></div>`},
 tasks(){let T=S.tasks.filter(t=>(F=='all'||st(t)==F)&&(!Q||(t.title+t.desc+t.cat).toLowerCase().includes(Q.toLowerCase()))).sort(byDue);
 const body=S.tv=='kan'?`<div class="kan">${[['todo','Belum mulai'],['prog','Dikerjakan'],['pend','Tertunda'],['done','Selesai']].map(([k,n])=>`<div class="col glass" ondragover="event.preventDefault()" ondrop="dropS(event,'${k}')"><h4>${n} <small>${T.filter(t=>t.status==k).length}</small></h4>${T.filter(t=>t.status==k).map(row).join('')}</div>`).join('')}</div>`:`<div class="${S.tv=='grid'?'cards':''}">${T.map(row).join('')||empty('Tidak ada task yang cocok.')}</div>`;
 return `<div class="tb">${[['list','List'],['grid','Grid'],['kan','Kanban']].map(([k,n])=>`<button class="g ${S.tv==k?'on':''}" onclick="S.tv='${k}';save();render()">${n}</button>`).join('')}<button class="g" onclick="go('cal')">Lihat kalender</button><select style="width:auto" onchange="F=this.value;render()">${['all','todo','prog','pend','done','over'].map(k=>`<option value="${k}" ${F==k?'selected':''}>${k=='all'?'Semua status':SL[k]}</option>`).join('')}</select><button class="b" onclick="openTask()">+ Task baru</button></div>${body}`},
-cal(){const y=CM.getFullYear(),m=CM.getMonth(),f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();let c='<small></small>'.repeat(0)+['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(d=>`<small style="text-align:center">${d}</small>`).join('')+'<div class="dc e"></div>'.repeat(f);
+cal(){const y=CM.getFullYear(),m=CM.getMonth(),f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();let c=['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(d=>`<small style="text-align:center">${d}</small>`).join('')+'<div class="dc e"></div>'.repeat(f);
 for(let d=1;d<=dim;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`,ts=S.tasks.filter(t=>t.due&&t.due.slice(0,10)==k).sort(byDue);
 c+=`<div class="dc ${k==ymd(now())?'td':''}" ondragover="event.preventDefault()" ondrop="dropD(event,'${k}')" onclick="openTask(0,'${k}')"><b>${d}</b>${ts.slice(0,3).map(t=>`<span class="ch" draggable="true" style="--c:${cc(t)}" ondragstart="drag(event,${t.id});event.stopPropagation()" onclick="event.stopPropagation();openTask(${t.id})">${t.due.slice(11)} ${esc(t.title)}</span>`).join('')}${ts.length>3?`<small>+${ts.length-3} lagi</small>`:''}</div>`}
 return `<div class="tb"><button class="g" onclick="CM.setMonth(CM.getMonth()-1);render()">‹</button><h3 style="margin:0">${CM.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</h3><button class="g" onclick="CM.setMonth(CM.getMonth()+1);render()">›</button><small>Klik hari untuk menjadwalkan, seret task untuk memindahkan.</small></div><div class="glass p"><div class="cal">${c}</div></div>`},
@@ -285,14 +261,8 @@ return `${mbUI()}<div class="glass p sec"><h3>Pengingat suara</h3><div class="fm
 <div class="tb" style="margin-top:12px"><button class="b" onclick="speak(S.lang=='id'?'Meeting tim Business Development, 15 menit lagi.':'Hey! You have a meeting with the Business Development team in 15 minutes.');beep()">▶ Preview suara</button><button class="g" onclick="askNotif()">Aktifkan notifikasi browser</button></div>
 <small>Reminder hanya berbunyi saat tab WORKMATE terbuka. Tanpa server push, reminder tidak berjalan ketika browser ditutup. Izin mikrofon dan notifikasi diminta oleh browser.</small></div>
 <div class="glass p"><h3>Reminder terjadwal</h3>${up.map(t=>{const at=t.snz||new Date(t.due)-t.rem*6e4;return `<div class="row"><div class="gr"><b>${esc(t.title)}</b><small>Berbunyi ${fd(at)} ${t.fired?'(sudah berbunyi)':''}</small></div><button class="g" onclick="snooze(${t.id})">Snooze 5 mnt</button></div>`}).join('')||empty('Belum ada reminder aktif.')}</div>`},
-notes(){const N=[...S.notes].sort((a,b)=>b.pin-a.pin||b.id-a.id);
-return `<div class="glass p sec"><textarea id="nt" placeholder="Tulis catatan cepat…"></textarea><div class="tb" style="margin:8px 0 0"><input id="nl" placeholder="Label" style="width:140px"><button class="b" onclick="addNote()">Simpan</button><button class="g" onclick="listen(t=>{$('#nt').value+=(($('#nt').value?' ':'')+t)})">Voice note</button></div></div><div class="cards">${N.map(n=>`<div class="glass p"><div class="tags" style="margin:0 0 6px"><i style="--c:var(--acc2)">${esc(n.l||'Tanpa label')}</i></div><div style="white-space:pre-line">${esc(n.t)}</div><div class="tb" style="margin:10px 0 0"><button class="g ${n.pin?'on':''}" onclick="pinN(${n.id})">${n.pin?'Dipin':'Pin'}</button><button class="g" onclick="n2t(${n.id})">Jadikan task</button><button class="g" onclick="delN(${n.id})">Hapus</button></div></div>`).join('')}</div>`},
 proj(){const g={};S.tasks.forEach(t=>(g[t.cat||'Umum']=g[t.cat||'Umum']||[]).push(t));
 return `<div class="cards">${Object.entries(g).map(([k,a])=>{const d=a.filter(t=>t.status=='done').length,p=Math.round(d/a.length*100);return `<div class="glass p"><h3>${esc(k)}</h3><div class="pr"><i style="width:${p}%"></i></div><small>${d} dari ${a.length} selesai (${p}%)</small>${a.filter(t=>t.status!='done').slice(0,3).map(t=>`<div style="margin-top:6px">• ${esc(t.title)}</div>`).join('')}</div>`}).join('')}</div>`},
-prod(){const{T,dn,pe,ov,rate}=sums(),D=T.filter(t=>t.done&&t.cr),avg=D.length?Math.round(D.reduce((s,t)=>s+(new Date(t.done)-new Date(t.cr)),0)/D.length/36e5):0,dc=[0,0,0,0,0,0,0];T.forEach(t=>t.done&&dc[new Date(t.done).getDay()]++);
-const hn=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],best=dc.indexOf(Math.max(...dc)),w=wk(),tm=new Date(Date.now()+864e5),tmH=T.filter(t=>t.status!='done'&&t.pri=='high'&&t.due&&t.due.slice(0,10)==ymd(tm)).length;
-const ins=[`Anda menyelesaikan ${rate}% dari seluruh task.${rate>=70?' Kemajuan yang bagus!':' Coba selesaikan task kecil dulu.'}`,tmH?`Ada ${tmH} task prioritas tinggi besok. Pertimbangkan menyelesaikannya lebih dulu.`:'Tidak ada task prioritas tinggi besok.',ov?`Ada ${ov} task overdue. Jadwalkan ulang atau selesaikan hari ini.`:'Tidak ada task overdue.'];
-return `<div class="g3" style="margin-top:0">${[[dn,'Task selesai'],[pe,'Task tertunda'],[avg+' jam','Rata-rata waktu selesai'],[hn[best],'Hari paling produktif'],[ov,'Task terlambat']].map(([a,b])=>`<div class="glass p"><b class="big">${a}</b><small>${b}</small></div>`).join('')}</div><div class="g2"><div class="glass p"><h3>Produktivitas 7 hari</h3>${bars(w[0],w[1])}</div><div class="glass p"><h3>Ringkasan</h3>${ins.map(i=>`<div class="row"><span>${i}</span></div>`).join('')}</div></div>`},
 ai(){return `<div class="glass p"><div class="tb"><h3 style="margin:0">Asisten</h3><div class="wf"><i></i><i></i><i></i><i></i><i></i></div><span style="flex:1"></span><button class="g ${S.aiv?'on':''}" onclick="S.aiv=!S.aiv;save();render()">Voice Mode: ${S.aiv?'ON':'OFF'}</button><button class="b" onclick="micGo()">Bicara</button></div><div class="chat" id="chat"></div><div class="tb" style="margin:8px 0 0"><input id="ci" placeholder="Chat Mode: ketik pertanyaan…" onkeydown="if(event.key=='Enter')sendC()"><button class="b" onclick="sendC()">Kirim</button></div><small>Coba: “Apa pekerjaan saya hari ini?”, “Task mana yang paling mendesak?”, “Jadwalkan meeting dengan tim besok pukul 13.00”. Speech-to-text butuh Chrome/Edge/Safari dan izin mikrofon. Perubahan data selalu dikonfirmasi dulu.</small></div>`},
 set(){const sw=(k,l,f)=>`<div class="tg"><span>${l}</span><button role="switch" aria-checked="${!!S[k]}" aria-label="${l}" class="g ${S[k]?'on':''}" onclick="${f||`S.${k}=!S.${k};save();render()`}">${S[k]?'ON':'OFF'}</button></div>`;
 return `<div class="glass p sec"><h3>Profil</h3><div class="fm"><label>Nama<input value="${esc(S.name)}" onchange="S.name=this.value.trim()||'Pengguna';save();render()"></label><label>Target task selesai per hari<input type="number" min="1" max="20" value="${S.goal||3}" onchange="S.goal=Math.max(1,+this.value||3);save()"></label></div><small>Data tersimpan lokal di browser ini (tanpa akun).</small></div>
@@ -302,16 +272,16 @@ return `<div class="glass p sec"><h3>Profil</h3><div class="fm"><label>Nama<inpu
 function render(){const r=document.documentElement;r.dataset.theme=S.theme;r.dataset.glass=S.glass?'on':'off';
 $('#nav').innerHTML=NAV.map(([k,n,i])=>`<button class="${S.view==k?'on':''}" onclick="go('${k}')"><b>${IC[k]}</b><span>${n}</span></button>`).join('');
 $('aside').classList.toggle('c',S.col);$('#av').textContent=(S.name||'?').trim().charAt(0).toUpperCase();$('#av').title=S.name;document.body.dataset.v=S.view;
+if(!V[S.view])S.view='dash';
 $('#main').innerHTML=`<section class="pg">${V[S.view]()}</section>`;
 const u=S.nt.filter(n=>!n.r).length;$('#bd').textContent=u;$('#bd').hidden=!u;if(S.view=='ai')paint()}
-function go(v){S.view=v;save();render()}
+function go(v){if(!V[v])return;S.view=v;save();render()}
 function mode(){if(S.theme=='light'){S.theme=S.prev||'midnight'}else{S.prev=S.theme;S.theme='light'}save();render()}
 function toast(m,a){const d=document.createElement('div');d.className='toast glass';d.innerHTML=`<span>${esc(m)}</span>`+(a?`<button class="b" onclick="${a[1]};this.parentNode.remove()">${a[0]}</button>`:'');$('#toasts').append(d);setTimeout(()=>d.remove(),a?12000:4000)}
 function tog(id){const t=find(id);if(t.status=='done'){t.status='todo';t.done=null}else{t.status='done';t.done=iso(now());S.nt.unshift({t:iso(now()),m:`Task selesai: ${t.title}`,r:0});toast('Selesai: '+t.title)}save();render()}
 function del(id){toast('Hapus task ini?',['Ya, hapus',`rm(${id})`])}function rm(id){S.tasks=S.tasks.filter(t=>t.id!=id);save();render();toast('Task dihapus')}
 function resetAll(){
   S.tasks = [];
-  S.notes = [];
   S.nt = [];
   try{localStorage.removeItem(CH_KEY)}catch(e){}
   CH=[{u:0,t:'Halo! Saya Workmate. Tanyakan pekerjaan hari ini, atau katakan: "Tambahkan task laporan marketing besok jam 10 pagi".'}];
@@ -330,10 +300,7 @@ function saveTask(){const title=$('#f_title').value.trim();if(!title){toast('Isi
 const c=$('#f_remc').value,o={title,desc:$('#f_desc').value,due:$('#f_due').value,pri:$('#f_pri').value,cat:$('#f_cat').value||'Umum',status:$('#f_st').value,est:+$('#f_est').value||0,rem:c!==''?+c:+$('#f_rem').value,fired:0,snz:0},id=dlg.dataset.id;
 if(id){const t=find(id);Object.assign(t,o);t.done=o.status=='done'?(t.done||iso(now())):null}else S.tasks.push({...o,id:S.id++,cr:iso(now()),done:o.status=='done'?iso(now()):null});
 save();dlg.close();render();toast('Task disimpan')}
-function addNote(){const t=$('#nt').value.trim();if(!t)return;S.notes.push({id:S.id++,t,l:$('#nl').value,pin:0});save();render()}
-const pinN=id=>{const n=S.notes.find(n=>n.id==id);n.pin=n.pin?0:1;save();render()},delN=id=>{S.notes=S.notes.filter(n=>n.id!=id);save();render()};
-function n2t(id){const n=S.notes.find(n=>n.id==id);S.tasks.push({id:S.id++,title:n.t.slice(0,60),desc:n.t.length>60?n.t:'',pri:'med',due:ymd(now())+'T17:00',cat:n.l||'Umum',status:'todo',rem:S.off,est:30,cr:iso(now()),done:null});save();toast('Catatan dijadikan task');go('tasks')}
-function imp(){try{const x=JSON.parse($('#im').value);if(!Array.isArray(x.tasks))throw 0;x.notes=x.notes||[];x.nt=x.nt||[];x.view=x.view||'dash';x.id=Math.max(x.id||0,...x.tasks.map(t=>+t.id||0))+1;S={...S,...x};save();render();toast('Data dipulihkan')}catch(e){toast('JSON backup tidak valid')}}
+function imp(){try{const x=JSON.parse($('#im').value);if(!Array.isArray(x.tasks))throw 0;x.nt=x.nt||[];x.view=V[x.view]?x.view:'dash';x.id=Math.max(x.id||0,...x.tasks.map(t=>+t.id||0))+1;S={...S,...x};save();render();toast('Data dipulihkan')}catch(e){toast('JSON backup tidak valid')}}
 function npToggle(){const p=$('#np');if(p.hidden){p.innerHTML='<h4>Notifikasi</h4>'+(S.nt.map(n=>`<div class="row"><div class="gr">${esc(n.m)}<small>${fd(n.t)}</small></div></div>`).join('')||empty('Belum ada notifikasi.'));p.hidden=false;S.nt.forEach(n=>n.r=1);save();const b=$('#bd');b.hidden=true}else p.hidden=true}
 function askNotif(){if(S.browser){S.browser=false;save();render();return}if(!window.Notification){toast('Browser tidak mendukung notifikasi.');return}Notification.requestPermission().then(r=>{S.browser=r=='granted';save();render();toast(r=='granted'?'Notifikasi browser aktif':'Izin notifikasi ditolak')})}
 function wave(on){document.body.classList.toggle('wv',!!on)}
@@ -347,12 +314,7 @@ const r=new R();r.lang=S.lang=='id'?'id-ID':'en-US';r.onresult=e=>cb(e.results[0
 function micGo(){go('ai');listen(t=>ask(t,1))}
 function sendC(){const i=$('#ci');ask(i.value);i.value=''}
 function paint(){const c=$('#chat');if(c){c.innerHTML=CH.map(m=>`<div class="m ${m.u?'u':''}">${esc(m.t)}</div>`).join('');c.scrollTop=c.scrollHeight}}
-function say(u,t){
-  CH.push({u,t});
-  if(CH.length>100) CH=CH.slice(-100);
-  try{localStorage.setItem(CH_KEY,JSON.stringify(CH))}catch(e){}
-  paint();
-}
+function say(u,t){CH.push({u,t});if(CH.length>100)CH=CH.slice(-100);try{localStorage.setItem(CH_KEY,JSON.stringify(CH))}catch(e){}paint()}
 function parse(q){const l=q.toLowerCase(),d=new Date();if(/besok/.test(l))d.setDate(d.getDate()+1);if(/lusa/.test(l))d.setDate(d.getDate()+2);
 let h=9,m=0;const x=l.match(/(?:jam|pukul)\s*(\d{1,2})(?:[.:](\d{2}))?\s*(pagi|siang|sore|malam)?/);
 if(x){h=+x[1];m=+(x[2]||0);if(/sore|malam/.test(x[3]||'')&&h<12)h+=12;if(x[3]=='siang'&&h<11)h+=12}
@@ -363,56 +325,18 @@ return{title:t,desc:'Dibuat oleh AI Assistant',pri:'med',due:iso(d),cat:/meeting
 function ask(q,v){q=(q||'').trim();if(!q)return;say(1,q);const l=q.toLowerCase(),T=S.tasks,open=T.filter(t=>t.status!='done'),list=a=>a.map(t=>`• ${t.title} (${fd(t.due)})`).join('\n');let a;
 if(pend){if(/^(ya|iya|ok|oke|yes|lanjut|boleh)/.test(l)){S.tasks.push({...pend,id:S.id++});save();a=`Task "${pend.title}" sudah dibuat untuk ${fd(pend.due)}.`}else a='Baik, dibatalkan. Tidak ada data yang diubah.';pend=null}
 else if(/belum selesai|pending/.test(l))a=open.length?`Ada ${open.length} pekerjaan belum selesai:\n${list(open.sort(byDue))}`:'Semua pekerjaan sudah selesai. Kerja bagus!';
-else if(/minggu ini/.test(l) && /(jadwal|kerja|agenda|task|tugas)/.test(l)){
-  const nowD=now(), start=new Date(nowD), end=new Date(nowD);
-  const dayIdx=(nowD.getDay()+6)%7;
-  start.setHours(0,0,0,0);
-  start.setDate(nowD.getDate()-dayIdx);
-  end.setDate(start.getDate()+6); end.setHours(23,59,59,999);
-  const td=T.filter(t=>t.due&&new Date(t.due)>=start&&new Date(t.due)<=end).sort(byDue);
-  a=td.length?`Jadwal minggu ini:\n${list(td)}`:'Tidak ada jadwal minggu ini.';
-}
-else if(/minggu depan/.test(l)){
-  const nowD=now(), start=new Date(nowD), end=new Date(nowD);
-  const dayIdx=(nowD.getDay()+6)%7;
-  start.setHours(0,0,0,0);
-  start.setDate(nowD.getDate()-dayIdx+7);
-  end.setDate(start.getDate()+6); end.setHours(23,59,59,999);
-  const td=T.filter(t=>t.due&&new Date(t.due)>=start&&new Date(t.due)<=end).sort(byDue);
-  a=td.length?`Jadwal minggu depan:\n${list(td)}`:'Tidak ada jadwal minggu depan.';
-}
-else if(/(\d+)\s*minggu\s*(ke\s*depan|kedepan)/.test(l)){
-  const m=l.match(/(\d+)\s*minggu/),n=+m[1]||1;
-  const nowD=now(), end=new Date(nowD);
-  end.setDate(nowD.getDate()+n*7); end.setHours(23,59,59,999);
-  const td=T.filter(t=>t.due&&new Date(t.due)>=nowD&&new Date(t.due)<=end).sort(byDue);
-  a=td.length?`Jadwal ${n} minggu ke depan:\n${list(td)}`:`Tidak ada jadwal dalam ${n} minggu ke depan.`;
-}
+else if(/minggu ini/.test(l) && /(jadwal|kerja|agenda|task|tugas)/.test(l)){const nowD=now(),start=new Date(nowD),end=new Date(nowD),dayIdx=(nowD.getDay()+6)%7;start.setHours(0,0,0,0);start.setDate(nowD.getDate()-dayIdx);end.setDate(start.getDate()+6);end.setHours(23,59,59,999);const td=T.filter(t=>t.due&&new Date(t.due)>=start&&new Date(t.due)<=end).sort(byDue);a=td.length?`Jadwal minggu ini:\n${list(td)}`:'Tidak ada jadwal minggu ini.'}
+else if(/minggu depan/.test(l)){const nowD=now(),start=new Date(nowD),end=new Date(nowD),dayIdx=(nowD.getDay()+6)%7;start.setHours(0,0,0,0);start.setDate(nowD.getDate()-dayIdx+7);end.setDate(start.getDate()+6);end.setHours(23,59,59,999);const td=T.filter(t=>t.due&&new Date(t.due)>=start&&new Date(t.due)<=end).sort(byDue);a=td.length?`Jadwal minggu depan:\n${list(td)}`:'Tidak ada jadwal minggu depan.'}
+else if(/(\d+)\s*minggu\s*(ke\s*depan|kedepan)/.test(l)){const m=l.match(/(\d+)\s*minggu/),n=+m[1]||1,nowD=now(),end=new Date(nowD);end.setDate(nowD.getDate()+n*7);end.setHours(23,59,59,999);const td=T.filter(t=>t.due&&new Date(t.due)>=nowD&&new Date(t.due)<=end).sort(byDue);a=td.length?`Jadwal ${n} minggu ke depan:\n${list(td)}`:`Tidak ada jadwal dalam ${n} minggu ke depan.`}
 else if(/minggu ini/.test(l)){const w=wk()[0].reduce((s,x)=>s+x,0);a=`Anda menyelesaikan ${w} pekerjaan dalam 7 hari terakhir.`}
 else if(/mendesak|prioritas|urgent/.test(l)){const u=open.filter(t=>t.due).sort((x,y)=>(x.pri=='high'?0:1)-(y.pri=='high'?0:1)||byDue(x,y))[0];a=u?`Yang paling mendesak: "${u.title}", prioritas ${PL[u.pri]}, deadline ${fd(u.due)}. Kerjakan ini lebih dulu.`:'Tidak ada task yang mendesak.'}
 else if(/(tambah|buat|jadwalkan|ingatkan)/.test(l)){pend=parse(q);a=`Saya akan membuat "${pend.title}" pada ${fd(pend.due)}. Lanjutkan? (ya/tidak)`}
 else if(/tanggal\s*(\d{1,2})|tgl\s*(\d{1,2})|(\d{1,2})\s*(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)/i.test(l)){
-  const bln={januari:1,februari:2,maret:3,april:4,mei:5,juni:6,juli:7,agustus:8,september:9,oktober:10,november:11,desember:12};
-  let d=null;
-  const m1=l.match(/(?:tanggal|tgl)\s*(\d{1,2})/i);
-  const m2=l.match(/(\d{1,2})\s*(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)/i);
-  if(m1){
-    const day=+m1[1], nowD=new Date();
-    d=new Date(nowD.getFullYear(), nowD.getMonth(), day);
-    if(d.getDate()!==day) d=null;
-  } else if(m2){
-    const day=+m2[1], mon=bln[m2[2].toLowerCase()], nowD=new Date();
-    d=new Date(nowD.getFullYear(), mon-1, day);
-    if(d.getDate()!==day) d=null;
-  }
-  if(d){
-    const k=ymd(d), td=T.filter(t=>t.due&&t.due.slice(0,10)==k).sort(byDue);
-    const label=d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-    a=td.length?`Pekerjaan pada ${label}:\n${list(td)}`:`Tidak ada pekerjaan pada ${label}.`;
-  } else {
-    a='Tanggal yang kamu sebut tidak valid.';
-  }
-}
+const bln={januari:1,februari:2,maret:3,april:4,mei:5,juni:6,juli:7,agustus:8,september:9,oktober:10,november:11,desember:12};let d=null;
+const m1=l.match(/(?:tanggal|tgl)\s*(\d{1,2})/i),m2=l.match(/(\d{1,2})\s*(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)/i);
+if(m1){const day=+m1[1],nowD=new Date();d=new Date(nowD.getFullYear(),nowD.getMonth(),day);if(d.getDate()!==day)d=null}
+else if(m2){const day=+m2[1],mon=bln[m2[2].toLowerCase()],nowD=new Date();d=new Date(nowD.getFullYear(),mon-1,day);if(d.getDate()!==day)d=null}
+if(d){const k=ymd(d),td=T.filter(t=>t.due&&t.due.slice(0,10)==k).sort(byDue),label=d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});a=td.length?`Pekerjaan pada ${label}:\n${list(td)}`:`Tidak ada pekerjaan pada ${label}.`}else a='Tanggal yang kamu sebut tidak valid.'}
 else if(/hari ini|jadwal/.test(l)){const td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(now())).sort(byDue);a=td.length?`Pekerjaan hari ini:\n${list(td)}`:'Tidak ada pekerjaan hari ini.'}
 else a='Saya bisa membacakan pekerjaan hari ini, menampilkan task belum selesai, mencari yang paling mendesak, atau membuat task dan reminder baru.';
 say(0,a);if(v||S.aiv)speak(a.replace(/\n•/g,'. '))}
