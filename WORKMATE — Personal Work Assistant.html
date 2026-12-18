@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>WORKMATE — Personal Work Assistant</title>
+<meta name="claude:search" content="Aplikasi asisten kerja pribadi dengan daftar tugas, kalender, pengingat suara, catatan, statistik produktivitas, dan asisten suara berbahasa Indonesia. Tampil sebagai dashboard SaaS gelap dengan efek kaca dan enam tema warna. Mirip Todoist atau Notion dengan asisten suara.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#141c38;--bg2:#1d2750;--acc:#5b7cff;--acc2:#9db0ff;--tx:#eef1ff;--mu:#9aa6cf;--pn:rgba(255,255,255,.07);--ln:rgba(255,255,255,.12);--on:#fff;--sh:0 14px 40px rgba(0,0,0,.35);--g1:rgba(255,255,255,.18);--g2:rgba(255,255,255,.04);--ed:rgba(255,255,255,.3)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+html[data-theme=graphite]{--bg:#17181c;--bg2:#25272d;--acc:#8b9bb4;--acc2:#c4cddc;--tx:#f1f2f4;--mu:#9ba0ab;--on:#101114}
+html[data-theme=aurora]{--bg:#1b1236;--bg2:#2a1c58;--acc:#8b7bff;--acc2:#cdbfff;--tx:#f3efff;--mu:#aaa0d4}
+html[data-theme=ocean]{--bg:#0a2a33;--bg2:#0f4050;--acc:#22d3ee;--acc2:#9dd8ff;--tx:#e8fbff;--mu:#8fc0cc;--on:#032730}
+html[data-theme=light]{--bg:#eef1f8;--bg2:#fff;--acc:#2f5bea;--acc2:#5b7cff;--tx:#151b33;--mu:#667091;--pn:rgba(255,255,255,.72);--ln:rgba(20,30,70,.12);--sh:0 8px 28px rgba(40,60,120,.14);--g1:rgba(255,255,255,.85);--g2:rgba(255,255,255,.4);--ed:#fff}
+html[data-theme=emerald]{--bg:#0c2a20;--bg2:#12402f;--acc:#10b981;--acc2:#a7f3d0;--tx:#eafff6;--mu:#8cc4ad;--on:#03241a}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;height:100%;font:14px/1.45 'Instrument Sans',system-ui,sans-serif;color:var(--tx);background:radial-gradient(800px 500px at 90% -10%,color-mix(in srgb,var(--acc) 30%,transparent),transparent),radial-gradient(600px 400px at -5% 100%,color-mix(in srgb,var(--acc) 14%,transparent),transparent),var(--bg);transition:background .4s}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.glass{background:linear-gradient(135deg,var(--g1),var(--g2));border:1px solid var(--ed);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border-radius:24px;box-shadow:var(--sh),inset 0 1px 0 var(--ed)}body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:-1;animation:dr 20s infinite alternate}body::before{width:46vmax;height:46vmax;left:-12vmax;top:35%;background:var(--acc);opacity:.4}body::after{width:40vmax;height:40vmax;right:-8vmax;top:-12vmax;background:var(--acc2);opacity:.25}@keyframes dr{to{transform:translate(7vmax,-5vmax)}}
+html[data-glass=off] .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg2)}
+#app{display:flex;height:100%;gap:14px;padding:14px}
+aside{width:224px;flex:none;display:flex;flex-direction:column;padding:14px 10px;transition:width .25s}
+aside.c{width:66px}aside.c span,aside.c .lg i{display:none}
+.lg{font-weight:800;font-size:18px;padding:4px 10px 14px;display:flex;gap:8px;align-items:center}.lg b{color:var(--acc)}
+#nav{display:flex;flex-direction:column;gap:3px;flex:1}
+#nav button,.cl{display:flex;align-items:center;gap:11px;padding:10px;border-radius:12px;color:var(--mu);text-align:left;transition:.2s}
+#nav button b{width:20px;text-align:center;font-size:16px}
+#nav button:hover,.cl:hover{background:var(--pn);color:var(--tx)}
+#nav button.on{background:var(--acc);color:var(--on);box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 45%,transparent)}
+.wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+header{display:flex;gap:10px;align-items:center;padding:10px 12px;position:relative}
+header input{flex:1;min-width:0;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:9px 12px}
+.ic{width:34px;height:34px;border-radius:10px;background:var(--pn);border:1px solid var(--ln);position:relative;flex:none}
+.ic{display:inline-grid;place-items:center}.ic:hover{border-color:var(--acc)}
+#bd{position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;border-radius:9px;font-size:10px;padding:0 5px}
+#main{flex:1;overflow:auto;min-height:0;padding-right:2px}
+.pg{animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.b{background:var(--acc);color:var(--on);padding:8px 14px;border-radius:11px;font-weight:600;transition:.15s}
+.b:hover{filter:brightness(1.1)}.b:active{transform:scale(.96)}
+.g{background:var(--pn);border:1px solid var(--ln);padding:7px 12px;border-radius:11px}
+.g.on{border-color:var(--acc);color:var(--acc2)}
+h1{margin:0 0 6px;font-size:36px;font-weight:300;letter-spacing:-.02em}h3{margin:0 0 10px;font-size:15px}h4{margin:0 0 8px}
+small,.mu{color:var(--mu)}
+.p{padding:16px}
+.hero{padding:6px 4px 18px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-end}
+.hero small{color:var(--mu)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.st{padding:0 18px 0 0;margin-right:6px;border-right:1px solid var(--ln)}.st:last-child{border:0}.st b{font-size:30px;font-weight:300;display:block;line-height:1.1}
+.g3,.g2{display:grid;gap:14px;margin-top:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.ring{width:110px;display:block;margin:0 auto;color:var(--tx)}
+.bars{display:flex;gap:8px;height:120px;align-items:flex-end}
+.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;font-size:11px}
+.bars u{width:100%;max-width:26px;background:linear-gradient(var(--acc2),var(--acc));border-radius:6px;min-height:3px;transform-origin:bottom;animation:gr .7s}
+@keyframes gr{from{transform:scaleY(0)}}
+.pr{height:8px;background:var(--ln);border-radius:5px;overflow:hidden;margin:6px 0}.pr i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 6px;border-radius:10px;border-bottom:1px solid var(--ln);transition:.2s}
+.row:hover{background:var(--pn)}.cards .row,.col .row{background:var(--pn);border:1px solid var(--ln);padding:10px;border-radius:14px;margin-bottom:8px}
+.gr{flex:1;min-width:0}.gr b.dn{text-decoration:line-through;opacity:.55}.gr small{display:block}
+.ck{width:24px;height:24px;border-radius:8px;border:2px solid var(--mu);color:transparent;flex:none;transition:.25s}
+.ck.on{background:#22c55e;border-color:#22c55e;color:#fff;transform:scale(1.1)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tags i{font-style:normal;font-size:11px;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--c,var(--mu)) 20%,transparent);color:var(--c,var(--mu));border:1px solid color-mix(in srgb,var(--c,var(--mu)) 35%,transparent)}
+.tb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.cards .row{margin:0}
+.kan{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start}.col{padding:12px;min-height:140px}
+.tl{border-left:2px solid var(--ln);margin-left:6px;padding-left:14px}
+.tl div{position:relative;margin-bottom:12px}.tl div::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dc{min-height:84px;padding:4px;border-radius:10px;background:var(--pn);border:1px solid var(--ln);overflow:hidden;cursor:pointer}
+.dc.td{border-color:var(--acc)}.dc.e{background:none;border:0}
+.ch{display:block;font-size:10px;padding:1px 5px;border-radius:5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--c) 25%,transparent);color:var(--tx);border-left:3px solid var(--c)}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)}
+input,select,textarea{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;color:var(--tx);width:100%}
+select option{color:#111}
+textarea{resize:vertical;min-height:70px}
+dialog{border:1px solid var(--ln);border-radius:18px;background:var(--bg2);color:var(--tx);width:min(560px,94vw);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.5);backdrop-filter:blur(4px)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{padding:8px 12px;border-radius:12px;border:2px solid var(--ln);background:var(--pn);display:flex;gap:8px;align-items:center}
+.sw button.on{border-color:var(--acc)}.sw s{width:16px;height:16px;border-radius:50%}
+.chat{height:46vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px}
+.m{max-width:80%;padding:9px 13px;border-radius:14px;background:var(--pn);border:1px solid var(--ln);white-space:pre-line}
+.m.u{align-self:flex-end;background:var(--acc);color:var(--on);border:0}
+.wf{display:flex;gap:3px;height:24px;align-items:center}.wf i{width:4px;height:6px;border-radius:3px;background:var(--acc2)}
+.wv .wf i{animation:wv .7s infinite ease-in-out}.wf i:nth-child(2){animation-delay:.1s}.wf i:nth-child(3){animation-delay:.2s}.wf i:nth-child(4){animation-delay:.3s}.wf i:nth-child(5){animation-delay:.4s}
+@keyframes wv{50%{height:22px}}
+#fab{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--acc);color:var(--on);font-size:22px;box-shadow:0 8px 26px color-mix(in srgb,var(--acc) 55%,transparent);animation:fl 3s infinite ease-in-out;z-index:30}
+.wv #fab{box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 30%,transparent)}
+@keyframes fl{50%{transform:translateY(-5px)}}
+#toasts{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;display:flex;flex-direction:column;gap:8px;z-index:60;max-width:min(340px,90vw)}
+.toast{padding:12px 14px;display:flex;gap:10px;align-items:center;animation:sl .35s;background:var(--bg2)}
+@keyframes sl{from{transform:translateX(120%)}}
+#np{position:absolute;top:56px;right:10px;width:min(340px,92vw);max-height:60vh;overflow:auto;padding:12px;z-index:50;background:var(--bg2)}
+.sec{margin-bottom:14px}.sec h3{margin-bottom:12px}.tg{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+@media(max-width:760px){
+#app{flex-direction:column-reverse;padding:8px;gap:8px}
+aside{width:auto!important;flex-direction:row;padding:4px;position:sticky;bottom:0;z-index:20}.lg,.cl{display:none}
+#nav{flex-direction:row;overflow-x:auto}#nav button{flex-direction:column;gap:0;padding:6px 10px;font-size:10px}
+aside span{display:block!important;white-space:nowrap}
+#fab{bottom:calc(86px + env(safe-area-inset-bottom,0px))}h1{font-size:21px}.dc{min-height:60px}}
+
+/* ===== revisi tampilan ===== */
+:root{--bg:#0b1222;--bg2:#141d36;--acc:#f5b942;--acc2:#ffd98a;--on:#1b1404;--tx:#f1f3fa;--mu:#9ca7c6;--pn:rgba(255,255,255,.09);--ln:rgba(255,255,255,.16);--g1:rgba(255,255,255,.26);--g2:rgba(255,255,255,.06);--ed:rgba(255,255,255,.34);--o1:#2f4bff;--o2:#ff8a3d}
+html[data-theme=graphite]{--o1:#7b8cab;--o2:#3d4a66}html[data-theme=aurora]{--on:#fff;--o1:#8b5cff;--o2:#ff5fa2}html[data-theme=ocean]{--o1:#22d3ee;--o2:#2b6fff}html[data-theme=light]{--o1:#7aa2ff;--o2:#ffb48a}html[data-theme=emerald]{--o1:#10b981;--o2:#d4e86a}
+h1,h3,.lg,.st b{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif}
+body::before,body::after,#app::before{content:"";position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;animation:dr 45s infinite alternate ease-in-out}
+body::before{width:50vmax;height:50vmax;left:-14vmax;top:30%;background:var(--o1);opacity:.75}
+body::after{width:42vmax;height:42vmax;right:-8vmax;top:-12vmax;background:var(--o2);opacity:.6}
+#app::before{width:34vmax;height:34vmax;right:12vmax;bottom:-16vmax;background:var(--o1);opacity:.5}
+.glass{border-radius:20px;border:1px solid var(--ed);background:radial-gradient(130% 80% at 0% 0%,rgba(255,255,255,.3),transparent 55%),linear-gradient(145deg,var(--g1),var(--g2) 50%,var(--g1));backdrop-filter:blur(28px) saturate(200%) brightness(1.1);-webkit-backdrop-filter:blur(28px) saturate(200%) brightness(1.1);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1.5px 0 rgba(255,255,255,.6),inset 1px 0 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.1)}
+html[data-theme=light] .glass{box-shadow:0 14px 36px rgba(40,60,120,.16),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.5)}
+html[data-glass=off] .glass{background:var(--bg2)}
+.toast,#np,dialog{background:color-mix(in srgb,var(--bg2) 62%,transparent);backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);border:1px solid var(--ed);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1.5px 0 rgba(255,255,255,.4)}
+#np{position:fixed;top:78px;right:14px}dialog{border-radius:20px}
+.b,.g,input,select,textarea,.ic,#nav button,.cl,.sw button{border-radius:10px}.tags i,.ch{border-radius:6px}
+.pg{animation:none}#fab{animation:none}
+h1{font-size:30px;font-weight:700;letter-spacing:-.025em}h3{font-size:14px;font-weight:600;color:var(--mu)}
+.st b{font-size:26px;font-weight:600}
+#nav button.on{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--tx);box-shadow:inset 3px 0 0 var(--acc);border-radius:4px 10px 10px 4px}
+.b{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px color-mix(in srgb,var(--acc) 35%,transparent)}
+.bars u{background:var(--acc);opacity:.5;border-radius:4px}.bars div:last-child u{opacity:1}
+input,select,textarea{background:rgba(0,0,0,.14)}html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:rgba(255,255,255,.7)}
+.ic{color:var(--mu)}.ic:hover{color:var(--tx)}
+#av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;background:var(--acc);color:var(--on)}
+.tg button{width:44px;height:26px;padding:0;font-size:0;position:relative;border-radius:13px}
+.tg button::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--mu);transition:.2s}
+.tg button.on{background:var(--acc);border-color:var(--acc)}.tg button.on::after{left:21px;background:var(--on)}
+body[data-v=ai] #fab{display:none}
+#av{border:0;cursor:pointer;transition:filter .15s}#av:hover{filter:brightness(1.12)}body[data-v=set] #av{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.big{display:block;font:600 28px/1.1 'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;margin-bottom:6px}
+@media(max-width:760px){h1{font-size:22px}#np{top:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div id="app">
+<aside class="glass"><div class="lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l4 11 5-8 5 8 4-11"/></svg><i style="font-style:normal">Workmate</i></div><nav id="nav"></nav><button class="cl" onclick="S.col=!S.col;save();render()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg><span>Ciutkan</span></button></aside>
+<div class="wrap">
+<header class="glass"><input id="q" placeholder="Cari task, deskripsi, kategori…" oninput="Q=this.value;go('tasks')" aria-label="Search">
+<button class="b" onclick="openTask()">+ Task</button>
+<button class="ic" onclick="npToggle()" aria-label="Notifications"><span id="bd" hidden>0</span></button>
+<button class="ic" onclick="micGo()" aria-label="Voice Assistant">🎙</button>
+<button class="ic" onclick="mode()" aria-label="Dark/Light mode">◐</button>
+<button id="av" onclick="go('set');$('#main').scrollTop=0" aria-label="Profil dan pengaturan"></button>
+</header>
+<main id="main"></main></div></div>
+<button id="fab" onclick="micGo()" aria-label="Bicara dengan Workmate">🎙</button>
+<div id="np" class="glass" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<dialog id="dlg"><h3 id="dt">Task</h3><div class="fm">
+<label style="grid-column:1/-1">Judul<input id="f_title"></label>
+<label style="grid-column:1/-1">Deskripsi<textarea id="f_desc"></textarea></label>
+<label>Deadline<input id="f_due" type="datetime-local"></label>
+<label>Prioritas<select id="f_pri"><option value="high">Tinggi</option><option value="med">Sedang</option><option value="low">Rendah</option></select></label>
+<label>Kategori / Project<input id="f_cat"></label>
+<label>Status<select id="f_st"><option value="todo">Belum mulai</option><option value="prog">Dikerjakan</option><option value="pend">Tertunda</option><option value="done">Selesai</option></select></label>
+<label>Estimasi (menit)<input id="f_est" type="number" min="0"></label>
+<label>Pengingat<select id="f_rem"><option value="-1">Tidak ada</option><option value="0">Saat deadline</option><option value="5">5 menit sebelum</option><option value="15">15 menit sebelum</option><option value="30">30 menit sebelum</option><option value="60">1 jam sebelum</option></select></label>
+<label>Custom (menit sebelum)<input id="f_remc" type="number" min="0" placeholder="opsional"></label></div>
+<div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end"><button class="g" onclick="dlg.close()">Batal</button><button class="b" onclick="saveTask()">Simpan</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),now=()=>new Date();
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`,ymd=d=>iso(d).slice(0,10);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAV=[['dash','Ringkasan','◧'],['tasks','Task saya','☑'],['cal','Kalender','▦'],['rem','Pengingat','◔'],['notes','Catatan','✎'],['proj','Proyek','◫'],['prod','Produktivitas','↗'],['ai','Asisten','✦'],['set','Pengaturan','⚙']];
+const sv=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,IC={dash:sv('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),tasks:sv('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'),cal:sv('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),rem:sv('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),notes:sv('<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/>'),proj:sv('<path d="M3 7h6l2 2h10v10H3z"/>'),prod:sv('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),ai:sv('<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>'),set:sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>')},MIC=sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),BELL=sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>');
+const EDIT=sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),XI=sv('<path d="M6 6l12 12M18 6L6 18"/>');const PL={high:'Tinggi',med:'Sedang',low:'Rendah'},SL={todo:'Belum mulai',prog:'Dikerjakan',pend:'Tertunda',done:'Selesai',over:'Terlambat'},PC={high:'#ef4444',med:'#f59e0b',low:'#3b82f6'};
+const TH=[['midnight','Midnight Blue','#5b7cff'],['graphite','Dark Graphite','#8b9bb4'],['aurora','Aurora Purple','#8b7bff'],['ocean','Ocean Breeze','#22d3ee'],['light','Soft Light','#2f5bea'],['emerald','Emerald Pro','#10b981']];
+let S,Q='',F='all',CM=new Date(),CH=[{u:0,t:'Halo! Saya Workmate. Tanyakan pekerjaan hari ini, atau katakan: "Tambahkan task laporan marketing besok jam 10 pagi".'}],pend=null;CM.setDate(1);
+function load(){try{S=JSON.parse(localStorage.getItem('workmate')||'null')}catch(e){S=null}
+if(S&&!Array.isArray(S.tasks))S=null;
+if(!S){const at=(d,h,m=0)=>{const x=new Date();x.setDate(x.getDate()+d);x.setHours(h,m,0,0);return iso(x)};
+const T=(id,title,desc,pri,due,cat,status,rem,est,done)=>({id,title,desc,pri,due,cat,status,rem,est,cr:at(-6,9),done:done||null});
+S={mb:true,mbt:'07:00',rate:.95,pitch:1,vn:'',mbd:'',name:'Pengguna',theme:matchMedia('(prefers-color-scheme: light)').matches?'light':'midnight',glass:true,col:false,lang:'id',gender:'f',vol:.8,off:15,rep:0,sound:true,voice:true,browser:false,aiv:false,view:'dash',tv:'list',id:20,nt:[],
+tasks:[T(1,'Finalisasi desain presentasi','Slide untuk review klien','high',at(0,23,30),'Design','prog',30,90),T(2,'Meeting tim Business Development','Bahas target kuartal','med',at(0,23,0),'Meeting','todo',15,45),T(3,'Follow up client','Kirim penawaran revisi','high',at(1,11),'Sales','todo',5,30),T(4,'Laporan marketing mingguan','Ringkas performa kampanye','med',at(1,10),'Marketing','todo',15,60),T(5,'Review proposal vendor','Bandingkan 3 penawaran','low',at(3,13),'Operasional','pend',60,45),
+T(6,'Update roadmap produk','','med',at(-1,15),'Design','done',-1,60,at(-1,15)),T(7,'Rapikan arsip dokumen','','low',at(-2,12),'Operasional','done',-1,30,at(-2,12)),T(8,'Kirim invoice','','high',at(-3,10),'Sales','done',-1,20,at(-3,10)),T(9,'Standup mingguan','','low',at(-3,9),'Meeting','done',-1,15,at(-3,9)),T(10,'Riset kompetitor','','med',at(-5,14),'Marketing','done',-1,90,at(-5,14))],
+notes:[{id:1,t:'Ide: tambah template laporan otomatis untuk tim marketing.',l:'Ide',pin:1}]}}}
+function save(){try{localStorage.setItem('workmate',JSON.stringify(S))}catch(e){}}
+const find=id=>S.tasks.find(t=>t.id==id),st=t=>t.status!='done'&&t.due&&new Date(t.due)<now()?'over':t.status;
+const cc=t=>{const s=st(t);return s=='done'?'#22c55e':s=='over'?'#ef4444':PC[t.pri]};
+const fd=s=>new Date(s).toLocaleString(S.lang=='id'?'id-ID':'en-US',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const byDue=(a,b)=>new Date(a.due||'2999')-new Date(b.due||'2999');
+const ring=p=>`<svg viewBox="0 0 36 36" class="ring" role="img" aria-label="${p}%"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--ln)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 18 18)" style="transition:stroke-dasharray .8s"/><text x="18" y="20.6" text-anchor="middle" fill="currentColor" font-size="8" font-weight="700">${p}%</text></svg>`;
+const bars=(a,l)=>{const m=Math.max(1,...a);return `<div class="bars">${a.map((v,i)=>`<div><span>${v}</span><u style="height:${v/m*80}%"></u><small>${l[i]}</small></div>`).join('')}</div>`};
+const stat=(n,l)=>`<div class="st"><b>${n}</b><small>${l}</small></div>`;
+function wk(){const a=[],l=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=ymd(d);a.push(S.tasks.filter(t=>t.done&&t.done.slice(0,10)==k).length);l.push(d.toLocaleDateString('id-ID',{weekday:'short'}))}return[a,l]}
+function sums(){const T=S.tasks,dn=T.filter(t=>t.status=='done').length,ov=T.filter(t=>st(t)=='over').length,rate=T.length?Math.round(dn/T.length*100):0;return{T,dn,ov,pe:T.length-dn,rate,score:Math.round(rate*.7+(100-Math.min(100,ov*25))*.3)}}
+const row=t=>{const s=st(t),c=cc(t);return `<div class="row" draggable="true" ondragstart="drag(event,${t.id})"><button class="ck ${s=='done'?'on':''}" onclick="tog(${t.id})" aria-label="Tandai selesai">✓</button><div class="gr"><b class="${s=='done'?'dn':''}">${esc(t.title)}</b><small>${esc(t.desc)}</small><div class="tags"><i style="--c:${c}">${s=='done'?'Done':PL[t.pri]}</i><i>${esc(t.cat)}</i><i style="--c:${c}">${SL[s]}</i>${t.due?`<i>${fd(t.due)}</i>`:''}${t.rem>=0?'<i style="--c:var(--acc2)">Pengingat</i>':''}${t.est?`<i>${t.est} mnt</i>`:''}</div></div><button class="ic" onclick="openTask(${t.id})" aria-label="Edit">${EDIT}</button><button class="ic" onclick="del(${t.id})" aria-label="Hapus">${XI}</button></div>`};
+const empty=m=>`<p class="mu">${m}</p>`;
+const V={
+dash(){const{T,dn,pe,rate,score}=sums(),n=now(),H=n.getHours(),g=H<11?'Selamat pagi':H<15?'Selamat siang':H<19?'Selamat sore':'Selamat malam',ov=T.filter(t=>st(t)=='over').length,td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(n)).sort(byDue),
+up=T.filter(t=>t.status!='done'&&t.due&&new Date(t.due)>n).sort(byDue),w=wk();
+return `<div class="hero"><div><h1>${g}, ${esc(S.name)}</h1><p style="margin:0 0 6px">${td.length?td.length+' task dijadwalkan hari ini':'Belum ada task hari ini'}${ov?', '+ov+' terlambat':''}. Target hari ini: ${T.filter(t=>t.done&&t.done.slice(0,10)==ymd(n)).length} dari ${S.goal||3} selesai.</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small></div><div class="stats">${stat(td.length,'Task hari ini')}${stat(pe,'Tertunda')}${stat(dn,'Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'Deadline 7 hari')}</div></div>
+<div class="g3"><div class="glass p"><h3>Penyelesaian task</h3>${ring(rate)}</div><div class="glass p"><h3>Produktivitas 7 hari</h3>${bars(w[0],w[1])}</div><div class="glass p"><h3>Skor produktivitas</h3>${ring(Math.max(0,score))}<div class="pr"><i style="width:${rate}%"></i></div><small>Completed ${dn} dari ${T.length} task, pending ${pe}</small></div></div>
+<div class="g2"><div class="glass p"><h3>Task hari ini</h3>${td.map(row).join('')||empty('Tidak ada task hari ini. Tekan “+ Task” untuk menambah.')}</div><div class="glass p"><h3>Jadwal mendatang</h3><div class="tl">${up.slice(0,6).map(t=>`<div><b>${esc(t.title)}</b><small style="display:block">${fd(t.due)}, ${esc(t.cat)}</small></div>`).join('')||empty('Belum ada jadwal.')}</div></div></div>`},
+tasks(){let T=S.tasks.filter(t=>(F=='all'||st(t)==F)&&(!Q||(t.title+t.desc+t.cat).toLowerCase().includes(Q.toLowerCase()))).sort(byDue);
+const body=S.tv=='kan'?`<div class="kan">${[['todo','Belum mulai'],['prog','Dikerjakan'],['pend','Tertunda'],['done','Selesai']].map(([k,n])=>`<div class="col glass" ondragover="event.preventDefault()" ondrop="dropS(event,'${k}')"><h4>${n} <small>${T.filter(t=>t.status==k).length}</small></h4>${T.filter(t=>t.status==k).map(row).join('')}</div>`).join('')}</div>`:`<div class="${S.tv=='grid'?'cards':''}">${T.map(row).join('')||empty('Tidak ada task yang cocok.')}</div>`;
+return `<div class="tb">${[['list','List'],['grid','Grid'],['kan','Kanban']].map(([k,n])=>`<button class="g ${S.tv==k?'on':''}" onclick="S.tv='${k}';save();render()">${n}</button>`).join('')}<button class="g" onclick="go('cal')">Lihat kalender</button><select style="width:auto" onchange="F=this.value;render()">${['all','todo','prog','pend','done','over'].map(k=>`<option value="${k}" ${F==k?'selected':''}>${k=='all'?'Semua status':SL[k]}</option>`).join('')}</select><button class="b" onclick="openTask()">+ Task baru</button></div>${body}`},
+cal(){const y=CM.getFullYear(),m=CM.getMonth(),f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();let c='<small></small>'.repeat(0)+['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(d=>`<small style="text-align:center">${d}</small>`).join('')+'<div class="dc e"></div>'.repeat(f);
+for(let d=1;d<=dim;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`,ts=S.tasks.filter(t=>t.due&&t.due.slice(0,10)==k).sort(byDue);
+c+=`<div class="dc ${k==ymd(now())?'td':''}" ondragover="event.preventDefault()" ondrop="dropD(event,'${k}')" onclick="openTask(0,'${k}')"><b>${d}</b>${ts.slice(0,3).map(t=>`<span class="ch" draggable="true" style="--c:${cc(t)}" ondragstart="drag(event,${t.id});event.stopPropagation()" onclick="event.stopPropagation();openTask(${t.id})">${t.due.slice(11)} ${esc(t.title)}</span>`).join('')}${ts.length>3?`<small>+${ts.length-3} lagi</small>`:''}</div>`}
+return `<div class="tb"><button class="g" onclick="CM.setMonth(CM.getMonth()-1);render()">‹</button><h3 style="margin:0">${CM.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</h3><button class="g" onclick="CM.setMonth(CM.getMonth()+1);render()">›</button><small>Klik hari untuk menjadwalkan, seret task untuk memindahkan.</small></div><div class="glass p"><div class="cal">${c}</div></div>`},
+rem(){const o=(k,v,l)=>`<option value="${v}" ${S[k]==v?'selected':''}>${l}</option>`,up=S.tasks.filter(t=>t.status!='done'&&t.due&&t.rem>=0).sort(byDue);
+return `${mbUI()}<div class="glass p sec"><h3>Pengingat suara</h3><div class="fm"><label>Bahasa<select onchange="S.lang=this.value;save()">${o('lang','id','Indonesia')}${o('lang','en','English')}</select></label><label>Suara<select onchange="S.gender=this.value;save()">${o('gender','f','Wanita (jika tersedia)')}${o('gender','m','Pria (jika tersedia)')}</select></label><label>Volume<input type="range" min="0" max="1" step=".1" value="${S.vol}" oninput="S.vol=+this.value;save()"></label><label>Pengingat default<select onchange="S.off=+this.value;save()">${[[0,'Saat deadline'],[5,'5 menit sebelum'],[15,'15 menit sebelum'],[30,'30 menit sebelum'],[60,'1 jam sebelum']].map(([v,l])=>o('off',v,l)).join('')}</select></label><label>Ulangi tiap<select onchange="S.rep=+this.value;save()">${[[0,'Tidak berulang'],[5,'5 menit'],[10,'10 menit'],[30,'30 menit']].map(([v,l])=>o('rep',v,l)).join('')}</select></label></div>
+<div class="tb" style="margin-top:12px"><button class="b" onclick="speak(S.lang=='id'?'Meeting tim Business Development, 15 menit lagi.':'Hey! You have a meeting with the Business Development team in 15 minutes.');beep()">▶ Preview suara</button><button class="g" onclick="askNotif()">Aktifkan notifikasi browser</button></div>
+<small>Reminder hanya berbunyi saat tab WORKMATE terbuka. Tanpa server push, reminder tidak berjalan ketika browser ditutup. Izin mikrofon dan notifikasi diminta oleh browser.</small></div>
+<div class="glass p"><h3>Reminder terjadwal</h3>${up.map(t=>{const at=t.snz||new Date(t.due)-t.rem*6e4;return `<div class="row"><div class="gr"><b>${esc(t.title)}</b><small>Berbunyi ${fd(at)} ${t.fired?'(sudah berbunyi)':''}</small></div><button class="g" onclick="snooze(${t.id})">Snooze 5 mnt</button></div>`}).join('')||empty('Belum ada reminder aktif.')}</div>`},
+notes(){const N=[...S.notes].sort((a,b)=>b.pin-a.pin||b.id-a.id);
+return `<div class="glass p sec"><textarea id="nt" placeholder="Tulis catatan cepat…"></textarea><div class="tb" style="margin:8px 0 0"><input id="nl" placeholder="Label" style="width:140px"><button class="b" onclick="addNote()">Simpan</button><button class="g" onclick="listen(t=>{$('#nt').value+=(($('#nt').value?' ':'')+t)})">Voice note</button></div></div><div class="cards">${N.map(n=>`<div class="glass p"><div class="tags" style="margin:0 0 6px"><i style="--c:var(--acc2)">${esc(n.l||'Tanpa label')}</i></div><div style="white-space:pre-line">${esc(n.t)}</div><div class="tb" style="margin:10px 0 0"><button class="g ${n.pin?'on':''}" onclick="pinN(${n.id})">${n.pin?'Dipin':'Pin'}</button><button class="g" onclick="n2t(${n.id})">Jadikan task</button><button class="g" onclick="delN(${n.id})">Hapus</button></div></div>`).join('')}</div>`},
+proj(){const g={};S.tasks.forEach(t=>(g[t.cat||'Umum']=g[t.cat||'Umum']||[]).push(t));
+return `<div class="cards">${Object.entries(g).map(([k,a])=>{const d=a.filter(t=>t.status=='done').length,p=Math.round(d/a.length*100);return `<div class="glass p"><h3>${esc(k)}</h3><div class="pr"><i style="width:${p}%"></i></div><small>${d} dari ${a.length} selesai (${p}%)</small>${a.filter(t=>t.status!='done').slice(0,3).map(t=>`<div style="margin-top:6px">• ${esc(t.title)}</div>`).join('')}</div>`}).join('')}</div>`},
+prod(){const{T,dn,pe,ov,rate}=sums(),D=T.filter(t=>t.done&&t.cr),avg=D.length?Math.round(D.reduce((s,t)=>s+(new Date(t.done)-new Date(t.cr)),0)/D.length/36e5):0,dc=[0,0,0,0,0,0,0];T.forEach(t=>t.done&&dc[new Date(t.done).getDay()]++);
+const hn=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],best=dc.indexOf(Math.max(...dc)),w=wk(),tm=new Date(Date.now()+864e5),tmH=T.filter(t=>t.status!='done'&&t.pri=='high'&&t.due&&t.due.slice(0,10)==ymd(tm)).length;
+const ins=[`Anda menyelesaikan ${rate}% dari seluruh task.${rate>=70?' Kemajuan yang bagus!':' Coba selesaikan task kecil dulu.'}`,tmH?`Ada ${tmH} task prioritas tinggi besok. Pertimbangkan menyelesaikannya lebih dulu.`:'Tidak ada task prioritas tinggi besok.',ov?`Ada ${ov} task overdue. Jadwalkan ulang atau selesaikan hari ini.`:'Tidak ada task overdue.'];
+return `<div class="g3" style="margin-top:0">${[[dn,'Task selesai'],[pe,'Task tertunda'],[avg+' jam','Rata-rata waktu selesai'],[hn[best],'Hari paling produktif'],[ov,'Task terlambat']].map(([a,b])=>`<div class="glass p"><b class="big">${a}</b><small>${b}</small></div>`).join('')}</div><div class="g2"><div class="glass p"><h3>Produktivitas 7 hari</h3>${bars(w[0],w[1])}</div><div class="glass p"><h3>Ringkasan</h3>${ins.map(i=>`<div class="row"><span>${i}</span></div>`).join('')}</div></div>`},
+ai(){return `<div class="glass p"><div class="tb"><h3 style="margin:0">Asisten</h3><div class="wf"><i></i><i></i><i></i><i></i><i></i></div><span style="flex:1"></span><button class="g ${S.aiv?'on':''}" onclick="S.aiv=!S.aiv;save();render()">Voice Mode: ${S.aiv?'ON':'OFF'}</button><button class="b" onclick="micGo()">Bicara</button></div><div class="chat" id="chat"></div><div class="tb" style="margin:8px 0 0"><input id="ci" placeholder="Chat Mode: ketik pertanyaan…" onkeydown="if(event.key=='Enter')sendC()"><button class="b" onclick="sendC()">Kirim</button></div><small>Coba: “Apa pekerjaan saya hari ini?”, “Task mana yang paling mendesak?”, “Jadwalkan meeting dengan tim besok pukul 13.00”. Speech-to-text butuh Chrome/Edge/Safari dan izin mikrofon. Perubahan data selalu dikonfirmasi dulu.</small></div>`},
+set(){const sw=(k,l,f)=>`<div class="tg"><span>${l}</span><button role="switch" aria-checked="${!!S[k]}" aria-label="${l}" class="g ${S[k]?'on':''}" onclick="${f||`S.${k}=!S.${k};save();render()`}">${S[k]?'ON':'OFF'}</button></div>`;
+return `<div class="glass p sec"><h3>Profil</h3><div class="fm"><label>Nama<input value="${esc(S.name)}" onchange="S.name=this.value.trim()||'Pengguna';save();render()"></label><label>Target task selesai per hari<input type="number" min="1" max="20" value="${S.goal||3}" onchange="S.goal=Math.max(1,+this.value||3);save()"></label></div><small>Data tersimpan lokal di browser ini (tanpa akun).</small></div>
+<div class="glass p sec"><h3>Tema</h3><div class="sw">${TH.map(([k,n,c])=>`<button class="${S.theme==k?'on':''}" onmouseenter="document.documentElement.dataset.theme='${k}'" onmouseleave="document.documentElement.dataset.theme=S.theme" onclick="S.theme='${k}';save();render()"><s style="background:${c}"></s>${n}</button>`).join('')}</div><small>Arahkan kursor ke tema untuk live preview.</small>${sw('glass','Efek kaca')}</div>
+<div class="glass p sec"><h3>Notifikasi</h3><div class="tg"><span>Notifikasi di aplikasi</span><b>ON</b></div>${sw('browser','Notifikasi browser',"askNotif()")}${sw('sound','Bunyi')}${sw('voice','Suara')}</div>
+<div class="glass p sec"><h3>Data</h3><label>Backup (salin teks JSON ini)<textarea readonly onclick="this.select()">${esc(JSON.stringify(S))}</textarea></label><label style="margin-top:8px">Pulihkan (tempel JSON backup)<textarea id="im"></textarea></label><div class="tb" style="margin-top:8px"><button class="b" onclick="imp()">Pulihkan data</button><button class="g" onclick="toast('Hapus semua data?',['Ya, reset','resetAll()'])">Reset</button></div></div>`}};
+function render(){const r=document.documentElement;r.dataset.theme=S.theme;r.dataset.glass=S.glass?'on':'off';
+$('#nav').innerHTML=NAV.map(([k,n,i])=>`<button class="${S.view==k?'on':''}" onclick="go('${k}')"><b>${IC[k]}</b><span>${n}</span></button>`).join('');
+$('aside').classList.toggle('c',S.col);$('#av').textContent=(S.name||'?').trim().charAt(0).toUpperCase();$('#av').title=S.name;document.body.dataset.v=S.view;
+$('#main').innerHTML=`<section class="pg">${V[S.view]()}</section>`;
+const u=S.nt.filter(n=>!n.r).length;$('#bd').textContent=u;$('#bd').hidden=!u;if(S.view=='ai')paint()}
+function go(v){S.view=v;save();render()}
+function mode(){if(S.theme=='light'){S.theme=S.prev||'midnight'}else{S.prev=S.theme;S.theme='light'}save();render()}
+function toast(m,a){const d=document.createElement('div');d.className='toast glass';d.innerHTML=`<span>${esc(m)}</span>`+(a?`<button class="b" onclick="${a[1]};this.parentNode.remove()">${a[0]}</button>`:'');$('#toasts').append(d);setTimeout(()=>d.remove(),a?12000:4000)}
+function tog(id){const t=find(id);if(t.status=='done'){t.status='todo';t.done=null}else{t.status='done';t.done=iso(now());S.nt.unshift({t:iso(now()),m:`Task selesai: ${t.title}`,r:0});toast('Selesai: '+t.title)}save();render()}
+function del(id){toast('Hapus task ini?',['Ya, hapus',`rm(${id})`])}function rm(id){S.tasks=S.tasks.filter(t=>t.id!=id);save();render();toast('Task dihapus')}function resetAll(){try{localStorage.removeItem('workmate')}catch(e){}load();render()}
+function drag(e,id){e.dataTransfer.setData('t',id)}
+function dropS(e,s){e.preventDefault();const t=find(e.dataTransfer.getData('t'));if(!t)return;t.status=s;t.done=s=='done'?iso(now()):null;save();render()}
+function dropD(e,k){e.preventDefault();const t=find(e.dataTransfer.getData('t'));if(!t)return;t.due=k+'T'+(t.due||'09:00').slice(11);t.fired=0;save();render()}
+function openTask(id,day){const t=id?find(id):{title:'',desc:'',pri:'med',due:(day||ymd(now()))+'T09:00',cat:'Umum',status:'todo',rem:S.off,est:30};$('#dt').textContent=id?'Edit task':'Task baru';dlg.dataset.id=id||'';
+$('#f_title').value=t.title;$('#f_desc').value=t.desc;$('#f_due').value=t.due||'';$('#f_pri').value=t.pri;$('#f_cat').value=t.cat;$('#f_st').value=t.status;$('#f_est').value=t.est||'';
+const std=[-1,0,5,15,30,60].includes(t.rem);$('#f_rem').value=std?t.rem:-1;$('#f_remc').value=std?'':t.rem;dlg.showModal()}
+function saveTask(){const title=$('#f_title').value.trim();if(!title){toast('Isi judul task dulu');return}
+const c=$('#f_remc').value,o={title,desc:$('#f_desc').value,due:$('#f_due').value,pri:$('#f_pri').value,cat:$('#f_cat').value||'Umum',status:$('#f_st').value,est:+$('#f_est').value||0,rem:c!==''?+c:+$('#f_rem').value,fired:0,snz:0},id=dlg.dataset.id;
+if(id){const t=find(id);Object.assign(t,o);t.done=o.status=='done'?(t.done||iso(now())):null}else S.tasks.push({...o,id:S.id++,cr:iso(now()),done:o.status=='done'?iso(now()):null});
+save();dlg.close();render();toast('Task disimpan')}
+function addNote(){const t=$('#nt').value.trim();if(!t)return;S.notes.push({id:S.id++,t,l:$('#nl').value,pin:0});save();render()}
+const pinN=id=>{const n=S.notes.find(n=>n.id==id);n.pin=n.pin?0:1;save();render()},delN=id=>{S.notes=S.notes.filter(n=>n.id!=id);save();render()};
+function n2t(id){const n=S.notes.find(n=>n.id==id);S.tasks.push({id:S.id++,title:n.t.slice(0,60),desc:n.t.length>60?n.t:'',pri:'med',due:ymd(now())+'T17:00',cat:n.l||'Umum',status:'todo',rem:S.off,est:30,cr:iso(now()),done:null});save();toast('Catatan dijadikan task');go('tasks')}
+function imp(){try{const x=JSON.parse($('#im').value);if(!Array.isArray(x.tasks))throw 0;x.notes=x.notes||[];x.nt=x.nt||[];x.view=x.view||'dash';x.id=Math.max(x.id||0,...x.tasks.map(t=>+t.id||0))+1;S={...S,...x};save();render();toast('Data dipulihkan')}catch(e){toast('JSON backup tidak valid')}}
+function npToggle(){const p=$('#np');if(p.hidden){p.innerHTML='<h4>Notifikasi</h4>'+(S.nt.map(n=>`<div class="row"><div class="gr">${esc(n.m)}<small>${fd(n.t)}</small></div></div>`).join('')||empty('Belum ada notifikasi.'));p.hidden=false;S.nt.forEach(n=>n.r=1);save();const b=$('#bd');b.hidden=true}else p.hidden=true}
+function askNotif(){if(S.browser){S.browser=false;save();render();return}if(!window.Notification){toast('Browser tidak mendukung notifikasi.');return}Notification.requestPermission().then(r=>{S.browser=r=='granted';save();render();toast(r=='granted'?'Notifikasi browser aktif':'Izin notifikasi ditolak')})}
+function wave(on){document.body.classList.toggle('wv',!!on)}
+function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);g.gain.value=.15*S.vol;o.frequency.value=880;o.start();o.stop(c.currentTime+.25)}catch(e){}}
+function speak(t){if(!window.speechSynthesis){toast('Browser tidak mendukung text-to-speech.');return}
+const u=new SpeechSynthesisUtterance(t),lg=S.lang=='id'?'id-ID':'en-US',vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(lg.slice(0,2))),
+p=vs.find(v=>(S.gender=='f'?/female|damayanti|gadis|zira|samantha|karen/i:/\bmale|andika|david|daniel|alex|rishi/i).test(v.name))||vs[0];
+const pv=S.vn&&speechSynthesis.getVoices().find(v=>v.name==S.vn);u.lang=pv?pv.lang:lg;u.volume=S.vol;u.rate=S.rate||.95;u.pitch=S.pitch||1;if(pv)u.voice=pv;else if(p)u.voice=p;u.onstart=()=>wave(1);u.onend=()=>wave(0);u.onerror=e=>{wave(0);if(e.error=='not-allowed')window.__pend=t};speechSynthesis.cancel();speechSynthesis.speak(u)}
+function listen(cb){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast('Browser ini tidak mendukung speech-to-text. Gunakan Chat Mode.');return}
+const r=new R();r.lang=S.lang=='id'?'id-ID':'en-US';r.onresult=e=>cb(e.results[0][0].transcript);r.onerror=e=>toast('Mikrofon: '+e.error+'. Pastikan izin mikrofon diberikan.');r.onend=()=>wave(0);wave(1);try{r.start()}catch(e){wave(0)}}
+function micGo(){go('ai');listen(t=>ask(t,1))}
+function sendC(){const i=$('#ci');ask(i.value);i.value=''}
+function paint(){const c=$('#chat');if(c){c.innerHTML=CH.map(m=>`<div class="m ${m.u?'u':''}">${esc(m.t)}</div>`).join('');c.scrollTop=c.scrollHeight}}
+function say(u,t){CH.push({u,t});paint()}
+function parse(q){const l=q.toLowerCase(),d=new Date();if(/besok/.test(l))d.setDate(d.getDate()+1);if(/lusa/.test(l))d.setDate(d.getDate()+2);
+let h=9,m=0;const x=l.match(/(?:jam|pukul)\s*(\d{1,2})(?:[.:](\d{2}))?\s*(pagi|siang|sore|malam)?/);
+if(x){h=+x[1];m=+(x[2]||0);if(/sore|malam/.test(x[3]||'')&&h<12)h+=12;if(x[3]=='siang'&&h<11)h+=12}
+d.setHours(h,m,0,0);
+let t=q.replace(/hey workmate,?/i,'').replace(/(tambahkan|tambah|buatkan|buat|jadwalkan|ingatkan saya untuk|ingatkan saya|ingatkan)\s*(sebuah\s*)?(task|tugas)?\s*(untuk)?/i,'').replace(/(besok|lusa|hari ini)/ig,'').replace(/(jam|pukul)\s*\d{1,2}([.:]\d{2})?\s*(pagi|siang|sore|malam)?/i,'').replace(/\s+/g,' ').trim().replace(/^(membuatkan|membuat|untuk)\s+/i,'');
+t=t.charAt(0).toUpperCase()+t.slice(1)||'Task baru';
+return{title:t,desc:'Dibuat oleh AI Assistant',pri:'med',due:iso(d),cat:/meeting/.test(l)?'Meeting':'Umum',status:'todo',rem:S.off,est:30,cr:iso(now()),done:null}}
+function ask(q,v){q=(q||'').trim();if(!q)return;say(1,q);const l=q.toLowerCase(),T=S.tasks,open=T.filter(t=>t.status!='done'),list=a=>a.map(t=>`• ${t.title} (${fd(t.due)})`).join('\n');let a;
+if(pend){if(/^(ya|iya|ok|oke|yes|lanjut|boleh)/.test(l)){S.tasks.push({...pend,id:S.id++});save();a=`Task "${pend.title}" sudah dibuat untuk ${fd(pend.due)}.`}else a='Baik, dibatalkan. Tidak ada data yang diubah.';pend=null}
+else if(/belum selesai|pending/.test(l))a=open.length?`Ada ${open.length} pekerjaan belum selesai:\n${list(open.sort(byDue))}`:'Semua pekerjaan sudah selesai. Kerja bagus!';
+else if(/minggu ini/.test(l)){const w=wk()[0].reduce((s,x)=>s+x,0);a=`Anda menyelesaikan ${w} pekerjaan dalam 7 hari terakhir.`}
+else if(/mendesak|prioritas|urgent/.test(l)){const u=open.filter(t=>t.due).sort((x,y)=>(x.pri=='high'?0:1)-(y.pri=='high'?0:1)||byDue(x,y))[0];a=u?`Yang paling mendesak: "${u.title}", prioritas ${PL[u.pri]}, deadline ${fd(u.due)}. Kerjakan ini lebih dulu.`:'Tidak ada task yang mendesak.'}
+else if(/(tambah|buat|jadwalkan|ingatkan)/.test(l)){pend=parse(q);a=`Saya akan membuat "${pend.title}" pada ${fd(pend.due)}. Lanjutkan? (ya/tidak)`}
+else if(/hari ini|jadwal/.test(l)){const td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(now())).sort(byDue);a=td.length?`Pekerjaan hari ini:\n${list(td)}`:'Tidak ada pekerjaan hari ini.'}
+else a='Saya bisa membacakan pekerjaan hari ini, menampilkan task belum selesai, mencari yang paling mendesak, atau membuat task dan reminder baru.';
+say(0,a);if(v||S.aiv)speak(a.replace(/\n•/g,'. '))}
+function fire(t){const m=Math.round((new Date(t.due)-Date.now())/6e4),id=S.lang=='id',x=m>0?(id?`${t.title}, tinggal ${m} menit lagi.`:`Hey! ${t.title} is due in ${m} minutes.`):(id?`Waktunya ${t.title}.`:`Reminder: ${t.title} is due now.`);
+if(S.rep){t.fired=0;t.snz=Date.now()+S.rep*6e4}S.nt.unshift({t:iso(now()),m:x,r:0});S.nt=S.nt.slice(0,30);save();toast(x,['Snooze 5 mnt',`snooze(${t.id})`]);if(S.sound)beep();if(S.voice)speak(x);
+if(S.browser&&window.Notification&&Notification.permission=='granted')try{new Notification('WORKMATE',{body:x})}catch(e){}if(!document.activeElement||!document.activeElement.closest('#main'))render()}
+function mbUI(){const vs=window.speechSynthesis?speechSynthesis.getVoices().filter(v=>v.lang.slice(0,2)==(S.lang=='id'?'id':'en')):[];
+return `<div class="glass p sec"><h3>Briefing pagi</h3><div class="tg"><span>Bacakan task hari ini otomatis</span><button role="switch" aria-checked="${!!S.mb}" aria-label="Briefing pagi" class="g ${S.mb?'on':''}" onclick="S.mb=!S.mb;save();render()">${S.mb?'ON':'OFF'}</button></div><div class="fm"><label>Jam<input type="time" value="${S.mbt||'07:00'}" onchange="S.mbt=this.value||'07:00';S.mbd='';save()"></label><label>Suara<select onchange="S.vn=this.value;save()"><option value="">Otomatis</option>${vs.map(v=>`<option ${S.vn==v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label><label>Kecepatan<input type="range" min=".7" max="1.3" step=".05" value="${S.rate||.95}" oninput="S.rate=+this.value;save()"></label><label>Nada<input type="range" min=".7" max="1.3" step=".05" value="${S.pitch||1}" oninput="S.pitch=+this.value;save()"></label></div><div class="tb" style="margin-top:12px"><button class="b" onclick="morning()">Coba briefing sekarang</button></div><small>Jalan selama tab Workmate terbuka. Klik sekali di halaman setelah tab dibuka supaya browser mengizinkan suara. Untuk suara paling natural, pilih voice bertanda Natural (biasanya ada di Edge).</small></div>`}
+function morning(){const n=now(),T=S.tasks.filter(t=>t.status!='done'&&t.due&&t.due.slice(0,10)==ymd(n)).sort(byDue),ov=S.tasks.filter(t=>st(t)=='over').length,id=S.lang=='id',nm=S.name&&S.name!='Pengguna'?', '+S.name:'',tm=t=>{const d=new Date(t.due);return 'jam '+d.getHours()+(d.getMinutes()?'.'+pad(d.getMinutes()):'')},o=['Pertama','Kedua','Ketiga','Keempat','Kelima'];let x;
+if(id){x=`Pagi${nm}. `+(T.length?`Hari ini kamu ada ${T.length} kerjaan. `+T.slice(0,5).map((t,i)=>`${o[i]}, ${t.title}, ${tm(t)}.`).join(' ')+(T.length>5?` Sisanya ${T.length-5} lagi ada di daftar.`:''):'Hari ini belum ada jadwal kerjaan. Santai dulu, atau cicil yang tertinggal.')+(ov?` Oh iya, ${ov} kerjaan sudah lewat deadline, jangan lupa dibereskan.`:'')+' Semangat ya!'}
+else x=`Good morning${nm}. `+(T.length?`You have ${T.length} tasks today: `+T.slice(0,5).map(t=>t.title).join(', ')+'.':'Nothing scheduled today.');
+S.nt.unshift({t:iso(n),m:'Briefing pagi: '+T.length+' task hari ini',r:0});S.nt=S.nt.slice(0,30);save();toast('Briefing pagi: '+T.length+' task hari ini');if(S.sound)beep();if(S.voice!==false)speak(x);
+if(S.browser&&window.Notification&&Notification.permission=='granted')try{new Notification('Workmate',{body:x})}catch(e){}render()}
+function mbTick(){if(!S.mb)return;const d=now(),k=ymd(d),hm=pad(d.getHours())+':'+pad(d.getMinutes()),at=S.mbt||'07:00';if(S.mbd==k||hm<at)return;S.mbd=k;save();const[a,b]=at.split(':');if(d.getHours()*60+d.getMinutes()-(+a*60+ +b)<=180&&!(document.activeElement&&document.activeElement.closest('#main')))morning()}
+document.addEventListener('click',()=>{if(window.__pend){const t=window.__pend;window.__pend=null;speak(t)}});
+function snooze(id){const t=find(id);t.fired=0;t.snz=Date.now()+3e5;save();toast('Diingatkan lagi 5 menit')}
+load();if(S.mb===undefined){S.mb=true;S.mbt='07:00';S.rate=.95;S.pitch=1;S.vn='';S.mbd=''}render();document.querySelectorAll('[aria-label="Voice Assistant"],#fab').forEach(e=>e.innerHTML=MIC);$('[aria-label=Notifications]').insertAdjacentHTML('afterbegin',BELL);
+setInterval(()=>{mbTick();const n=Date.now();S.tasks.forEach(t=>{if(t.status=='done'||!t.due||t.rem==null||t.rem<0||t.fired)return;const d=new Date(t.due).getTime(),at=t.snz||d-t.rem*6e4;if(n>=at&&n<d+36e5){t.fired=1;t.snz=0;fire(t)}});const c=$('#clk');if(c)c.textContent=now().toLocaleTimeString('id-ID')},5000);
+setInterval(()=>{const c=$('#clk');if(c)c.textContent=now().toLocaleTimeString('id-ID')},1000);dlg.addEventListener('click',e=>{const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});$('[aria-label="Dark/Light mode"]').innerHTML=sv('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>');
+document.addEventListener('click',e=>{if(!e.target.closest('#np')&&!e.target.closest('[aria-label=Notifications]'))$('#np').hidden=true});
+if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{if(S.view=='rem'&&!(document.activeElement&&document.activeElement.closest('#main')))render()}}
+</script></body></html>
