@@ -132,6 +132,46 @@ body[data-v=ai] #fab{display:none}
 .big{display:block;font:600 28px/1.1 'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;margin-bottom:6px}
 @media(max-width:760px){h1{font-size:22px}#np{top:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Banner Hero ala referensi */
+.hero-banner{
+  background:linear-gradient(135deg,#4f6bff,#6b7cff 60%,#7b8cff);
+  border-radius:22px;
+  padding:22px 26px;
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  position:relative;
+  overflow:hidden;
+  color:#fff;
+  box-shadow:0 14px 36px rgba(79,107,255,.35);
+  border:1px solid rgba(255,255,255,.25);
+}
+.hero-banner::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(400px 200px at 85% 20%,rgba(255,255,255,.22),transparent 70%);
+  pointer-events:none;
+}
+.hb-txt{position:relative;z-index:1;max-width:60%}
+.hb-txt h2{margin:0 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.hb-txt p{margin:0 0 10px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.92)}
+.hb-txt p b{color:#fff}
+.hb-link{
+  background:none;border:0;padding:0;
+  color:#fff;font-weight:700;font-size:14px;
+  text-decoration:underline;text-underline-offset:4px;
+  cursor:pointer;transition:opacity .2s;
+}
+.hb-link:hover{opacity:.8}
+.hb-art{position:relative;z-index:1;flex:none;display:flex;align-items:center;justify-content:center}
+.hb-art svg{display:block;max-width:100%;height:auto}
+@media(max-width:720px){
+  .hero-banner{flex-direction:column;text-align:left;padding:18px}
+  .hb-txt{max-width:100%}
+  .hb-art svg{width:180px;height:135px}
+}
 </style></head>
 <body>
 <div id="app">
@@ -167,7 +207,10 @@ const NAV=[['dash','Ringkasan','◧'],['tasks','Task saya','☑'],['cal','Kalend
 const sv=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,IC={dash:sv('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),tasks:sv('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'),cal:sv('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),rem:sv('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),notes:sv('<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/>'),proj:sv('<path d="M3 7h6l2 2h10v10H3z"/>'),prod:sv('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),ai:sv('<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>'),set:sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>')},MIC=sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),BELL=sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>');
 const EDIT=sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),XI=sv('<path d="M6 6l12 12M18 6L6 18"/>');const PL={high:'Tinggi',med:'Sedang',low:'Rendah'},SL={todo:'Belum mulai',prog:'Dikerjakan',pend:'Tertunda',done:'Selesai',over:'Terlambat'},PC={high:'#ef4444',med:'#f59e0b',low:'#3b82f6'};
 const TH=[['midnight','Midnight Blue','#5b7cff'],['graphite','Dark Graphite','#8b9bb4'],['aurora','Aurora Purple','#8b7bff'],['ocean','Ocean Breeze','#22d3ee'],['light','Soft Light','#2f5bea'],['emerald','Emerald Pro','#10b981']];
-let S,Q='',F='all',CM=new Date(),CH=[{u:0,t:'Halo! Saya Workmate. Tanyakan pekerjaan hari ini, atau katakan: "Tambahkan task laporan marketing besok jam 10 pagi".'}],pend=null;CM.setDate(1);
+let S,Q='',F='all',CM=new Date(),pend=null;
+const CH_KEY='workmate_chat';
+let CH=JSON.parse(localStorage.getItem(CH_KEY)||'null')||[{u:0,t:'Halo! Saya Asisten kamu sob. Tanyakan pekerjaan hari ini, atau katakan: "Tambahkan task laporan marketing besok jam 10 pagi".'}];
+CM.setDate(1);
 function load(){try{S=JSON.parse(localStorage.getItem('workmate')||'null')}catch(e){S=null}
 if(S&&!Array.isArray(S.tasks))S=null;
 if(!S){const at=(d,h,m=0)=>{const x=new Date();x.setDate(x.getDate()+d);x.setHours(h,m,0,0);return iso(x)};
@@ -191,7 +234,43 @@ const empty=m=>`<p class="mu">${m}</p>`;
 const V={
 dash(){const{T,dn,pe,rate,score}=sums(),n=now(),H=n.getHours(),g=H<11?'Selamat pagi':H<15?'Selamat siang':H<19?'Selamat sore':'Selamat malam',ov=T.filter(t=>st(t)=='over').length,td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(n)).sort(byDue),
 up=T.filter(t=>t.status!='done'&&t.due&&new Date(t.due)>n).sort(byDue),w=wk();
-return `<div class="hero"><div><h1>${g}, ${esc(S.name)}</h1><p style="margin:0 0 6px">${td.length?td.length+' task dijadwalkan hari ini':'Belum ada task hari ini'}${ov?', '+ov+' terlambat':''}. Target hari ini: ${T.filter(t=>t.done&&t.done.slice(0,10)==ymd(n)).length} dari ${S.goal||3} selesai.</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small></div><div class="stats">${stat(td.length,'Task hari ini')}${stat(pe,'Tertunda')}${stat(dn,'Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'Deadline 7 hari')}</div></div>
+const sisa=td.filter(t=>t.status!='done').length;
+return `
+<div class="hero-banner">
+  <div class="hb-txt">
+    <h2>Hello ${esc(S.name)}!</h2>
+    <p>${sisa>0?`Kamu punya <b>${sisa} task baru</b> hari ini! Ada banyak kerjaan hari ini, yuk mulai.`:'Belum ada task baru hari ini. Santai dulu atau tambah task baru.'}</p>
+    <button class="hb-link" onclick="go('tasks')">review it!</button>
+  </div>
+  <div class="hb-art">
+    <svg viewBox="0 0 240 180" width="240" height="180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="30" y="40" width="70" height="55" rx="6" fill="#1e293b"/>
+      <rect x="35" y="45" width="60" height="45" rx="3" fill="#334155"/>
+      <rect x="58" y="95" width="14" height="18" fill="#475569"/>
+      <rect x="45" y="113" width="40" height="6" rx="3" fill="#475569"/>
+      <path d="M95 55 L115 55" stroke="#cbd5e1" stroke-width="3"/>
+      <line x1="45" y1="126" x2="185" y2="126" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+      <line x1="60" y1="126" x2="55" y2="168" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+      <line x1="170" y1="126" x2="175" y2="168" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+      <rect x="135" y="85" width="40" height="30" rx="5" fill="#334155"/>
+      <circle cx="120" cy="58" r="20" fill="#fde68a"/>
+      <path d="M100 52 Q120 30 140 52" fill="#1e293b"/>
+      <ellipse cx="120" cy="36" rx="26" ry="6" fill="#475569"/>
+      <rect x="108" y="56" width="8" height="6" rx="3" fill="#1e293b"/>
+      <rect x="124" y="56" width="8" height="6" rx="3" fill="#1e293b"/>
+      <path d="M114 68 Q120 72 126 68" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M102 78 Q90 95 110 110" stroke="#2563eb" stroke-width="12" stroke-linecap="round"/>
+      <path d="M138 78 Q150 95 130 110" stroke="#2563eb" stroke-width="12" stroke-linecap="round"/>
+      <path d="M145 70 L165 45" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="167" cy="43" r="5" fill="#fde68a"/>
+      <rect x="175" y="35" width="26" height="36" rx="3" fill="#be123c"/>
+      <rect x="178" y="38" width="20" height="22" rx="2" fill="#fb7185"/>
+      <rect x="26" y="145" width="18" height="22" rx="3" fill="#7c3aed"/>
+      <path d="M20 145 Q35 120 50 145 Z" fill="#10b981"/>
+    </svg>
+  </div>
+</div>
+<div class="hero"><div><h1>${g}, ${esc(S.name)}</h1><p style="margin:0 0 6px">${td.length?td.length+' task dijadwalkan hari ini':'Belum ada task hari ini'}${ov?', '+ov+' terlambat':''}. Target hari ini: ${T.filter(t=>t.done&&t.done.slice(0,10)==ymd(n)).length} dari ${S.goal||3} selesai.</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small></div><div class="stats">${stat(td.length,'Task hari ini')}${stat(pe,'Tertunda')}${stat(dn,'Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'Deadline 7 hari')}</div></div>
 <div class="g3"><div class="glass p"><h3>Penyelesaian task</h3>${ring(rate)}</div><div class="glass p"><h3>Produktivitas 7 hari</h3>${bars(w[0],w[1])}</div><div class="glass p"><h3>Skor produktivitas</h3>${ring(Math.max(0,score))}<div class="pr"><i style="width:${rate}%"></i></div><small>Completed ${dn} dari ${T.length} task, pending ${pe}</small></div></div>
 <div class="g2"><div class="glass p"><h3>Task hari ini</h3>${td.map(row).join('')||empty('Tidak ada task hari ini. Tekan “+ Task” untuk menambah.')}</div><div class="glass p"><h3>Jadwal mendatang</h3><div class="tl">${up.slice(0,6).map(t=>`<div><b>${esc(t.title)}</b><small style="display:block">${fd(t.due)}, ${esc(t.cat)}</small></div>`).join('')||empty('Belum ada jadwal.')}</div></div></div>`},
 tasks(){let T=S.tasks.filter(t=>(F=='all'||st(t)==F)&&(!Q||(t.title+t.desc+t.cat).toLowerCase().includes(Q.toLowerCase()))).sort(byDue);
@@ -234,8 +313,11 @@ function resetAll(){
   S.tasks = [];
   S.notes = [];
   S.nt = [];
+  try{localStorage.removeItem(CH_KEY)}catch(e){}
+  CH=[{u:0,t:'Halo! Saya Workmate. Tanyakan pekerjaan hari ini, atau katakan: "Tambahkan task laporan marketing besok jam 10 pagi".'}];
   save();
   render();
+  paint();
   toast('Semua data berhasil dihapus');
 }
 function drag(e,id){e.dataTransfer.setData('t',id)}
@@ -265,7 +347,12 @@ const r=new R();r.lang=S.lang=='id'?'id-ID':'en-US';r.onresult=e=>cb(e.results[0
 function micGo(){go('ai');listen(t=>ask(t,1))}
 function sendC(){const i=$('#ci');ask(i.value);i.value=''}
 function paint(){const c=$('#chat');if(c){c.innerHTML=CH.map(m=>`<div class="m ${m.u?'u':''}">${esc(m.t)}</div>`).join('');c.scrollTop=c.scrollHeight}}
-function say(u,t){CH.push({u,t});paint()}
+function say(u,t){
+  CH.push({u,t});
+  if(CH.length>100) CH=CH.slice(-100);
+  try{localStorage.setItem(CH_KEY,JSON.stringify(CH))}catch(e){}
+  paint();
+}
 function parse(q){const l=q.toLowerCase(),d=new Date();if(/besok/.test(l))d.setDate(d.getDate()+1);if(/lusa/.test(l))d.setDate(d.getDate()+2);
 let h=9,m=0;const x=l.match(/(?:jam|pukul)\s*(\d{1,2})(?:[.:](\d{2}))?\s*(pagi|siang|sore|malam)?/);
 if(x){h=+x[1];m=+(x[2]||0);if(/sore|malam/.test(x[3]||'')&&h<12)h+=12;if(x[3]=='siang'&&h<11)h+=12}
@@ -278,24 +365,27 @@ if(pend){if(/^(ya|iya|ok|oke|yes|lanjut|boleh)/.test(l)){S.tasks.push({...pend,i
 else if(/belum selesai|pending/.test(l))a=open.length?`Ada ${open.length} pekerjaan belum selesai:\n${list(open.sort(byDue))}`:'Semua pekerjaan sudah selesai. Kerja bagus!';
 else if(/minggu ini/.test(l) && /(jadwal|kerja|agenda|task|tugas)/.test(l)){
   const nowD=now(), start=new Date(nowD), end=new Date(nowD);
-  start.setDate(nowD.getDate()-nowD.getDay()); // Minggu
-  end.setDate(start.getDate()+6); // Sabtu
-  const td=T.filter(t=>t.due&&new Date(t.due)>=start&&new Date(t.due)<=new Date(end.setHours(23,59,59))).sort(byDue);
+  const dayIdx=(nowD.getDay()+6)%7;
+  start.setHours(0,0,0,0);
+  start.setDate(nowD.getDate()-dayIdx);
+  end.setDate(start.getDate()+6); end.setHours(23,59,59,999);
+  const td=T.filter(t=>t.due&&new Date(t.due)>=start&&new Date(t.due)<=end).sort(byDue);
   a=td.length?`Jadwal minggu ini:\n${list(td)}`:'Tidak ada jadwal minggu ini.';
 }
 else if(/minggu depan/.test(l)){
   const nowD=now(), start=new Date(nowD), end=new Date(nowD);
-  start.setDate(nowD.getDate()+(7-nowD.getDay())); // Senin minggu depan (kalau minggu mulai senin) atau Minggu depan
-  start.setDate(nowD.getDate()+(7-nowD.getDay()%7));
-  end.setDate(start.getDate()+6);
-  const td=T.filter(t=>t.due&&new Date(t.due)>=start&&new Date(t.due)<=new Date(end.setHours(23,59,59))).sort(byDue);
+  const dayIdx=(nowD.getDay()+6)%7;
+  start.setHours(0,0,0,0);
+  start.setDate(nowD.getDate()-dayIdx+7);
+  end.setDate(start.getDate()+6); end.setHours(23,59,59,999);
+  const td=T.filter(t=>t.due&&new Date(t.due)>=start&&new Date(t.due)<=end).sort(byDue);
   a=td.length?`Jadwal minggu depan:\n${list(td)}`:'Tidak ada jadwal minggu depan.';
 }
 else if(/(\d+)\s*minggu\s*(ke\s*depan|kedepan)/.test(l)){
-  const n=+l.match(/(\d+)\s*minggu/)[1]||1;
+  const m=l.match(/(\d+)\s*minggu/),n=+m[1]||1;
   const nowD=now(), end=new Date(nowD);
-  end.setDate(nowD.getDate()+n*7);
-  const td=T.filter(t=>t.due&&new Date(t.due)>=nowD&&new Date(t.due)<=new Date(end.setHours(23,59,59))).sort(byDue);
+  end.setDate(nowD.getDate()+n*7); end.setHours(23,59,59,999);
+  const td=T.filter(t=>t.due&&new Date(t.due)>=nowD&&new Date(t.due)<=end).sort(byDue);
   a=td.length?`Jadwal ${n} minggu ke depan:\n${list(td)}`:`Tidak ada jadwal dalam ${n} minggu ke depan.`;
 }
 else if(/minggu ini/.test(l)){const w=wk()[0].reduce((s,x)=>s+x,0);a=`Anda menyelesaikan ${w} pekerjaan dalam 7 hari terakhir.`}
