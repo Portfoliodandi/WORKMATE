@@ -168,13 +168,7 @@ const sv=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 const EDIT=sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),XI=sv('<path d="M6 6l12 12M18 6L6 18"/>');const PL={high:'Tinggi',med:'Sedang',low:'Rendah'},SL={todo:'Belum mulai',prog:'Dikerjakan',pend:'Tertunda',done:'Selesai',over:'Terlambat'},PC={high:'#ef4444',med:'#f59e0b',low:'#3b82f6'};
 const TH=[['midnight','Midnight Blue','#5b7cff'],['graphite','Dark Graphite','#8b9bb4'],['aurora','Aurora Purple','#8b7bff'],['ocean','Ocean Breeze','#22d3ee'],['light','Soft Light','#2f5bea'],['emerald','Emerald Pro','#10b981']];
 let S,Q='',F='all',CM=new Date(),CH=[{u:0,t:'Halo! Saya Workmate. Tanyakan pekerjaan hari ini, atau katakan: "Tambahkan task laporan marketing besok jam 10 pagi".'}],pend=null;CM.setDate(1);
-function load(){
-  try{S=JSON.parse(localStorage.getItem('workmate')||'null')}catch(e){S=null}
-  if(S&&!Array.isArray(S.tasks))S=null;
-  if(!S){
-    ...
-  }
-}
+function load(){try{S=JSON.parse(localStorage.getItem('workmate')||'null')}catch(e){S=null}
 if(S&&!Array.isArray(S.tasks))S=null;
 if(!S){const at=(d,h,m=0)=>{const x=new Date();x.setDate(x.getDate()+d);x.setHours(h,m,0,0);return iso(x)};
 const T=(id,title,desc,pri,due,cat,status,rem,est,done)=>({id,title,desc,pri,due,cat,status,rem,est,cr:at(-6,9),done:done||null});
