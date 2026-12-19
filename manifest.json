@@ -12,5 +12,21 @@
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tambah Task",
+      "short_name": "Tambah",
+      "description": "Langsung buka dialog tambah task baru",
+      "url": "./index.html#add",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Buka Asisten",
+      "short_name": "Asisten",
+      "description": "Buka halaman Asisten suara",
+      "url": "./index.html#ai",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
   ]
 }
