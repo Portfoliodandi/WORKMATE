@@ -1338,6 +1338,7 @@ window.addEventListener('beforeunload',e=>{if(dlg.open){e.preventDefault();e.ret
 window.addEventListener('hashchange',handleHash);
 function handleHash(){
   const h=location.hash;
+  const qs=location.search;
   if(h==='#ai'){if(S.logged){go('ai');location.hash=''}return}
   if(h.startsWith('#add')){
     if(!S.logged)return;
@@ -1346,6 +1347,26 @@ function handleHash(){
     if(p.get('title'))$('#f_title').value=p.get('title');
     if(p.get('due'))$('#f_due').value=p.get('due');
     location.hash='';return;
+  }
+  /* Share Target: ?title=...&text=...&url=... */
+  if(qs && (qs.includes('text=')||qs.includes('title=')||qs.includes('url='))){
+    if(!S.logged){return}
+    const p=new URLSearchParams(qs);
+    const title=p.get('title')||'';
+    const text=p.get('text')||'';
+    const url=p.get('url')||'';
+    const combined=[text,url].filter(Boolean).join('\n').trim();
+    if(combined||title){
+      openTask(0,ymd(now()),'Umum');
+      const finalTitle=(title||combined.split('\n')[0]||'Shared task').slice(0,140);
+      $('#f_title').value=finalTitle;
+      if(combined){
+        const desc=combined.length>finalTitle.length?combined.slice(finalTitle.length).trim():combined;
+        $('#f_desc').value=desc||combined;
+      }
+      history.replaceState(null,'',location.pathname+location.hash);
+      toast('📥 Konten dari share masuk — lengkapi lalu simpan');
+    }
   }
 }
 
