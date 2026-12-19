@@ -161,6 +161,9 @@ html[data-mode=light] body{background:radial-gradient(800px 500px at 90% -10%,co
 html[data-mode=light] .glass{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.65));border-color:rgba(15,23,42,.10);box-shadow:0 12px 30px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.9)}
 html[data-mode=light] .toast,html[data-mode=light] #np,html[data-mode=light] dialog{background:#fff;color:var(--tx)}
 html{height:100%}
+/* Matiin pull-to-refresh bawaan browser (biar app nggak ke-reload) */
+html,body{overscroll-behavior-y:none}
+#main,#sheet,#np,dialog{overscroll-behavior:contain}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;height:100%;color:var(--tx);overflow-x:hidden;font:14px/1.5 'Plus Jakarta Sans','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;background:radial-gradient(800px 500px at 90% -10%,color-mix(in srgb,var(--o1) 32%,transparent),transparent 60%),radial-gradient(600px 400px at -5% 100%,color-mix(in srgb,var(--o2) 40%,transparent),transparent 60%),var(--bg);transition:background .4s ease;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -1016,7 +1019,8 @@ function openSheet(id){
 }
 function closeSheet(){$('#sheetBg').classList.remove('open');$('#sheet').classList.remove('open')}
 
-(function initPtr(){const main=$('#main'),ptr=$('#ptr');
+const PTR_ENABLED=false; /* ganti true kalau mau tarik-bawah = refresh tampilan (tanpa reload) */
+(function initPtr(){if(!PTR_ENABLED)return;const main=$('#main'),ptr=$('#ptr');
   main.addEventListener('touchstart',e=>{if(main.scrollTop<=0){ptrActive=true;ptrStart=e.touches[0].clientY;ptrPulled=0}},{passive:true});
   main.addEventListener('touchmove',e=>{if(!ptrActive)return;const y=e.touches[0].clientY-ptrStart;if(y>0&&main.scrollTop<=0){ptrPulled=y;const p=Math.min(80,y/2);ptr.style.transform=`translateX(-50%) translateY(${p}px)`;ptr.classList.add('show');if(y>100)ptr.classList.add('ready');else ptr.classList.remove('ready')}},{passive:true});
   main.addEventListener('touchend',()=>{if(!ptrActive)return;ptrActive=false;if(ptrPulled>100){render();toast('✨ Di-refresh');vib(15)}ptr.classList.remove('show','ready');ptr.style.transform=''});
