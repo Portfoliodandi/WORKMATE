@@ -17,35 +17,22 @@
   --bg:#0A1930;--bg2:#10204A;--acc:#4D4DFF;--acc2:#89CFF0;--on:#FFFFFF;
   --tx:#FFFFFF;--mu:#ADD8E6;--pn:rgba(255,255,255,.06);--ln:rgba(255,255,255,.16);
   --g1:rgba(255,255,255,.14);--g2:rgba(255,255,255,.04);--ed:rgba(255,255,255,.20);
-  --sh:0 14px 40px rgba(0,0,0,.45);
-  --o1:#4D4DFF;--o2:#002366;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --ease-back:cubic-bezier(.34,1.56,.64,1);
-  --dur:300ms;
+  --sh:0 14px 40px rgba(0,0,0,.45);--o1:#4D4DFF;--o2:#002366;
+  --ease:cubic-bezier(.22,1,.36,1);--ease-back:cubic-bezier(.34,1.56,.64,1);--dur:300ms;
 }
 html[data-theme=blue]{--bg:#0A1930;--bg2:#10204A;--acc:#4D4DFF;--acc2:#89CFF0;--on:#FFFFFF;--tx:#FFFFFF;--mu:#ADD8E6;--o1:#4D4DFF;--o2:#002366}
 html[data-theme=red]{--bg:#0F0E0E;--bg2:#161316;--acc:#FE2E4B;--acc2:#FF8A9A;--on:#FFFFFF;--tx:#FFFFFF;--mu:#B8B6B8;--o1:#FE2E4B;--o2:#7A1622}
 html[data-theme=pink]{--bg:#270D20;--bg2:#3A1530;--acc:#D95B96;--acc2:#F3ADC9;--on:#FFFFFF;--tx:#FFF0F6;--mu:#E8B8D0;--o1:#D95B96;--o2:#7B2857}
 html[data-theme=emerald]{--bg:#070707;--bg2:#0E1A14;--acc:#12DCEF;--acc2:#5DFFD9;--on:#03241A;--tx:#FFFFFF;--mu:#A8D8C8;--o1:#33BC65;--o2:#0A3D2E}
-
 html{height:100%}
 *,*::before,*::after{box-sizing:border-box}
-body{
-  margin:0;height:100%;color:var(--tx);overflow-x:hidden;
-  font:14px/1.5 'Plus Jakarta Sans','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;
-  background:
-    radial-gradient(800px 500px at 90% -10%,color-mix(in srgb,var(--o1) 32%,transparent),transparent 60%),
-    radial-gradient(600px 400px at -5% 100%,color-mix(in srgb,var(--o2) 40%,transparent),transparent 60%),
-    var(--bg);
-  transition:background .4s ease;
-  -webkit-font-smoothing:antialiased;
-}
+body{margin:0;height:100%;color:var(--tx);overflow-x:hidden;font:14px/1.5 'Plus Jakarta Sans','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;background:radial-gradient(800px 500px at 90% -10%,color-mix(in srgb,var(--o1) 32%,transparent),transparent 60%),radial-gradient(600px 400px at -5% 100%,color-mix(in srgb,var(--o2) 40%,transparent),transparent 60%),var(--bg);transition:background .4s ease;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;transition:transform .15s var(--ease),filter .15s var(--ease)}
 button:active{transform:scale(.96)}
 :focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 
-/* LOGIN SCREEN */
+/* LOGIN */
 #login{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden;transition:opacity .6s ease,visibility .6s}
 #login.hide{opacity:0;visibility:hidden;pointer-events:none}
 .lamp-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1000px}
@@ -210,43 +197,31 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 .theme-card.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 40%,transparent);background:color-mix(in srgb,var(--acc) 10%,var(--pn))}
 .theme-swatch{width:44px;height:44px;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.4)}
 
-/* EMPTY STATE */
+/* EMPTY */
 .empty{text-align:center;padding:26px 12px;color:var(--mu)}
 .empty .emo{font-size:42px;display:block;margin-bottom:8px;animation:bob 2s infinite ease-in-out}
 .empty b{display:block;font-size:14px;color:var(--tx);margin-bottom:4px;font-weight:700}
 @keyframes bob{50%{transform:translateY(-6px)}}
 
-/* BRIEFING CARD */
-.brief-card{
-  background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 30%,var(--bg2)),var(--bg2));
-  border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);
-  border-radius:22px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden;
-}
-.brief-card::before{
-  content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 70% 20%,color-mix(in srgb,var(--acc) 40%,transparent),transparent 60%);
-  pointer-events:none;opacity:.5;
-}
+/* BRIEFING */
+.brief-card{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 30%,var(--bg2)),var(--bg2));border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:22px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden}
+.brief-card::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 70% 20%,color-mix(in srgb,var(--acc) 40%,transparent),transparent 60%);pointer-events:none;opacity:.5}
 .brief-card h2{margin:0 0 8px;font-size:20px;font-weight:800;letter-spacing:-.02em;position:relative}
 .brief-card p{margin:0 0 12px;font-size:13px;color:var(--mu);position:relative;line-height:1.5}
 .brief-time{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;position:relative}
-.brief-time input[type=time]{
-  width:120px;padding:8px 10px;font-size:15px;font-weight:700;text-align:center;
-  background:rgba(0,0,0,.3);border:1px solid var(--ln);border-radius:10px
-}
-.brief-status{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;
-  background:rgba(255,255,255,.08);border:1px solid var(--ln)
-}
+.brief-time input[type=time]{width:120px;padding:8px 10px;font-size:15px;font-weight:700;text-align:center;background:rgba(0,0,0,.3);border:1px solid var(--ln);border-radius:10px}
+.brief-status{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid var(--ln)}
 .brief-status.on{background:color-mix(in srgb,var(--acc) 20%,transparent);border-color:var(--acc);color:var(--acc2)}
 .brief-list{margin-top:14px;position:relative}
-.brief-list .b-item{
-  display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;
-  background:rgba(255,255,255,.05);margin-bottom:6px;font-size:12px
-}
+.brief-list .b-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);margin-bottom:6px;font-size:12px}
 .brief-list .b-item b{font-weight:700}
 .brief-list .b-item .t{margin-left:auto;color:var(--acc2);font-weight:700;font-size:11px}
 .brief-list .b-item.over{border-left:3px solid var(--acc)}
+
+/* VOICE INFO */
+.voice-info{background:rgba(0,0,0,.25);border:1px dashed var(--ln);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:11px;color:var(--mu);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.voice-info b{color:var(--acc2);font-weight:700}
+.voice-info .badge{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc2);font-weight:700;font-size:10px}
 
 @media(max-width:760px){
   #app{flex-direction:column!important;padding:6px 6px 104px 6px!important;gap:6px!important;height:100dvh!important;max-width:100vw!important;overflow:hidden!important}
@@ -325,38 +300,16 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
   <div class="lamp-scene" id="scene">
     <div class="lamp-glow" id="lampGlow"></div>
     <div class="particles" id="particles"></div>
-    <div class="lamp" id="lamp">
-      <div class="shade"></div>
-      <div class="bulb"></div>
-      <div class="beam"></div>
-      <div class="cord" id="cord">
-        <div class="string"></div>
-        <div class="knob"></div>
-      </div>
-      <div class="pole"></div>
-      <div class="base"></div>
-    </div>
+    <div class="lamp" id="lamp"><div class="shade"></div><div class="bulb"></div><div class="beam"></div><div class="cord" id="cord"><div class="string"></div><div class="knob"></div></div><div class="pole"></div><div class="base"></div></div>
     <div class="login-panel">
-      <h2>Welcome Back 👋</h2>
-      <p>Masuk buat mulai produktif hari ini</p>
+      <h2>Welcome Back 👋</h2><p>Masuk buat mulai produktif hari ini</p>
       <label>Username<input id="lg_user" placeholder="Username" autocomplete="username"></label>
       <label>Password<input id="lg_pass" type="password" placeholder="Password"></label>
       <button class="btn" id="lg_btn" onclick="doLogin()"><span class="spin"></span><span class="txt">Sign in →</span></button>
       <div class="sep">OR USE FINGERPRINT</div>
       <div class="fp-wrap">
-        <button class="fp-btn" id="fpBtn" aria-label="Login dengan sidik jari">
-          <span class="ring-prog" id="fpRing"></span>
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
-            <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
-            <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
-            <path d="M2 12a10 10 0 0 1 18-6"/>
-            <path d="M2 16h.01"/>
-            <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
-            <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
-            <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
-            <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
-          </svg>
+        <button class="fp-btn" id="fpBtn" aria-label="Login dengan sidik jari"><span class="ring-prog" id="fpRing"></span>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
         </button>
         <small id="fpHint">Tap &amp; tahan untuk login</small>
       </div>
@@ -450,7 +403,7 @@ const row=t=>{const s=st(t),c=cc(t);return `<div class="row" draggable="true" on
 const empty=(emo,msg,sub)=>`<div class="empty"><span class="emo">${emo}</span><b>${msg}</b><small>${sub||''}</small></div>`;
 const greeting=()=>{const H=now().getHours();return H<11?'Selamat pagi 🌅':H<15?'Selamat siang ☀️':H<19?'Selamat sore 🌇':'Selamat malam 🌙'};
 
-/* BRIEFING: bangun teks lengkap */
+/* BRIEFING */
 function buildBriefing(){
   const n=now(),today=ymd(n);
   const todayTasks=S.tasks.filter(t=>t.due&&t.due.slice(0,10)==today&&t.status!='done').sort(byDue);
@@ -466,9 +419,7 @@ function buildBriefing(){
   if(todayTasks.length>0){
     t+=`Hari ini kamu ada ${todayTasks.length} kerjaan. `;
     const urut=['Pertama','Kedua','Ketiga','Keempat','Kelima','Keenam','Ketujuh','Kedelapan'];
-    todayTasks.slice(0,8).forEach((tk,i)=>{
-      t+=`${urut[i]||'Lalu'}: ${tk.title}, deadline jam ${formTime(tk)}${tk.cat?', kategori '+tk.cat:''}. `;
-    });
+    todayTasks.slice(0,8).forEach((tk,i)=>{t+=`${urut[i]||'Lalu'}: ${tk.title}, deadline jam ${formTime(tk)}${tk.cat?', kategori '+tk.cat:''}. `});
     if(todayTasks.length>8)t+=`Sisanya ${todayTasks.length-8} lagi ada di daftar. `;
   }
   if(overdue.length>0){
@@ -481,9 +432,71 @@ function buildBriefing(){
   return {text:t,tasks:todayTasks,overdue};
 }
 
+/* ===== VOICE SYSTEM ===== */
+let _voicesLoaded=false;
+function getVoices(){
+  if(!window.speechSynthesis)return [];
+  return speechSynthesis.getVoices();
+}
+function pickVoice(){
+  const voices=getVoices();
+  if(!voices.length)return null;
+  // Pilihan user (explicit)
+  if(S.vn){const pv=voices.find(v=>v.name===S.vn);if(pv)return pv}
+  const idv=voices.filter(v=>/^id[-_]?ID/i.test(v.lang)||/indonesia/i.test(v.name));
+  // Urutan prioritas kualitas:
+  const pri=[
+    /Google.*Bahasa Indonesia/i,
+    /Google.*Indonesian/i,
+    /Microsoft.*Gadis/i,
+    /Microsoft.*Andika/i,
+    /Samsung.*Indonesia/i,
+    /Damayanti/i,
+    /Gadis/i,
+    /Andika/i,
+    /Female.*Indonesia/i,
+    /Male.*Indonesia/i
+  ];
+  for(const rx of pri){
+    const found=idv.find(v=>rx.test(v.name));
+    if(found)return found;
+  }
+  return idv[0] || voices.find(v=>v.lang.startsWith('id')) || voices[0];
+}
+function voiceLabel(v){
+  if(!v)return 'Default browser';
+  let quality='Standar';
+  if(/google/i.test(v.name))quality='Google TTS ✨';
+  else if(/microsoft/i.test(v.name))quality='Microsoft 🎙';
+  else if(/samsung/i.test(v.name))quality='Samsung 🔊';
+  else if(/damayanti|gadis|andika/i.test(v.name))quality='Apple/iOS 🍎';
+  return `${v.name} (${quality})`;
+}
+function speak(t){
+  if(!window.speechSynthesis){toast('Browser tidak mendukung TTS');return}
+  const u=new SpeechSynthesisUtterance(t);
+  const chosen=pickVoice();
+  u.lang=(chosen&&chosen.lang)?chosen.lang:(S.lang==='id'?'id-ID':'en-US');
+  u.volume=S.vol;
+  u.rate=(S.rate||0.95);
+  u.pitch=(S.pitch||1);
+  if(chosen)u.voice=chosen;
+  u.onstart=()=>wave(1);
+  u.onend=()=>wave(0);
+  u.onerror=e=>{wave(0);if(e.error==='not-allowed')window.__pend=t};
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis){
+  speechSynthesis.onvoiceschanged=()=>{
+    _voicesLoaded=true;
+    if(S.view==='rem')render();
+  };
+  speechSynthesis.getVoices();
+}
+
 const V={
-dash(){const{T,dn,pe,rate,score}=sums(),n=now(),g=greeting(),ov=T.filter(t=>st(t)=='over').length,td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(n)).sort(byDue),
-up=T.filter(t=>t.status!='done'&&t.due&&new Date(t.due)>n).sort(byDue),w=wk();
+dash(){const{T,dn,pe,rate,score}=sums(),n=now(),g=greeting(),ov=T.filter(t=>st(t)=='over').length,td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(n)).sort(byDue),up=T.filter(t=>t.status!='done'&&t.due&&new Date(t.due)>n).sort(byDue),w=wk();
 return `<div class="hero"><div><h1>${g}, ${esc(S.name)}!</h1><p style="margin:0 0 6px">${td.length?`💪 ${td.length} task dijadwalkan hari ini`:'✨ Belum ada task hari ini'}${ov?`, ${ov} terlambat`:''}${S.streak?` · 🔥 Streak ${S.streak} hari`:''}</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small></div><div class="stats">${stat(td.length,'📅 Task hari ini')}${stat(pe,'⏳ Tertunda')}${stat(dn,'✅ Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'⚡ Deadline 7 hari')}</div></div>
 <div class="g3"><div class="glass p"><h3>📊 Penyelesaian task</h3>${ring(rate)}</div><div class="glass p"><h3>📈 Produktivitas 7 hari</h3>${bars(w[0],w[1])}</div><div class="glass p"><h3>🏆 Skor produktivitas</h3>${ring(Math.max(0,score))}<div class="pr"><i style="width:${rate}%"></i></div><small>${dn} dari ${T.length} task beres, ${pe} pending</small></div></div>
 <div class="g2"><div class="glass p"><h3>📌 Task hari ini</h3>${td.map(row).join('')||empty('🎉','Belum ada task hari ini','Tekan “+ Task” buat mulai')}</div><div class="glass p"><h3>🗓 Jadwal mendatang</h3><div class="tl">${up.slice(0,6).map(t=>`<div><b>${esc(t.title)}</b><small style="display:block">${fd(t.due)}, ${esc(t.cat)}</small></div>`).join('')||empty('🌈','Belum ada jadwal','Santai dulu atau tambah task')}</div></div></div>`},
@@ -494,14 +507,20 @@ cal(){const y=CM.getFullYear(),m=CM.getMonth(),f=new Date(y,m,1).getDay(),dim=ne
 for(let d=1;d<=dim;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`,ts=S.tasks.filter(t=>t.due&&t.due.slice(0,10)==k).sort(byDue);
 c+=`<div class="dc ${k==ymd(now())?'td':''}" ondragover="event.preventDefault()" ondrop="dropD(event,'${k}')" onclick="openTask(0,'${k}')"><b>${d}</b>${ts.slice(0,3).map(t=>`<span class="ch" draggable="true" style="--c:${cc(t)}" ondragstart="drag(event,${t.id});event.stopPropagation()" onclick="event.stopPropagation();openTask(${t.id})">${t.due.slice(11)} ${esc(t.title)}</span>`).join('')}${ts.length>3?`<small>+${ts.length-3} lagi</small>`:''}</div>`}
 return `<div class="tb"><button class="g" onclick="CM.setMonth(CM.getMonth()-1);render()">‹</button><h3 style="margin:0">${CM.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</h3><button class="g" onclick="CM.setMonth(CM.getMonth()+1);render()">›</button><small>Klik hari buat jadwalin, seret task buat pindahin.</small></div><div class="glass p"><div class="cal">${c}</div></div>`},
-rem(){const b=buildBriefing();const o=(k,v,l)=>`<option value="${v}" ${S[k]==v?'selected':''}>${l}</option>`,up=S.tasks.filter(t=>t.status!='done'&&t.due&&t.rem>=0).sort(byDue);
-const todayT=b.tasks;
-return `
+rem(){
+  const b=buildBriefing();
+  const o=(k,v,l)=>`<option value="${v}" ${S[k]==v?'selected':''}>${l}</option>`;
+  const up=S.tasks.filter(t=>t.status!='done'&&t.due&&t.rem>=0).sort(byDue);
+  const todayT=b.tasks;
+  const voices=getVoices().filter(v=>/^id[-_]?ID/i.test(v.lang)||/indonesia/i.test(v.name)||v.lang.startsWith('id'));
+  const cur=pickVoice();
+  const voiceOpts='<option value="">🎯 Otomatis (pilih terbaik)</option>'+voices.map(v=>`<option value="${esc(v.name)}" ${S.vn===v.name?'selected':''}>${esc(v.name)} ${/google/i.test(v.name)?'✨':/microsoft/i.test(v.name)?'🎙':/samsung/i.test(v.name)?'🔊':''}</option>`).join('');
+  return `
 <div class="brief-card">
   <h2>☀️ Daily Briefing</h2>
-  <p>Setiap pagi, aku bakal bacain semua kerjaan kamu hari ini + deadline-nya biar kamu tau harus ngapain aja.</p>
+  <p>Setiap pagi, aku bacain semua kerjaan kamu hari ini + deadline-nya.</p>
   <div class="brief-time">
-    <span style="font-size:12px;color:var(--mu);font-weight:600">Jam briefing:</span>
+    <span style="font-size:12px;color:var(--mu);font-weight:600">Jam:</span>
     <input type="time" value="${S.mbt||'07:00'}" onchange="S.mbt=this.value||'07:00';S.mbd='';save();render()">
     <span class="brief-status ${S.mb?'on':''}">${S.mb?'🟢 Aktif':'⚪ Off'}</span>
     <button class="b" onclick="morning(true)" style="margin-left:auto">▶ Coba sekarang</button>
@@ -511,18 +530,37 @@ return `
     ${b.overdue.length?`<div class="b-item over"><span>⚠️</span><b>${b.overdue.length} terlambat</b><span class="t">${esc(b.overdue[0].title)}${b.overdue.length>1?` +${b.overdue.length-1}`:''}</span></div>`:''}
   </div>
 </div>
+
 <div class="glass p sec">
-  <h3>🔔 Pengingat suara per-task</h3>
+  <h3>🎙 Suara & Pengingat</h3>
   <div class="fm">
+    <label style="grid-column:1/-1">Pilih Suara<select onchange="S.vn=this.value;save();render()">${voiceOpts}</select></label>
     <label>Bahasa<select onchange="S.lang=this.value;save()">${o('lang','id','🇮🇩 Indonesia')}${o('lang','en','🇬🇧 English')}</select></label>
-    <label>Suara<select onchange="S.gender=this.value;save()">${o('gender','f','👩 Wanita')}${o('gender','m','👨 Pria')}</select></label>
+    <label>Kecepatan<input type="range" min=".7" max="1.3" step=".05" value="${S.rate||.95}" oninput="S.rate=+this.value;save()"></label>
+    <label>Nada<input type="range" min=".7" max="1.3" step=".05" value="${S.pitch||1}" oninput="S.pitch=+this.value;save()"></label>
     <label>Volume<input type="range" min="0" max="1" step=".1" value="${S.vol}" oninput="S.vol=+this.value;save()"></label>
+  </div>
+  <div class="voice-info">
+    <span>🎤 Suara aktif:</span><b>${esc(voiceLabel(cur))}</b>
+    ${voices.length===0?'<span class="badge">⚠️ Belum ada voice ID di browser ini</span>':'<span class="badge">'+voices.length+' voice tersedia</span>'}
+  </div>
+  <div class="tb" style="margin-top:12px">
+    <button class="b" onclick="speak(S.lang==='id'?'Halo, saya asisten kamu. Hari ini ada beberapa kerjaan yang harus diselesaikan.':'Hey, I am your assistant. You have some tasks to finish today.')">🔊 Tes Suara</button>
+    <button class="g" onclick="reloadVoices()">🔄 Muat ulang daftar suara</button>
+    <button class="g" onclick="askNotif()">🔔 Aktifkan notifikasi</button>
+  </div>
+  <small style="display:block;margin-top:10px">Kalau suara terdengar seperti robot/AI, coba pilih <b>Google TTS</b> atau <b>Microsoft</b> di dropdown. Di Android, install <b>"Speech Services by Google"</b> dari Play Store dan set bahasa Indonesia biar suaranya natural.</small>
+</div>
+
+<div class="glass p sec">
+  <h3>⏰ Pengingat per-task</h3>
+  <div class="fm">
     <label>Pengingat default<select onchange="S.off=+this.value;save()">${[[0,'Saat deadline'],[5,'5 menit sebelum'],[15,'15 menit sebelum'],[30,'30 menit sebelum'],[60,'1 jam sebelum']].map(([v,l])=>o('off',v,l)).join('')}</select></label>
     <label>Ulangi tiap<select onchange="S.rep=+this.value;save()">${[[0,'Tidak berulang'],[5,'5 menit'],[10,'10 menit'],[30,'30 menit']].map(([v,l])=>o('rep',v,l)).join('')}</select></label>
   </div>
-  <div class="tb" style="margin-top:12px"><button class="b" onclick="speak(S.lang=='id'?'Meeting tim Business Development, 15 menit lagi.':'Hey! You have a meeting with the Business Development team in 15 minutes.');beep()">▶ Preview suara</button><button class="g" onclick="askNotif()">🔔 Aktifkan notifikasi</button></div>
   <small>Reminder cuma bunyi saat tab Kebuka. Tanpa server push, ga jalan kalau browser ditutup.</small>
 </div>
+
 <div class="glass p"><h3>⏰ Reminder terjadwal</h3>${up.map(t=>{const at=t.snz||new Date(t.due)-t.rem*6e4;return `<div class="row"><div class="gr"><b>${esc(t.title)}</b><small>Berbunyi ${fd(at)} ${t.fired?'(sudah)':''}</small></div><button class="g" onclick="snooze(${t.id})">😴 Snooze 5m</button></div>`}).join('')||empty('💤','Belum ada reminder aktif')}</div>`},
 proj(){const g={};S.tasks.forEach(t=>(g[t.cat||'Umum']=g[t.cat||'Umum']||[]).push(t));
 return `<div class="cards">${Object.entries(g).map(([k,a])=>{const d=a.filter(t=>t.status=='done').length,p=Math.round(d/a.length*100);return `<div class="glass p"><h3>${esc(k)}</h3><div class="pr"><i style="width:${p}%"></i></div><small>${d} dari ${a.length} selesai (${p}%)</small>${a.filter(t=>t.status!='done').slice(0,3).map(t=>`<div style="margin-top:6px">• ${esc(t.title)}</div>`).join('')}</div>`}).join('')}</div>`},
@@ -530,8 +568,7 @@ ai(){return `<div class="glass p"><div class="tb"><h3 style="margin:0">✨ Asist
 set(){const sw=(k,l,f)=>`<div class="tg"><span>${l}</span><button role="switch" aria-checked="${!!S[k]}" aria-label="${l}" class="g ${S[k]?'on':''}" onclick="${f||`S.${k}=!S.${k};save();render()`}">${S[k]?'ON':'OFF'}</button></div>`;
 const ini=(S.name||'?').trim().charAt(0).toUpperCase();
 return `
-<div class="glass p sec">
-  <h3>🎨 Tema Warna</h3>
+<div class="glass p sec"><h3>🎨 Tema Warna</h3>
   <div class="theme-picker">${THEMES.map(([k,n,c1,c2,c3])=>`<button class="theme-card ${S.theme==k?'on':''}" onclick="S.theme='${k}';save();render()" title="${n}"><span class="theme-swatch" style="background:linear-gradient(135deg,${c1},${c2} 50%,${c3})"></span><b>${n}</b></button>`).join('')}</div>
   <small style="display:block;margin-top:8px">Pilih tema → seluruh warna app ikut berubah ✨</small>
 </div>
@@ -642,10 +679,6 @@ function npToggle(){const p=$('#np');if(p.hidden){p.innerHTML='<h4>🔔 Notifika
 function askNotif(){if(S.browser){S.browser=false;save();render();return}if(!window.Notification){toast('Browser tidak mendukung notifikasi');return}Notification.requestPermission().then(r=>{S.browser=r=='granted';save();render();toast(r=='granted'?'🔔 Notifikasi aktif!':'Izin ditolak')})}
 function wave(on){document.body.classList.toggle('wv',!!on)}
 function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);g.gain.value=.15*S.vol;o.frequency.value=880;o.start();o.stop(c.currentTime+.25)}catch(e){}}
-function speak(t){if(!window.speechSynthesis){toast('Browser tidak mendukung TTS');return}
-const u=new SpeechSynthesisUtterance(t),lg=S.lang=='id'?'id-ID':'en-US',vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(lg.slice(0,2))),
-p=vs.find(v=>(S.gender=='f'?/female|damayanti|gadis|zira|samantha|karen/i:/\bmale|andika|david|daniel|alex|rishi/i).test(v.name))||vs[0];
-u.lang=lg;u.volume=S.vol;u.rate=S.rate||.95;u.pitch=S.pitch||1;if(p)u.voice=p;u.onstart=()=>wave(1);u.onend=()=>wave(0);u.onerror=e=>{wave(0);if(e.error=='not-allowed')window.__pend=t};speechSynthesis.cancel();speechSynthesis.speak(u)}
 function listen(cb){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast('Browser ini tidak mendukung speech-to-text. Gunakan Chat Mode');return}
 const r=new R();r.lang=S.lang=='id'?'id-ID':'en-US';r.onresult=e=>cb(e.results[0][0].transcript);r.onerror=e=>toast('Mikrofon: '+e.error+'. Pastikan izin diberikan');r.onend=()=>wave(0);wave(1);try{r.start()}catch(e){wave(0)}}
 function micGo(){go('ai');listen(t=>ask(t,1))}
@@ -700,6 +733,13 @@ function mbTick(){
   if(S.mbd==k||hm<at)return;
   S.mbd=k;save();
   setTimeout(()=>morning(true),500);
+}
+function reloadVoices(){
+  if(!window.speechSynthesis){toast('Browser tidak mendukung TTS');return}
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged&&speechSynthesis.onvoiceschanged();
+  render();
+  toast('🔄 Daftar suara dimuat ulang');
 }
 document.addEventListener('click',()=>{if(window.__pend){const t=window.__pend;window.__pend=null;speak(t)}});
 function snooze(id){const t=find(id);t.fired=0;t.snz=Date.now()+3e5;save();toast('😴 Diingatkan lagi 5 menit')}
