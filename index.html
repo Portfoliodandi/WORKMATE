@@ -33,6 +33,18 @@ button{cursor:pointer;border:0;background:none;transition:transform .15s var(--e
 button:active{transform:scale(.96)}
 :focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 
+/* HERO BANNER */
+.hb{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px;min-height:210px;margin-bottom:14px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 55%,#000) 0%,color-mix(in srgb,var(--bg) 92%,#000) 78%);border:1px solid var(--ed);box-shadow:var(--sh)}
+.hb-img{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center}
+.hb::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 15%,rgba(0,0,0,.72) 100%)}
+.hb-scr{position:absolute;z-index:1;right:-12px;top:-8px;width:62%;max-width:260px;color:var(--acc2);pointer-events:none}
+.hb-in{position:relative;z-index:2}
+.hb h1{font-size:clamp(30px,9vw,44px)!important;line-height:1.05;margin:0 0 10px}
+.hb h1 span{color:var(--acc2)}
+.hb p{margin:0 0 4px}
+.hb small{color:rgba(255,255,255,.78)}
+.hb-cam{position:absolute;z-index:3;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid var(--ed);backdrop-filter:blur(10px);display:grid;place-items:center;font-size:16px;cursor:pointer;color:#fff}
+
 /* LOGIN */
 #login{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden;transition:opacity .6s ease,visibility .6s}
 #login.hide{opacity:0;visibility:hidden;pointer-events:none}
@@ -233,7 +245,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
   .wrap{flex:1 1 auto!important;min-height:0!important;min-width:0!important;gap:8px!important;width:100%!important;overflow:hidden!important}
   aside{display:none!important}
 
-  /* ===== BOTTOM BAR: pill full rounded + punuk cembung di tengah ===== */
+  /* ===== BOTTOM BAR: pill full rounded ===== */
   #mobileNav{
     position:fixed!important;
     left:50%!important;
@@ -256,7 +268,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
     overflow:visible!important;
   }
 
-  /* Punuk cembung: ikut geser bareng FAB, tipis & nyatu sama bar */
+  /* Punuk dihapus */
   #mobileNav::before{
     content:none!important;
   }
@@ -506,7 +518,7 @@ function spawnParticles(){const p=$('#particles');if(p.childElementCount)return;
 function doLogin(){const u=$('#lg_user').value.trim()||'Pengguna';const btn=$('#lg_btn');btn.classList.add('loading');setTimeout(()=>{btn.classList.remove('loading');try{localStorage.setItem(USER_KEY,JSON.stringify({name:u,ts:Date.now()}))}catch(e){}S.name=u;S.logged=true;save();$('#login').classList.add('hide');render()},1200)}
 function fpLogin(){const btn=$('#fpBtn'),hint=$('#fpHint');btn.classList.add('active');const t0=performance.now(),dur=900;const tick=()=>{const pct=Math.min(100,(performance.now()-t0)/dur*100);btn.style.setProperty('--p',pct+'%');if(pct<100)requestAnimationFrame(tick);else setTimeout(()=>{btn.classList.remove('active');btn.style.removeProperty('--p');const u=$('#lg_user').value.trim()||'Pengguna';try{localStorage.setItem(USER_KEY,JSON.stringify({name:u,ts:Date.now(),fp:true}))}catch(e){}S.name=u;S.logged=true;save();$('#login').classList.add('hide');render()},150)};hint.textContent='Verifikasi sidik jari…';requestAnimationFrame(tick)}
 (function initFp(){const btn=$('#fpBtn');btn.addEventListener('pointerdown',e=>{e.preventDefault();fpLogin()});btn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')fpLogin()})})();
-function autoLogin(){let u=null;try{u=JSON.parse(localStorage.getItem(USER_KEY)||'null')}catch(e){}if(u&&u.name){setLamp(true);S.name=u.name;S.logged=true;save();setTimeout(()=>{$('#login').classList.add('hide')},250)}}
+function autoLogin(){let u=null;try{u=JSON.parse(localStorage.getItem(USER_KEY)||'null')}catch(e){}if(u&&u.name){setLamp(true);if(!S.name||S.name==='Pengguna')S.name=u.name;S.logged=true;save();setTimeout(()=>{$('#login').classList.add('hide')},250)}}
 
 function load(){try{S=JSON.parse(localStorage.getItem('workmate')||'null')}catch(e){S=null}
 if(S&&!Array.isArray(S.tasks))S=null;
@@ -625,7 +637,7 @@ if(window.speechSynthesis){
 
 const V={
 dash(){const{T,dn,pe,rate,score}=sums(),n=now(),g=greeting(),ov=T.filter(t=>st(t)=='over').length,td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(n)).sort(byDue),up=T.filter(t=>t.status!='done'&&t.due&&new Date(t.due)>n).sort(byDue),w=wk();
-return `<div class="hero"><div><h1>${g}, ${esc(S.name)}!</h1><p style="margin:0 0 6px">${td.length?`💪 ${td.length} task dijadwalkan hari ini`:'✨ Belum ada task hari ini'}${ov?`, ${ov} terlambat`:''}${S.streak?` · 🔥 Streak ${S.streak} hari`:''}</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small></div><div class="stats">${stat(td.length,'📅 Task hari ini')}${stat(pe,'⏳ Tertunda')}${stat(dn,'✅ Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'⚡ Deadline 7 hari')}</div></div>
+return `<div class="hb">${S.hero?`<div class="hb-img" style="background-image:url(${S.hero})"></div>`:''}<svg class="hb-scr" viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M20 112C70 124 120 92 150 52C170 22 192 22 182 46C170 74 120 72 90 102C70 120 112 126 192 86"/></svg><label class="hb-cam" aria-label="Ganti gambar banner">📷<input type="file" accept="image/*" hidden onchange="setHero(this)"></label><div class="hb-in"><h1>${g}<br><span>${esc(S.name)}</span></h1><p>${td.length?`💪 ${td.length} task dijadwalkan hari ini`:'✨ Belum ada task hari ini'}${ov?`, ${ov} terlambat`:''}${S.streak?` · 🔥 Streak ${S.streak} hari`:''}</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small></div></div><div class="hero"><div class="stats">${stat(td.length,'📅 Task hari ini')}${stat(pe,'⏳ Tertunda')}${stat(dn,'✅ Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'⚡ Deadline 7 hari')}</div></div>
 <div class="g3"><div class="glass p"><h3>📊 Penyelesaian task</h3>${ring(rate)}</div><div class="glass p"><h3>📈 Produktivitas 7 hari</h3>${bars(w[0],w[1])}</div><div class="glass p"><h3>🏆 Skor produktivitas</h3>${ring(Math.max(0,score))}<div class="pr"><i style="width:${rate}%"></i></div><small>${dn} dari ${T.length} task beres, ${pe} pending</small></div></div>
 <div class="g2"><div class="glass p"><h3>📌 Task hari ini</h3>${td.map(row).join('')||empty('🎉','Belum ada task hari ini','Tekan “+ Task” buat mulai')}</div><div class="glass p"><h3>🗓 Jadwal mendatang</h3><div class="tl">${up.slice(0,6).map(t=>`<div><b>${esc(t.title)}</b><small style="display:block">${fd(t.due)}, ${esc(t.cat)}</small></div>`).join('')||empty('🌈','Belum ada jadwal','Santai dulu atau tambah task')}</div></div></div>`},
 tasks(){let T=S.tasks.filter(t=>(F=='all'||st(t)==F)&&(!Q||(t.title+t.desc+t.cat).toLowerCase().includes(Q.toLowerCase()))).sort(byDue);
@@ -805,6 +817,7 @@ function moveFab(){
 window.addEventListener('resize',moveFab);
 window.addEventListener('scroll',moveFab,true);
 
+function setHero(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.hero=c.toDataURL('image/jpeg',.8);save();render();toast('🖼 Gambar banner diganti')};im.src=r.result};r.readAsDataURL(f)}
 function mode(){const modes=['blue','red','pink','emerald'];const i=modes.indexOf(S.theme);S.theme=modes[(i+1)%modes.length];save();render();toast('🎨 Tema: '+S.theme)}
 function toast(m,a){const d=document.createElement('div');d.className='toast glass';d.innerHTML=`<span>${esc(m)}</span>`+(a?`<button class="b" onclick="${a[1]};this.parentNode.remove()">${a[0]}</button>`:'');$('#toasts').append(d);setTimeout(()=>d.remove(),a?12000:4000)}
 function tog(id){const t=find(id);if(t.status=='done'){t.status='todo';t.done=null}else{t.status='done';t.done=iso(now());S.nt.unshift({t:iso(now()),m:`Task selesai: ${t.title}`,r:0});toast('✅ Selesai: '+t.title);S.streak=(S.streak||0)+1;S.lastDone=ymd(now())}save();render()}
