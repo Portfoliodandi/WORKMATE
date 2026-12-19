@@ -194,7 +194,6 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 #av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;background:linear-gradient(160deg,var(--acc),var(--o2));color:var(--on);cursor:pointer;font-size:15px;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 40%,transparent)}
 .big{display:block;font-size:28px;font-weight:800;margin-bottom:6px}
 
-/* PENGATURAN */
 .set-wrap{display:flex;flex-direction:column;gap:4px}
 .set-hero{position:relative;border-radius:24px;padding:18px;margin-bottom:6px;background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 30%,var(--bg2)),var(--bg2) 68%);border:1px solid color-mix(in srgb,var(--acc) 38%,transparent);box-shadow:0 20px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.22);overflow:hidden}
 .set-hero::after{content:"";position:absolute;right:-40px;top:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc2) 35%,transparent),transparent 70%);filter:blur(6px);pointer-events:none}
@@ -248,7 +247,6 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 .set-danger{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:20px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc);font-weight:800;font-size:13px;margin-top:14px}
 .set-danger:hover{background:color-mix(in srgb,var(--acc) 20%,transparent)}
 
-/* SWIPE */
 .swipe-wrap{position:relative;overflow:hidden;border-radius:14px;margin-bottom:8px}
 .swipe-wrap .swipe-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:800;font-size:12px;color:#fff;pointer-events:none}
 .swipe-wrap .swipe-bg .left{color:#16a34a}
@@ -256,7 +254,6 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 .swipe-wrap .row{position:relative;z-index:1;background:var(--bg2);margin:0;border-radius:14px;touch-action:pan-y;will-change:transform;transition:transform .18s var(--ease)}
 .swipe-wrap.dragging .row{transition:none}
 
-/* SHEET */
 #sheetBg{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s ease}
 #sheetBg.open{opacity:1;pointer-events:auto}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;background:color-mix(in srgb,var(--bg2) 96%,transparent);border-top-left-radius:24px;border-top-right-radius:24px;padding:14px 18px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.34,1.2,.64,1);max-height:80vh;overflow:auto;box-shadow:0 -18px 50px rgba(0,0,0,.5)}
@@ -267,25 +264,18 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 .sheet-actions{display:flex;gap:8px;margin-top:18px}
 .sheet-actions button{flex:1;padding:12px;border-radius:12px;font-weight:700;font-size:13px}
 
-/* CONFETTI */
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
 .confetti i{position:absolute;width:8px;height:8px;border-radius:2px;top:-10px;animation:confettiFall 1.6s linear forwards}
 @keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 
-/* PTR */
 #ptr{position:fixed;left:50%;top:8px;transform:translateX(-50%) translateY(-60px);z-index:65;background:var(--nav-bg);border:1px solid var(--ed);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;color:var(--mu);transition:transform .2s ease,color .2s;pointer-events:none}
 #ptr.show{transform:translateX(-50%) translateY(0)}
 #ptr.ready{color:var(--acc)}
 
-/* CHIPS */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips button{padding:6px 11px;border-radius:999px;font-size:11px;font-weight:700;background:var(--pn);border:1px solid var(--ln);color:var(--mu);transition:border-color .2s,color .2s,transform .15s}
 .chips button:hover{border-color:var(--acc);color:var(--acc2)}
 .chips button:active{transform:scale(.95)}
-
-/* DEBUG */
-#dbg{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom,0px));left:8px;z-index:66;font-size:10px;background:rgba(0,0,0,.7);color:#9f9;padding:6px 10px;border-radius:10px;max-width:240px;display:none}
-#dbg.show{display:block}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 
@@ -460,20 +450,17 @@ CM.setDate(1);
 const normCat=s=>String(s||'Umum').trim().replace(/\s+/g,' ').replace(/\b\w/g,c=>c.toUpperCase())||'Umum';
 const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms||10)}catch(e){}};
 
-/* PWA */
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=$('#installBtn');if(b)b.classList.add('show')});
 window.addEventListener('appinstalled',()=>{const b=$('#installBtn');if(b)b.classList.remove('show');deferredPrompt=null;toast('🎉 Aplikasi berhasil di-install!')});
 function doInstall(){if(!deferredPrompt){toast('Gunakan menu browser → Add to Home Screen');return}deferredPrompt.prompt();deferredPrompt.userChoice.then(c=>{if(c.outcome==='accepted')toast('Installing…');deferredPrompt=null;const b=$('#installBtn');if(b)b.classList.remove('show')})}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
 
-/* LAMP */
 function setLamp(on){const l=$('#lamp'),g=$('#lampGlow'),sc=$('#scene');l.classList.toggle('on',on);g.classList.toggle('on',on);if(on){spawnParticles();setTimeout(()=>sc.classList.add('lit'),350)}else sc.classList.remove('lit')}
 function pullCord(){const c=$('#cord');c.classList.add('pulled');const next=!$('#lamp').classList.contains('on');setTimeout(()=>{setLamp(next);c.classList.remove('pulled')},160)}
 (function initCord(){const c=$('#cord');c.addEventListener('pointerdown',e=>{e.preventDefault();pullCord()});c.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')pullCord()});c.setAttribute('tabindex','0')})();
 function spawnParticles(){const p=$('#particles');if(p.childElementCount)return;for(let i=0;i<18;i++){const el=document.createElement('i');el.style.left=Math.random()*100+'%';el.style.bottom=Math.random()*30+'%';el.style.animationDuration=(6+Math.random()*8)+'s';el.style.animationDelay=(Math.random()*6)+'s';el.style.opacity=Math.random()*.5+.2;p.appendChild(el)}}
 
-/* LOGIN */
 function doLogin(){const u=$('#lg_user').value.trim()||'Pengguna';const btn=$('#lg_btn');btn.classList.add('loading');vib(10);setTimeout(()=>{btn.classList.remove('loading');try{localStorage.setItem(USER_KEY,JSON.stringify({name:u,ts:Date.now()}))}catch(e){}S.name=u;S.logged=true;save();$('#login').classList.add('hide');render()},1200)}
 function fpLogin(){const btn=$('#fpBtn'),hint=$('#fpHint');btn.classList.add('active');const t0=performance.now(),dur=900;const tick=()=>{const pct=Math.min(100,(performance.now()-t0)/dur*100);btn.style.setProperty('--p',pct+'%');if(pct<100)requestAnimationFrame(tick);else setTimeout(()=>{btn.classList.remove('active');btn.style.removeProperty('--p');const u=$('#lg_user').value.trim()||'Pengguna';try{localStorage.setItem(USER_KEY,JSON.stringify({name:u,ts:Date.now(),fp:true}))}catch(e){}S.name=u;S.logged=true;save();$('#login').classList.add('hide');render()},150)};hint.textContent='Verifikasi sidik jari…';requestAnimationFrame(tick)}
 (function initFp(){const btn=$('#fpBtn');btn.addEventListener('pointerdown',e=>{e.preventDefault();fpLogin()});btn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')fpLogin()})})();
@@ -505,7 +492,6 @@ const row=t=>`<div class="swipe-wrap" data-id="${t.id}"><div class="swipe-bg"><s
 const empty=(emo,msg,sub)=>`<div class="empty"><span class="emo">${emo}</span><b>${msg}</b><small>${sub||''}</small></div>`;
 const greeting=()=>{const H=now().getHours();return H<11?'Selamat pagi':H<15?'Selamat siang':H<19?'Selamat sore':'Selamat malam'};
 
-/* BRIEFING */
 function buildBriefing(){
   const n=now(),today=ymd(n);
   const todayTasks=S.tasks.filter(t=>t.due&&t.due.slice(0,10)==today&&t.status!='done').sort(byDue);
@@ -520,7 +506,6 @@ function buildBriefing(){
   t+='Semangat! 💪';return{text:t,tasks:todayTasks,overdue};
 }
 
-/* ===== VOICE ===== */
 let _voicesLoaded=false;
 function getVoices(){if(!window.speechSynthesis)return [];return speechSynthesis.getVoices()}
 function pickVoice(){
@@ -545,7 +530,6 @@ function speak(t){
 }
 function ting(freq,dur){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);g.gain.value=.05;o.frequency.value=freq;o.start();o.stop(c.currentTime+dur)}catch(e){}}
 
-/* ===== MEMORY & PERSONA ===== */
 function memUpdate(){
   if(!S.mem)return;
   const T=S.tasks;if(!T.length)return;
@@ -558,14 +542,8 @@ function memUpdate(){
   const pend=T.filter(t=>t.status=='pend');if(pend.length)S.memdb.mostPostponed=pend[0].title;
 }
 function personaStyle(){return S.persona||'santai'}
-function sayPersona(kind,text){
-  const p=personaStyle();
-  if(p==='formal')return text;
-  if(p==='tegas')return text.replace(/\./g,'.').replace(/ya/gi,'').trim();
-  return text;
-}
+function sayPersona(kind,text){const p=personaStyle();if(p==='formal')return text;if(p==='tegas')return text.replace(/ya/gi,'').trim();return text}
 
-/* ===== INTENT PARSER ===== */
 const BLN={januari:1,februari:2,maret:3,april:4,mei:5,juni:6,juli:7,agustus:8,september:9,oktober:10,november:11,desember:12};
 const HARI={minggu:0,senin:1,selasa:2,rabu:3,kamis:4,jumat:5,sabtu:6};
 function parseDate(text){
@@ -579,6 +557,8 @@ function parseDate(text){
   const mTang=l.match(/(?:tanggal|tgl)\s*(\d{1,2})/i);if(mTang){const day=+mTang[1];const x=new Date(n.getFullYear(),n.getMonth(),day,9,0);if(x.getDate()===day)return x}
   const mBln=l.match(/(\d{1,2})\s*(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)/i);
   if(mBln){const day=+mBln[1],mon=BLN[mBln[2].toLowerCase()];const x=new Date(n.getFullYear(),mon-1,day,9,0);if(x.getDate()===day)return x}
+  const mBln2=l.match(/(\d{1,2})\s*(jan|feb|mar|apr|mei|jun|jul|agu|sep|okt|nov|des)[a-z]*/i);
+  if(mBln2){const mapShort={jan:1,feb:2,mar:3,apr:4,mei:5,jun:6,jul:7,agu:8,sep:9,okt:10,nov:11,des:12};const day=+mBln2[1],mon=mapShort[mBln2[2].toLowerCase().slice(0,3)];if(mon){const x=new Date(n.getFullYear(),mon-1,day,9,0);if(x.getDate()===day)return x}}
   if(/\bakhir bulan\b/.test(l)){const x=new Date(n.getFullYear(),n.getMonth()+1,0,9,0);return x}
   if(/\bminggu ini\b/.test(l)){const x=new Date(n);const idx=(x.getDay()+6)%7;x.setDate(x.getDate()-idx);x.setHours(9,0,0,0);return x}
   if(/\bminggu depan\b/.test(l)){const x=new Date(n);const idx=(x.getDay()+6)%7;x.setDate(x.getDate()-idx+7);x.setHours(9,0,0,0);return x}
@@ -596,12 +576,7 @@ function parseTime(text){
   else if(/\bmaghrib\b/.test(l))h=18;
   return h!=null?{h,m}:null;
 }
-function parsePriority(text){
-  const l=text.toLowerCase();
-  if(/tinggi|high|urgent|penting|mendesak/.test(l))return 'high';
-  if(/rendah|low|santai/.test(l))return 'low';
-  return 'med';
-}
+function parsePriority(text){const l=text.toLowerCase();if(/tinggi|high|urgent|penting|mendesak/.test(l))return 'high';if(/rendah|low|santai/.test(l))return 'low';return 'med'}
 function parseCategory(text){
   const l=text.toLowerCase();
   const m=l.match(/(?:kategori|project|proyek|buat|untuk)\s+([a-z0-9 ]{2,30})/);
@@ -613,7 +588,6 @@ function parseCategory(text){
   return 'Umum';
 }
 function parseTaskCommand(q){
-  const l=q.toLowerCase();
   const d=parseDate(q)||new Date(now().setHours(9,0,0,0));
   const t=parseTime(q);
   if(t){d.setHours(t.h,t.m,0,0)}
@@ -634,13 +608,8 @@ function parseTaskCommand(q){
   return {title,desc:'Dibuat oleh Asisten',pri,due:iso(d),cat,status:'todo',rem:S.off,est:30,cr:iso(now()),done:null};
 }
 function findTaskByText(q){
-  const l=q.toLowerCase();
-  let best=null,score=0;
-  S.tasks.forEach(t=>{
-    const words=t.title.toLowerCase().split(/\s+/).filter(w=>w.length>2);
-    let s=0;words.forEach(w=>{if(l.includes(w))s++});
-    if(s>score){score=s;best=t}
-  });
+  const l=q.toLowerCase();let best=null,score=0;
+  S.tasks.forEach(t=>{const words=t.title.toLowerCase().split(/\s+/).filter(w=>w.length>2);let s=0;words.forEach(w=>{if(l.includes(w))s++});if(s>score){score=s;best=t}});
   return score>0?best:null;
 }
 function parseIntent(q){
@@ -667,6 +636,9 @@ function parseIntent(q){
   if(/\b(susun|rencana|jadwal harian|time block|agenda besok)\b/.test(l))return 'plan';
   if(/cari\s+|search\s+/.test(l))return 'search';
   if(/kategori\s+|proyek\s+|project\s+/.test(l))return 'byCategory';
+  const hasDate = /tanggal\s*\d{1,2}|tgl\s*\d{1,2}|\d{1,2}\s*(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)|(senin|selasa|rabu|kamis|jumat|sabtu|minggu)\s*(depan|ini)?|besok|lusa|hari ini/.test(l);
+  const askSchedule = /(kerjaan|tugas|task|jadwal|agenda|ada apa|ngapain|aktivitas|kegiatan)/.test(l);
+  if(hasDate && askSchedule && !/\b(tambah|buat|jadwalkan|ingatkan|add|create|schedule|remind|hapus|delete|tandai|selesai)\b/.test(l)) return 'dateLookup';
   if(/\b(tandai|selesai|done|complete|centang)\b/.test(l))return 'markDone';
   if(/\b(hapus|delete|remove|buang)\b/.test(l))return 'deleteTask';
   if(/\b(pindah|geser|ganti.*jam|ubah.*jam|reschedule|move)\b/.test(l))return 'reschedule';
@@ -676,7 +648,6 @@ function parseIntent(q){
   return 'unknown';
 }
 
-/* ===== AI HANDLER ===== */
 const V={
 dash(){const{T,dn,pe,rate,score}=sums(),n=now(),g=greeting(),ov=T.filter(t=>st(t)=='over').length,td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(n)).sort(byDue),up=T.filter(t=>t.status!='done'&&t.due&&new Date(t.due)>n).sort(byDue),w=wk();
 return `<div class="hb">${S.hero?`<div class="hb-img" style="background-image:url(${S.hero})"></div>`:''}<svg class="hb-scr" viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M20 112C70 124 120 92 150 52C170 22 192 22 182 46C170 74 120 72 90 102C70 120 112 126 192 86"/></svg><label class="hb-cam" aria-label="Ganti gambar banner">📷<input type="file" accept="image/*" hidden onchange="setHero(this)"></label><div class="hb-in"><h1>${g}<br><span>${esc(S.name)}</span></h1><p>${td.length?`💪 ${td.length} task dijadwalkan hari ini`:'✨ Belum ada task hari ini'}${ov?`, ${ov} terlambat`:''}${S.streak?` · 🔥 Streak ${S.streak} hari`:''}</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small><div class="hb-quote">"${QUOTE_DAY}"</div></div></div><div class="hero"><div class="stats">${stat(td.length,'📅 Task hari ini')}${stat(pe,'⏳ Tertunda')}${stat(dn,'✅ Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'⚡ Deadline 7 hari')}</div></div>
@@ -759,7 +730,7 @@ proj(){
     </div>`;
   }).join('')}</div>`;
 },
-ai(){return `<div class="glass p"><div class="tb"><h3 style="margin:0">✨ Asisten</h3><div class="wf"><i></i><i></i><i></i><i></i><i></i></div><span style="flex:1"></span><button class="g ${S.aiv?'on':''}" onclick="S.aiv=!S.aiv;save();render()">🎙 Voice Mode: ${S.aiv?'ON':'OFF'}</button><button class="b" onclick="micGo()">🎤 Bicara</button><button class="g" onclick="clearChat()">🗑</button></div><div class="chat" id="chat"></div><div class="tb" style="margin:8px 0 0"><input id="ci" placeholder="Chat Mode: ketik pertanyaan…" onkeydown="if(event.key=='Enter')sendC()"><button class="b" onclick="sendC()">Kirim →</button></div><div class="chips">${['Hari ini','Minggu ini','Yang telat','Mendesak','Tambah task','Statistik','Bantuan'].map(c=>`<button onclick="ask('${c}')">${c}</button>`).join('')}</div><small>Coba: “Apa pekerjaan saya hari ini?”, “Tandai laporan marketing selesai”, “Pindahin meeting jam 10 ke jam 2 siang”, “Gimana performa minggu ini?”.</small></div>`},
+ai(){return `<div class="glass p"><div class="tb"><h3 style="margin:0">✨ Asisten</h3><div class="wf"><i></i><i></i><i></i><i></i><i></i></div><span style="flex:1"></span><button class="g ${S.aiv?'on':''}" onclick="S.aiv=!S.aiv;save();render()">🎙 Voice Mode: ${S.aiv?'ON':'OFF'}</button><button class="b" onclick="micGo()">🎤 Bicara</button><button class="g" onclick="clearChat()">🗑</button></div><div class="chat" id="chat"></div><div class="tb" style="margin:8px 0 0"><input id="ci" placeholder="Chat Mode: ketik pertanyaan…" onkeydown="if(event.key=='Enter')sendC()"><button class="b" onclick="sendC()">Kirim →</button></div><div class="chips">${['Hari ini','Minggu ini','Yang telat','Mendesak','Tambah task','Statistik','Bantuan'].map(c=>`<button onclick="ask('${c}')">${c}</button>`).join('')}</div><small>Coba: “Apa pekerjaan saya hari ini?”, “Tanggal 21 desember gua ada kerjaan apa aja?”, “Tandai laporan marketing selesai”, “Pindahin meeting jam 10 ke jam 2 siang”.</small></div>`},
 set(){
   const sw=(k)=>`<button class="set-sw ${S[k]?'on':''}" role="switch" aria-checked="${!!S[k]}" onclick="S.${k}=!S.${k};save();render();vib(8)"></button>`;
   const ini=(S.name||'?').trim().charAt(0).toUpperCase();
@@ -984,7 +955,6 @@ function sendC(){const i=$('#ci');ask(i.value);i.value=''}
 function paint(){const c=$('#chat');if(c){c.innerHTML=CH.map(m=>`<div class="m ${m.u?'u':''}">${esc(m.t)}</div>`).join('');c.scrollTop=c.scrollHeight}}
 function say(u,t){CH.push({u,t});if(CH.length>100)CH=CH.slice(-100);try{localStorage.setItem(CH_KEY,JSON.stringify(CH))}catch(e){}paint()}
 
-/* ===== ASISTEN HANDLER ===== */
 function ask(q,v){
   q=(q||'').trim();if(!q)return;
   say(1,q);
@@ -1009,7 +979,21 @@ function ask(q,v){
 
   if(intent==='cancel'){pend=null;a='Oke, nggak ada yang diubah.'}
   else if(intent==='repeat' && lastAct){a='Aksi terakhir: '+lastAct+'. Mau ulang?';pend={type:lastAct}}
-  else if(intent==='undo'){if(undoBuf){undoDel();a='Aksi terakhir dibatalkan.'}else a='Nggak ada aksi yang bisa dibatalin.'}
+  else if(intent==='undo'){if(undoBuf){undoDel();a='Aksi terakhir dibatalin.'}else a='Nggak ada aksi yang bisa dibatalin.'}
+  else if(intent==='dateLookup'){
+    const d=parseDate(q);
+    if(!d){a='Tanggalnya nggak kebaca, coba sebutin lagi (misal "21 desember").';}
+    else{
+      const k=ymd(d), td=T.filter(t=>t.due&&t.due.slice(0,10)==k).sort(byDue);
+      const label=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      if(td.length){
+        a=`📅 ${label}, ada ${td.length} kerjaan:\n${td.map(t=>`• ${t.title} — ${new Date(t.due).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}${t.cat?` (${t.cat})`:''}${t.status=='done'?' ✅':''}`).join('\n')}`;
+      } else {
+        a=`📅 ${label}, belum ada kerjaan dijadwalin. Mau gue bikinin?`;
+        chips=['Tambah task'];
+      }
+    }
+  }
   else if(intent==='today'){const td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(now())).sort(byDue);a=td.length?`Pekerjaan hari ini (${td.length}):\n${list(td)}`:'Belum ada pekerjaan hari ini. Santai dulu! 😎'}
   else if(intent==='tomorrow'){const d=new Date();d.setDate(d.getDate()+1);const k=ymd(d);const td=T.filter(t=>t.due&&t.due.slice(0,10)==k).sort(byDue);a=td.length?`Jadwal besok (${k}):\n${list(td)}`:'Belum ada jadwal buat besok.'}
   else if(intent==='week'||intent==='nextweek'){
@@ -1041,7 +1025,7 @@ function ask(q,v){
   }
   else if(intent==='motivasi'){a=QUOTES[Math.floor(Math.random()*QUOTES.length)]}
   else if(intent==='help'){
-    a=`Perintah yang bisa dipake:\n• "hari ini", "besok", "minggu ini", "minggu depan"\n• "belum selesai", "terlambat", "mendesak"\n• "tambah task meeting besok jam 10"\n• "tandai laporan selesai"\n• "hapus task X"\n• "pindahin meeting jam 10 ke jam 2 siang"\n• "ganti prioritas X jadi tinggi"\n• "statistik" / "performa minggu ini"\n• "kapan gue paling produktif?"\n• "pecah tugas presentasi jadi subtask"\n• "susun jadwal besok"\n• "cari laporan", "kategori marketing"\n• "/today /week /pending /stats /help"`
+    a=`Perintah yang bisa dipake:\n• "hari ini", "besok", "minggu ini", "minggu depan"\n• "tanggal 21 desember gua ada kerjaan apa aja?"\n• "belum selesai", "terlambat", "mendesak"\n• "tambah task meeting besok jam 10"\n• "tandai laporan selesai"\n• "hapus task X"\n• "pindahin meeting jam 10 ke jam 2 siang"\n• "ganti prioritas X jadi tinggi"\n• "statistik" / "performa minggu ini"\n• "kapan gue paling produktif?"\n• "pecah tugas presentasi jadi subtask"\n• "susun jadwal besok"\n• "cari laporan", "kategori marketing"\n• "/today /week /pending /stats /help"`
   }
   else if(intent==='clearChat'){clearChat();a='Riwayat chat udah bersih.'}
   else if(intent==='search'){
