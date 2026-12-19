@@ -543,7 +543,7 @@ function wk(){const a=[],l=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate
 function sums(){const T=S.tasks,dn=T.filter(t=>t.status=='done').length,ov=T.filter(t=>st(t)=='over').length,rate=T.length?Math.round(dn/T.length*100):0,score=T.length?Math.round(rate*.7+(100-Math.min(100,ov*25))*.3):0;return{T,dn,ov,pe:T.length-dn,rate,score}}
 const row=t=>{const s=st(t),c=cc(t);return `<div class="row" draggable="true" ondragstart="drag(event,${t.id})"><button class="ck ${s=='done'?'on':''}" onclick="tog(${t.id})" aria-label="Tandai selesai">${s=='done'?'✓':''}</button><div class="gr"><b class="${s=='done'?'dn':''}">${esc(t.title)}</b><small>${esc(t.desc)}</small><div class="tags"><i style="--c:${c}">${s=='done'?'✅ Done':PL[t.pri]}</i><i>${esc(t.cat)}</i><i style="--c:${c}">${SL[s]}</i>${t.due?`<i>⏰ ${fd(t.due)}</i>`:''}${t.rem>=0?'<i style="--c:var(--acc2)">🔔 Pengingat</i>':''}${t.est?`<i>⏱ ${t.est} mnt</i>`:''}</div></div><button class="ic" onclick="openTask(${t.id})" aria-label="Edit">${EDIT}</button><button class="ic" onclick="del(${t.id})" aria-label="Hapus">${XI}</button></div>`};
 const empty=(emo,msg,sub)=>`<div class="empty"><span class="emo">${emo}</span><b>${msg}</b><small>${sub||''}</small></div>`;
-const greeting=()=>{const H=now().getHours();return H<11?'Selamat pagi 🌅':H<15?'Selamat siang ☀️':H<19?'Selamat sore 🌇':'Selamat malam 🌙'};
+const greeting=()=>{const H=now().getHours();return H<11?'Selamat pagi':H<15?'Selamat siang':H<19?'Selamat sore':'Selamat malam'};
 
 /* BRIEFING */
 function buildBriefing(){
