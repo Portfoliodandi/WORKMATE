@@ -37,6 +37,18 @@ button{cursor:pointer;border:0;background:none;transition:transform .15s var(--e
 button:active{transform:scale(.96)}
 :focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 
+.hb{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px;min-height:210px;margin-bottom:14px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 55%,#000) 0%,color-mix(in srgb,var(--bg) 92%,#000) 78%);border:1px solid var(--ed);box-shadow:var(--sh)}
+.hb-img{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center}
+.hb::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 15%,rgba(0,0,0,.72) 100%)}
+.hb-scr{display:none!important}
+.hb-in{position:relative;z-index:2}
+.hb h1{font-size:clamp(30px,9vw,44px)!important;line-height:1.05;margin:0 0 10px}
+.hb h1 span{color:var(--acc2)}
+.hb p{margin:0 0 4px}
+.hb small{color:rgba(255,255,255,.78)}
+.hb-cam{position:absolute;z-index:3;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid var(--ed);backdrop-filter:blur(10px);display:grid;place-items:center;font-size:16px;cursor:pointer;color:#fff}
+.hb-quote{position:relative;z-index:2;font-size:11.5px;font-style:italic;color:var(--acc2);margin-top:8px;opacity:.9}
+
 /* LOGIN LOCK */
 #app.locked{display:none!important}
 #login{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden;transition:opacity .5s ease,visibility .5s}
@@ -238,6 +250,17 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 .set-details .body .btns button.primary{background:linear-gradient(160deg,var(--acc),color-mix(in srgb,var(--acc) 65%,#000));border:0;color:var(--on);box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 45%,transparent)}
 .set-danger{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:20px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc);font-weight:800;font-size:13px;margin-top:14px}
 .set-danger:hover{background:color-mix(in srgb,var(--acc) 20%,transparent)}
+
+.backup-banner{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:14px;border-radius:18px;background:linear-gradient(140deg,color-mix(in srgb,var(--acc) 22%,transparent),color-mix(in srgb,var(--acc2) 10%,transparent));border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);animation:bannerIn .3s var(--ease-back)}
+@keyframes bannerIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.backup-banner .bb-ico{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--acc) 30%,transparent);border:1px solid color-mix(in srgb,var(--acc) 50%,transparent)}
+.backup-banner .bb-txt{flex:1;min-width:0}
+.backup-banner .bb-txt b{display:block;font-size:13px;font-weight:800;color:var(--tx)}
+.backup-banner .bb-txt small{display:block;font-size:11px;color:var(--mu);margin-top:1px}
+.backup-banner button{flex:none;padding:9px 14px;border-radius:11px;font-weight:800;font-size:12px;background:linear-gradient(160deg,var(--acc),color-mix(in srgb,var(--acc) 65%,#000));color:var(--on);box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 45%,transparent)}
+.storage-badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.storage-badge.ok{background:color-mix(in srgb,#22c55e 20%,transparent);border:1px solid color-mix(in srgb,#22c55e 50%,transparent);color:#22c55e}
+.storage-badge.no{background:color-mix(in srgb,#f59e0b 20%,transparent);border:1px solid color-mix(in srgb,#f59e0b 50%,transparent);color:#f59e0b}
 
 .swipe-wrap{position:relative;overflow:hidden;border-radius:14px;margin-bottom:8px;content-visibility:auto;contain-intrinsic-size:auto 92px}
 .swipe-wrap .swipe-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:800;font-size:12px;color:#fff;pointer-events:none}
@@ -454,6 +477,7 @@ const CH_KEY='workmate_chat',USER_KEY='workmate_user',ACC_KEY='workmate_account'
 let CH=JSON.parse(localStorage.getItem(CH_KEY)||'null')||[{u:0,t:'Halo! Saya Asisten kamu sob 👋 Tanyakan pekerjaan hari ini, atau katakan: "Tambahkan task laporan marketing besok jam 10 pagi".'}];
 let lastRef=null,lastParse=null,lastAct=null,voiceLoop=false;
 let wakeLock=null,pomo={t:1500,run:false,id:null};
+let storagePersisted=false;
 CM.setDate(1);
 const normCat=s=>String(s||'Umum').trim().replace(/\s+/g,' ').replace(/\b\w/g,c=>c.toUpperCase())||'Umum';
 const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms||10)}catch(e){}};
@@ -471,6 +495,19 @@ function releaseWake(){try{wakeLock&&wakeLock.release();wakeLock=null}catch(e){}
 /* BATTERY AWARE */
 if('getBattery' in navigator){navigator.getBattery().then(b=>{const upd=()=>{document.body.classList.toggle('battery-save',!b.charging&&b.level<0.2)};b.addEventListener('levelchange',upd);b.addEventListener('chargingchange',upd);upd()}).catch(()=>{})}
 if(navigator.connection&&navigator.connection.saveData){document.body.classList.add('battery-save')}
+
+/* PERSISTENT STORAGE */
+(async function initPersist(){
+  try{
+    if('storage' in navigator&&'persist' in navigator.storage){
+      const already=await navigator.storage.persisted();
+      if(already){storagePersisted=true;logDebug('storage already persisted');return}
+      const granted=await navigator.storage.persist();
+      storagePersisted=granted;logDebug('storage persist:',granted);
+      if(granted&&S&&S.logged){toast('🔒 Data lu diamankan dari auto-cleanup browser')}
+    }
+  }catch(e){logDebug('persist fail',e.message)}
+})();
 
 /* PWA */
 let deferredPrompt=null;
@@ -499,7 +536,7 @@ function pullCord(){const c=$('#cord');c.classList.add('pulled');const next=!$('
 (function initCord(){const c=$('#cord');c.addEventListener('pointerdown',e=>{e.preventDefault();pullCord()});c.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')pullCord()});c.setAttribute('tabindex','0')})();
 function spawnParticles(){const p=$('#particles');if(p.childElementCount)return;for(let i=0;i<18;i++){const el=document.createElement('i');el.style.left=Math.random()*100+'%';el.style.bottom=Math.random()*30+'%';el.style.animationDuration=(6+Math.random()*8)+'s';el.style.animationDelay=(Math.random()*6)+'s';el.style.opacity=Math.random()*.5+.2;p.appendChild(el)}}
 
-/* ===== AUTH (WAJIB LOGIN) ===== */
+/* AUTH */
 async function hashStr(s){
   try{
     if(crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -525,6 +562,8 @@ function unlockApp(name){
   const app=$('#app');if(app)app.classList.remove('locked');
   const login=$('#login');if(login)login.classList.add('hide');
   render();
+  checkBackupReminder();
+  (async()=>{try{if('storage' in navigator&&'persist' in navigator.storage){storagePersisted=await navigator.storage.persist();logDebug('persist after login:',storagePersisted)}}catch(e){}})();
 }
 async function doLogin(){
   const u=$('#lg_user').value.trim(),p=$('#lg_pass').value;
@@ -558,9 +597,7 @@ async function fpLogin(){
 }
 (function initFp(){const btn=$('#fpBtn');btn.addEventListener('pointerdown',e=>{e.preventDefault();if(!btn.classList.contains('disabled'))fpLogin()});btn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')fpLogin()})})();
 $('#lg_pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
-
-/* Tidak ada auto-login — WAJIB login tiap buka app */
-function autoLogin(){/* intentionally disabled: user wajib login */}
+function autoLogin(){/* wajib login */}
 
 /* DATA */
 function load(){try{S=JSON.parse(localStorage.getItem('workmate')||'null')}catch(e){S=null}
@@ -575,6 +612,7 @@ if(!S.persona)S.persona='santai';if(S.mem==null)S.mem=true;if(!S.memdb)S.memdb={
 S.tasks.forEach(t=>{t.cat=normCat(t.cat);if(!t.rep)t.rep='none'});
 if(!S.habits)S.habits=[{n:'Minum air',d:{}},{n:'Olahraga',d:{}},{n:'Baca',d:{}}];
 if(!S.lastBackup)S.lastBackup='';
+if(!S.lastExport)S.lastExport='';
 autoBackup();
 S.logged=false;
 }
@@ -590,6 +628,12 @@ function autoBackup(){
     S.lastBackup=today;save();logDebug('autoBackup',today);
   }catch(e){}
 }
+function daysSince(d){if(!d)return 999;const t=new Date(d+'T00:00:00'),n=new Date(ymd(now())+'T00:00:00');return Math.round((n-t)/864e5)}
+function checkBackupReminder(){
+  const d=daysSince(S.lastExport);
+  if(d>=3&&S.tasks.length>0){toast('💾 Udah '+d+' hari nggak backup — export dulu biar data aman kalau uninstall',['Export',`exportFile()`])}
+}
+
 const find=id=>S.tasks.find(t=>t.id==id),st=t=>t.status!='done'&&t.due&&new Date(t.due)<now()?'over':t.status;
 const cc=t=>{const s=st(t);return s=='done'?'#22c55e':s=='over'?'var(--acc)':PC[t.pri]};
 const fd=s=>new Date(s).toLocaleString(S.lang=='id'?'id-ID':'en-US',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
@@ -766,7 +810,7 @@ function parseIntent(q){
 
 const V={
 dash(){const{T,dn,pe,rate,score}=sums(),n=now(),g=greeting(),ov=T.filter(t=>st(t)=='over').length,td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(n)).sort(byDue),up=T.filter(t=>t.status!='done'&&t.due&&new Date(t.due)>n).sort(byDue),w=wk();
-return `<div class="hb">${S.hero?`<div class="hb-img" style="background-image:url(${S.hero})"></div>`:''}<svg class="hb-scr" viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M20 112C70 124 120 92 150 52C170 22 192 22 182 46C170 74 120 72 90 102C70 120 112 126 192 86"/></svg><label class="hb-cam" aria-label="Ganti gambar banner">📷<input type="file" accept="image/*" hidden onchange="setHero(this)"></label><div class="hb-in"><h1>${g}<br><span>${esc(S.name)}</span></h1><p>${td.length?`💪 ${td.length} task dijadwalkan hari ini`:'✨ Belum ada task hari ini'}${ov?`, ${ov} terlambat`:''}${S.streak?` · 🔥 Streak ${S.streak} hari`:''}</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small><div class="hb-quote">"${QUOTE_DAY}"</div></div></div><div class="hero"><div class="stats">${stat(td.length,'📅 Task hari ini')}${stat(pe,'⏳ Tertunda')}${stat(dn,'✅ Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'⚡ Deadline 7 hari')}</div></div>
+return `<div class="hb">${S.hero?`<div class="hb-img" style="background-image:url(${S.hero})"></div>`:''}<label class="hb-cam" aria-label="Ganti gambar banner">📷<input type="file" accept="image/*" hidden onchange="setHero(this)"></label><div class="hb-in"><h1>${g}<br><span>${esc(S.name)}</span></h1><p>${td.length?`💪 ${td.length} task dijadwalkan hari ini`:'✨ Belum ada task hari ini'}${ov?`, ${ov} terlambat`:''}${S.streak?` · 🔥 Streak ${S.streak} hari`:''}</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small><div class="hb-quote">"${QUOTE_DAY}"</div></div></div><div class="hero"><div class="stats">${stat(td.length,'📅 Task hari ini')}${stat(pe,'⏳ Tertunda')}${stat(dn,'✅ Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'⚡ Deadline 7 hari')}</div></div>
 <div class="g3"><div class="glass p"><h3>📊 Penyelesaian task</h3>${ring(rate)}</div><div class="glass p"><h3>📈 Produktivitas 7 hari</h3>${bars(w[0],w[1])}</div><div class="glass p"><h3>🏆 Skor produktivitas</h3>${ring(Math.max(0,score))}<div class="pr"><i style="width:${rate}%"></i></div><small>${dn} dari ${T.length} task beres, ${pe} pending</small></div></div>
 <div class="g2"><div class="glass p"><h3>📌 Task hari ini</h3>${td.map(row).join('')||empty('🎉','Belum ada task hari ini','Tekan “+ Task” buat mulai')}</div><div class="glass p"><h3>🗓 Jadwal mendatang</h3><div class="tl">${up.slice(0,6).map(t=>`<div><b>${esc(t.title)}</b><small style="display:block">${fd(t.due)}, ${esc(t.cat)}</small></div>`).join('')||empty('🌈','Belum ada jadwal','Santai dulu atau tambah task')}</div></div></div>`},
 tasks(){let T=S.tasks.filter(t=>(F=='all'||st(t)==F)&&(!Q||(t.title+t.desc+t.cat).toLowerCase().includes(Q.toLowerCase()))).sort(byDue);
@@ -863,6 +907,8 @@ set(){
   const ini=(S.name||'?').trim().charAt(0).toUpperCase();
   const {T,dn,pe,score}=sums();
   const light=S.mode==='light';
+  const dExp=daysSince(S.lastExport);
+  const showBanner=dExp>=1||!S.lastExport;
   return `
 <div class="set-wrap">
   <div class="set-hero">
@@ -877,6 +923,7 @@ set(){
       <div class="set-stat"><b>${Math.max(0,score)}%</b><small>SKOR</small></div>
     </div>
   </div>
+  ${showBanner?`<div class="backup-banner"><div class="bb-ico">💾</div><div class="bb-txt"><b>${S.lastExport?'Backup terakhir '+dExp+' hari lalu':'Belum pernah backup'}</b><small>Export dulu biar data aman kalau app di-uninstall</small></div><button onclick="exportFile()">Export</button></div>`:''}
   <div class="set-title">Tampilan</div>
   <div class="set-card">
     <div class="set-row"><div class="set-ico">🌗</div><div class="set-lbl"><b>Mode Terang</b><small>Aktifkan tampilan light mode</small></div><button class="set-sw ${light?'on':''}" onclick="toggleMode()" aria-label="Mode terang"></button></div>
@@ -900,6 +947,18 @@ set(){
     <div class="set-row"><div class="set-ico">🎙</div><div class="set-lbl"><b>Suara</b><small>Text-to-speech</small></div>${sw('voice')}</div>
   </div>
   <div class="set-title">Data & Akun</div>
+  <div class="set-card">
+    <div class="set-row">
+      <div class="set-ico">🔒</div>
+      <div class="set-lbl"><b>Data tersimpan permanen</b><small>${storagePersisted?'Browser nggak akan auto-hapus data lu':'Belum di-izinin browser'}</small></div>
+      <span class="storage-badge ${storagePersisted?'ok':'no'}">${storagePersisted?'✅ ON':'⚠️ OFF'}</span>
+    </div>
+    <div class="set-row">
+      <div class="set-ico">📤</div>
+      <div class="set-lbl"><b>Export backup</b><small>${S.lastExport?'Terakhir: '+S.lastExport:'Belum pernah'}</small></div>
+      <button class="g" style="padding:6px 10px;font-size:11px" onclick="exportFile()">Export</button>
+    </div>
+  </div>
   <details class="set-details">
     <summary><div class="set-ico">💾</div>Backup & Restore<span class="set-chev">›</span></summary>
     <div class="body">Copy JSON backup atau tempel untuk pulihkan data.<textarea readonly onclick="this.select()">${esc(JSON.stringify(S))}</textarea><textarea id="im" placeholder="paste JSON backup…"></textarea><div class="btns"><button class="primary" onclick="exportFile()">⬇ Export .json</button><button onclick="importFile()">📂 Import .json</button></div><div class="btns"><button class="primary" onclick="imp()">⬇ Pulihkan dari teks</button><button onclick="toast('Hapus semua data?',['Ya, reset','resetAll()'])">🗑 Hapus Semua</button></div></div>
@@ -911,7 +970,13 @@ set(){
 function toggleMode(){S.mode=S.mode==='light'?'dark':'light';save();render();vib(10);toast(S.mode==='light'?'☀️ Mode terang aktif':'🌙 Mode gelap aktif')}
 function editName(){const v=prompt('Nama kamu:',S.name||'Pengguna');if(v!==null&&v.trim()){S.name=v.trim();save();render()}}
 function clearChat(silent){CH=[{u:0,t:'Halo! Riwayat chat dibersihin. Ada yang bisa dibantu? 👋'}];try{localStorage.setItem(CH_KEY,JSON.stringify(CH))}catch(e){}paint();if(!silent)toast('🧹 Riwayat chat dibersihkan')}
-function exportFile(){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kerja-dan-backup-'+ymd(now())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('⬇ File backup di-download')}
+function exportFile(){
+  const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kerja-dan-backup-'+ymd(now())+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  S.lastExport=ymd(now());save();render();
+  toast('⬇ File backup di-download — simpan di tempat aman');
+}
 function importFile(){const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.tasks))throw 0;x.nt=x.nt||[];x.view=V[x.view]?x.view:'dash';x.id=Math.max(x.id||0,...x.tasks.map(t=>+t.id||0))+1;S={...S,...x};if(!S.theme)S.theme='blue';if(!S.mode)S.mode='dark';S.tasks.forEach(t=>{t.cat=normCat(t.cat)});save();render();toast('✅ Data dipulihkan')}catch(e){toast('❌ File JSON tidak valid')}};r.readAsText(f)};inp.click()}
 
 function pomoRender(){const el=$('#pomoTime');if(!el)return;const m=Math.floor(pomo.t/60),s=pomo.t%60;el.textContent=pad(m)+':'+pad(s)}
@@ -1284,7 +1349,6 @@ function handleHash(){
   }
 }
 
-/* INIT */
 load();
 render();
 if(S.logged && getAccount()){unlockApp(S.name)}else{lockApp()}
