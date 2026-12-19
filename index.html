@@ -268,7 +268,6 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
     overflow:visible!important;
   }
 
-  /* Punuk dihapus */
   #mobileNav::before{
     content:none!important;
   }
@@ -455,10 +454,11 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 </header>
 <main id="main"></main></div></div>
 
+<!-- URUTAN BARU: Task | Proyek | Ringkasan (TENGAH) | Asisten -->
 <div id="mobileNav">
-  <button data-v="dash" onclick="go('dash',event)"><b id="mnav-dash"></b><span>Ringkasan</span></button>
   <button data-v="tasks" onclick="go('tasks',event)"><b id="mnav-tasks"></b><span>Task</span></button>
   <button data-v="proj" onclick="go('proj',event)"><b id="mnav-proj"></b><span>Proyek</span></button>
+  <button data-v="dash" onclick="go('dash',event)"><b id="mnav-dash"></b><span>Ringkasan</span></button>
   <button data-v="ai" onclick="go('ai',event)"><b id="mnav-ai"></b><span>Asisten</span></button>
 </div>
 
@@ -745,8 +745,8 @@ function render(opts){
   }else{
     document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
   }
-  if(!$('#mnav-dash').childElementCount){
-    $('#mnav-dash').innerHTML=IC.dash;$('#mnav-tasks').innerHTML=IC.tasks;$('#mnav-proj').innerHTML=IC.proj;$('#mnav-ai').innerHTML=IC.ai;
+  if(!$('#mnav-tasks').childElementCount){
+    $('#mnav-tasks').innerHTML=IC.tasks;$('#mnav-proj').innerHTML=IC.proj;$('#mnav-dash').innerHTML=IC.dash;$('#mnav-ai').innerHTML=IC.ai;
     document.querySelectorAll('#moreMenu button')[0].querySelector('b').innerHTML=IC.cal;
     document.querySelectorAll('#moreMenu button')[1].querySelector('b').innerHTML=IC.rem;
     document.querySelectorAll('#moreMenu button')[2].querySelector('b').innerHTML=IC.set;
@@ -779,7 +779,7 @@ function go(v,ev){
   setTimeout(()=>{
     $('#main').innerHTML=`<section class="pg">${V[S.view]()}</section>`;
     const u=S.nt.filter(n=>!n.r).length;$('#bd').textContent=u;$('#bd').hidden=!u;
-    if(S.view=='ai')paint();
+    if(S.view==='ai')paint();
     document.body.dataset.v=S.view;
     main.style.opacity='';main.style.transform='';
     moveFab();
@@ -801,15 +801,13 @@ function moveFab(){
   const rs=document.documentElement.style;
   if(!active){
     rs.setProperty('--fab-x',(nr.left+nr.width/2)+'px');
-    rs.setProperty('--hump-x',(nr.width/2)+'px');
-    if(fabIcon)fabIcon.innerHTML=IC.ai;
+    if(fabIcon)fabIcon.innerHTML=IC.dash;
     return;
   }
   const ar=active.getBoundingClientRect();
   if(!ar.width)return;
   const rel=ar.left-nr.left+ar.width/2;
   rs.setProperty('--fab-x',(nr.left+rel)+'px');
-  rs.setProperty('--hump-x',rel+'px');
   const v=active.dataset.v;
   if(fabIcon&&IC[v])fabIcon.innerHTML=IC[v];
 }
