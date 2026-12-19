@@ -216,7 +216,6 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 .set-val{color:var(--mu);font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .set-val b{color:var(--tx);font-weight:700}
 .set-val input{width:84px;text-align:right;padding:6px 10px;font-size:12.5px;background:rgba(0,0,0,.3);border:1px solid var(--ln);border-radius:10px}
-.set-chev{color:var(--mu);font-size:16px;opacity:.6}
 
 .theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:14px}
 .theme-card{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:rgba(255,255,255,.04);border:1.5px solid var(--ln);color:var(--tx);text-align:left;transition:border-color .2s,transform .2s,background .2s}
@@ -277,7 +276,6 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
     z-index:40!important;
     overflow:visible!important;
   }
-
   #mobileNav::before{content:none!important}
 
   #mobileNav button{
@@ -292,7 +290,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
     justify-content:center!important;
     align-items:center!important;
     gap:3px!important;
-    font-size:9px!important;
+    font-size:8.5px!important;
     color:var(--mu)!important;
     position:relative!important;
     white-space:nowrap!important;
@@ -308,7 +306,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
     transition:transform var(--dur) var(--ease-back),color var(--dur) var(--ease),opacity var(--dur) var(--ease)!important;
   }
   #mobileNav button span{
-    font-size:9px!important;
+    font-size:8.5px!important;
     line-height:1!important;
     opacity:.75;
     max-width:100%!important;
@@ -461,17 +459,19 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 </header>
 <main id="main"></main></div></div>
 
+<!-- 5 MENU: Task | Proyek | Ringkasan (tengah) | Asisten | Pengaturan -->
 <div id="mobileNav">
   <button data-v="tasks" onclick="go('tasks',event)"><b id="mnav-tasks"></b><span>Task</span></button>
   <button data-v="proj" onclick="go('proj',event)"><b id="mnav-proj"></b><span>Proyek</span></button>
   <button data-v="dash" onclick="go('dash',event)"><b id="mnav-dash"></b><span>Ringkasan</span></button>
   <button data-v="ai" onclick="go('ai',event)"><b id="mnav-ai"></b><span>Asisten</span></button>
+  <button data-v="set" onclick="go('set',event)"><b id="mnav-set"></b><span>Pengaturan</span></button>
 </div>
 
+<!-- moreMenu tinggal Kalender & Pengingat -->
 <div id="moreMenu">
   <button data-v="cal" onclick="go('cal',event)"><b></b><span>Kalender</span></button>
   <button data-v="rem" onclick="go('rem',event)"><b></b><span>Pengingat</span></button>
-  <button data-v="set" onclick="go('set',event)"><b></b><span>Pengaturan</span></button>
 </div>
 
 <button id="fab" onclick="fabAction()" aria-label="Menu aktif">
@@ -809,10 +809,10 @@ function render(opts){
     document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
   }
   if(!$('#mnav-tasks').childElementCount){
-    $('#mnav-tasks').innerHTML=IC.tasks;$('#mnav-proj').innerHTML=IC.proj;$('#mnav-dash').innerHTML=IC.dash;$('#mnav-ai').innerHTML=IC.ai;
-    document.querySelectorAll('#moreMenu button')[0].querySelector('b').innerHTML=IC.cal;
-    document.querySelectorAll('#moreMenu button')[1].querySelector('b').innerHTML=IC.rem;
-    document.querySelectorAll('#moreMenu button')[2].querySelector('b').innerHTML=IC.set;
+    $('#mnav-tasks').innerHTML=IC.tasks;$('#mnav-proj').innerHTML=IC.proj;$('#mnav-dash').innerHTML=IC.dash;$('#mnav-ai').innerHTML=IC.ai;$('#mnav-set').innerHTML=IC.set;
+    const mm=document.querySelectorAll('#moreMenu button');
+    if(mm[0])mm[0].querySelector('b').innerHTML=IC.cal;
+    if(mm[1])mm[1].querySelector('b').innerHTML=IC.rem;
   }
   document.querySelectorAll('#mobileNav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
   document.querySelectorAll('#moreMenu button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.view));
