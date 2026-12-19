@@ -459,7 +459,6 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 </header>
 <main id="main"></main></div></div>
 
-<!-- 5 MENU: Task | Proyek | Ringkasan (tengah) | Asisten | Pengaturan -->
 <div id="mobileNav">
   <button data-v="tasks" onclick="go('tasks',event)"><b id="mnav-tasks"></b><span>Task</span></button>
   <button data-v="proj" onclick="go('proj',event)"><b id="mnav-proj"></b><span>Proyek</span></button>
@@ -468,7 +467,6 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
   <button data-v="set" onclick="go('set',event)"><b id="mnav-set"></b><span>Pengaturan</span></button>
 </div>
 
-<!-- moreMenu tinggal Kalender & Pengingat -->
 <div id="moreMenu">
   <button data-v="cal" onclick="go('cal',event)"><b></b><span>Kalender</span></button>
   <button data-v="rem" onclick="go('rem',event)"><b></b><span>Pengingat</span></button>
@@ -507,6 +505,9 @@ const CH_KEY='workmate_chat',USER_KEY='workmate_user';
 let CH=JSON.parse(localStorage.getItem(CH_KEY)||'null')||[{u:0,t:'Halo! Saya Asisten kamu sob 👋 Tanyakan pekerjaan hari ini, atau katakan: "Tambahkan task laporan marketing besok jam 10 pagi".'}];
 CM.setDate(1);
 
+/* Normalisasi kategori */
+const normCat=s=>String(s||'Umum').trim().replace(/\s+/g,' ').replace(/\b\w/g,c=>c.toUpperCase())||'Umum';
+
 /* PWA */
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=$('#installBtn');if(b)b.classList.add('show')});
@@ -536,6 +537,7 @@ T(6,'Update roadmap produk','','med',at(-1,15),'Design','done',-1,60,at(-1,15)),
 if(!S.theme)S.theme='blue';
 if(S.streak==null)S.streak=0;
 if(!S.mbt)S.mbt='07:00';
+S.tasks.forEach(t=>{t.cat=normCat(t.cat)});
 }
 function save(){try{localStorage.setItem('workmate',JSON.stringify(S))}catch(e){}}
 const find=id=>S.tasks.find(t=>t.id==id),st=t=>t.status!='done'&&t.due&&new Date(t.due)<now()?'over':t.status;
@@ -708,8 +710,31 @@ rem(){
 </div>
 
 <div class="glass p"><h3>⏰ Reminder terjadwal</h3>${up.map(t=>{const at=t.snz||new Date(t.due)-t.rem*6e4;return `<div class="row"><div class="gr"><b>${esc(t.title)}</b><small>Berbunyi ${fd(at)} ${t.fired?'(sudah)':''}</small></div><button class="g" onclick="snooze(${t.id})">😴 Snooze 5m</button></div>`}).join('')||empty('💤','Belum ada reminder aktif')}</div>`},
-proj(){const g={};S.tasks.forEach(t=>(g[t.cat||'Umum']=g[t.cat||'Umum']||[]).push(t));
-return `<div class="cards">${Object.entries(g).map(([k,a])=>{const d=a.filter(t=>t.status=='done').length,p=Math.round(d/a.length*100);return `<div class="glass p"><h3>${esc(k)}</h3><div class="pr"><i style="width:${p}%"></i></div><small>${d} dari ${a.length} selesai (${p}%)</small>${a.filter(t=>t.status!='done').slice(0,3).map(t=>`<div style="margin-top:6px">• ${esc(t.title)}</div>`).join('')}</div>`}).join('')}</div>`},
+proj(){
+  const g={};
+  S.tasks.forEach(t=>{
+    const k=normCat(t.cat);
+    (g[k]=g[k]||[]).push(t);
+  });
+  const keys=Object.keys(g).sort((a,b)=>a.localeCompare(b));
+  if(!keys.length)return empty('📁','Belum ada proyek','Tambah task dengan kategori buat mulai');
+  return `<div class="cards">${keys.map(k=>{
+    const a=g[k];
+    const done=a.filter(t=>t.status=='done');
+    const open=a.filter(t=>t.status!='done').sort(byDue);
+    const p=Math.round(done.length/a.length*100);
+    return `<div class="glass p">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
+        <h3 style="margin:0">${esc(k)}</h3>
+        <button class="g" style="padding:5px 10px;font-size:11px" onclick="openTask(0,'${ymd(now())}','${esc(k).replace(/'/g,"\\'")}')">+ Task</button>
+      </div>
+      <div class="pr"><i style="width:${p}%"></i></div>
+      <small>${done.length} dari ${a.length} selesai (${p}%) · ${open.length} belum</small>
+      ${open.length?open.map(t=>`<div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button class="ck ${t.status=='done'?'on':''}" style="width:18px;height:18px;border-radius:6px;font-size:10px" onclick="tog(${t.id})">${t.status=='done'?'✓':''}</button><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.title)}</span><small>${t.due?fd(t.due):''}</small></div>`).join(''):'<div style="margin-top:6px"><small>✅ Semua task di proyek ini selesai!</small></div>'}
+      ${done.length?`<details style="margin-top:8px"><summary style="font-size:11px;color:var(--mu);cursor:pointer">✅ ${done.length} selesai</summary>${done.map(t=>`<div style="margin-top:4px;font-size:12px;opacity:.7">• ${esc(t.title)}</div>`).join('')}</details>`:''}
+    </div>`;
+  }).join('')}</div>`;
+},
 ai(){return `<div class="glass p"><div class="tb"><h3 style="margin:0">✨ Asisten</h3><div class="wf"><i></i><i></i><i></i><i></i><i></i></div><span style="flex:1"></span><button class="g ${S.aiv?'on':''}" onclick="S.aiv=!S.aiv;save();render()">🎙 Voice Mode: ${S.aiv?'ON':'OFF'}</button><button class="b" onclick="micGo()">🎤 Bicara</button></div><div class="chat" id="chat"></div><div class="tb" style="margin:8px 0 0"><input id="ci" placeholder="Chat Mode: ketik pertanyaan…" onkeydown="if(event.key=='Enter')sendC()"><button class="b" onclick="sendC()">Kirim →</button></div><small>Coba: “Apa pekerjaan saya hari ini?”, “Task mana yang paling mendesak?”, “Jadwalkan meeting dengan tim besok pukul 13.00”.</small></div>`},
 set(){
   const sw=(k)=>`<button class="set-sw ${S[k]?'on':''}" role="switch" aria-checked="${!!S[k]}" onclick="S.${k}=!S.${k};save();render()"></button>`;
@@ -888,13 +913,22 @@ function logout(){try{localStorage.removeItem(USER_KEY)}catch(e){}S.logged=false
 function drag(e,id){e.dataTransfer.setData('t',id)}
 function dropS(e,s){e.preventDefault();const t=find(e.dataTransfer.getData('t'));if(!t)return;t.status=s;t.done=s=='done'?iso(now()):null;save();render()}
 function dropD(e,k){e.preventDefault();const t=find(e.dataTransfer.getData('t'));if(!t)return;t.due=k+'T'+(t.due||'09:00').slice(11);t.fired=0;save();render()}
-function openTask(id,day){const t=id?find(id):{title:'',desc:'',pri:'med',due:(day||ymd(now()))+'T09:00',cat:'Umum',status:'todo',rem:S.off,est:30};$('#dt').textContent=id?'Edit Task ✏️':'Task Baru ✨';dlg.dataset.id=id||'';
-$('#f_title').value=t.title;$('#f_desc').value=t.desc;$('#f_due').value=t.due||'';$('#f_pri').value=t.pri;$('#f_cat').value=t.cat;$('#f_st').value=t.status;$('#f_est').value=t.est||'';
-const std=[-1,0,5,15,30,60].includes(t.rem);$('#f_rem').value=std?t.rem:-1;$('#f_remc').value=std?'':t.rem;dlg.showModal()}
-function saveTask(){const title=$('#f_title').value.trim();if(!title){toast('Isi judul task dulu 😅');return}
-const c=$('#f_remc').value,o={title,desc:$('#f_desc').value,due:$('#f_due').value,pri:$('#f_pri').value,cat:$('#f_cat').value||'Umum',status:$('#f_st').value,est:+$('#f_est').value||0,rem:c!==''?+c:+$('#f_rem').value,fired:0,snz:0},id=dlg.dataset.id;
-if(id){const t=find(id);Object.assign(t,o);t.done=o.status=='done'?(t.done||iso(now())):null}else S.tasks.push({...o,id:S.id++,cr:iso(now()),done:o.status=='done'?iso(now()):null});
-save();dlg.close();render();toast('💾 Task disimpan!')}
+function openTask(id,day,cat){
+  const t=id?find(id):{title:'',desc:'',pri:'med',due:(day||ymd(now()))+'T09:00',cat:cat||'Umum',status:'todo',rem:S.off,est:30};
+  $('#dt').textContent=id?'Edit Task ✏️':'Task Baru ✨';dlg.dataset.id=id||'';
+  $('#f_title').value=t.title;$('#f_desc').value=t.desc;$('#f_due').value=t.due||'';$('#f_pri').value=t.pri;$('#f_cat').value=t.cat;$('#f_st').value=t.status;$('#f_est').value=t.est||'';
+  const std=[-1,0,5,15,30,60].includes(t.rem);$('#f_rem').value=std?t.rem:-1;$('#f_remc').value=std?'':t.rem;
+  dlg.showModal();
+}
+function saveTask(){
+  const title=$('#f_title').value.trim();if(!title){toast('Isi judul task dulu 😅');return}
+  const c=$('#f_remc').value;
+  const o={title,desc:$('#f_desc').value,due:$('#f_due').value,pri:$('#f_pri').value,cat:normCat($('#f_cat').value),status:$('#f_st').value,est:+$('#f_est').value||0,rem:c!==''?+c:+$('#f_rem').value,fired:0,snz:0};
+  const id=dlg.dataset.id;
+  if(id){const t=find(id);Object.assign(t,o);t.done=o.status=='done'?(t.done||iso(now())):null}
+  else S.tasks.push({...o,id:S.id++,cr:iso(now()),done:o.status=='done'?iso(now()):null});
+  save();dlg.close();render();toast('💾 Task disimpan!');
+}
 function npToggle(){const p=$('#np');if(p.hidden){p.innerHTML='<h4>🔔 Notifikasi</h4>'+(S.nt.map(n=>`<div class="row"><div class="gr">${esc(n.m)}<small>${fd(n.t)}</small></div></div>`).join('')||empty('💤','Belum ada notifikasi'));p.hidden=false;S.nt.forEach(n=>n.r=1);save();const b=$('#bd');b.hidden=true}else p.hidden=true}
 function askNotif(){if(S.browser){S.browser=false;save();render();return}if(!window.Notification){toast('Browser tidak mendukung notifikasi');return}Notification.requestPermission().then(r=>{S.browser=r=='granted';save();render();toast(r=='granted'?'🔔 Notifikasi aktif!':'Izin ditolak')})}
 function wave(on){document.body.classList.toggle('wv',!!on)}
@@ -963,7 +997,7 @@ function reloadVoices(){
 }
 document.addEventListener('click',()=>{if(window.__pend){const t=window.__pend;window.__pend=null;speak(t)}});
 function snooze(id){const t=find(id);t.fired=0;t.snz=Date.now()+3e5;save();toast('😴 Diingatkan lagi 5 menit')}
-function imp(){try{const x=JSON.parse($('#im').value);if(!Array.isArray(x.tasks))throw 0;x.nt=x.nt||[];x.view=V[x.view]?x.view:'dash';x.id=Math.max(x.id||0,...x.tasks.map(t=>+t.id||0))+1;S={...S,...x};if(!S.theme)S.theme='blue';save();render();toast('✅ Data dipulihkan')}catch(e){toast('❌ JSON backup tidak valid')}}
+function imp(){try{const x=JSON.parse($('#im').value);if(!Array.isArray(x.tasks))throw 0;x.nt=x.nt||[];x.view=V[x.view]?x.view:'dash';x.id=Math.max(x.id||0,...x.tasks.map(t=>+t.id||0))+1;S={...S,...x};if(!S.theme)S.theme='blue';S.tasks.forEach(t=>{t.cat=normCat(t.cat)});save();render();toast('✅ Data dipulihkan')}catch(e){toast('❌ JSON backup tidak valid')}}
 load();render();document.querySelectorAll('[aria-label="Voice Assistant"]').forEach(e=>e.innerHTML=MIC);$('[aria-label=Notifications]').insertAdjacentHTML('afterbegin',BELL);
 setInterval(()=>{mbTick();const n=Date.now();S.tasks.forEach(t=>{if(t.status=='done'||!t.due||t.rem==null||t.rem<0||t.fired)return;const d=new Date(t.due).getTime(),at=t.snz||d-t.rem*6e4;if(n>=at&&n<d+36e5){t.fired=1;t.snz=0;fire(t)}});const c=$('#clk');if(c)c.textContent=now().toLocaleTimeString('id-ID')},5000);
 setInterval(()=>{const c=$('#clk');if(c)c.textContent=now().toLocaleTimeString('id-ID')},1000);
