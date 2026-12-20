@@ -577,6 +577,7 @@ html[data-mode=light] .ai-bar{background:rgba(255,255,255,.92);box-shadow:0 10px
 <label>Deadline<input id="f_due" type="datetime-local"></label>
 <label>Prioritas<select id="f_pri"><option value="high">🔴 Tinggi</option><option value="med">🟡 Sedang</option><option value="low">🔵 Rendah</option></select></label>
 <label>Kategori / Project<input id="f_cat" placeholder="Umum"></label>
+<label>PIC<input id="f_pic" placeholder="Nama penanggung jawab"></label>
 <label>Status<select id="f_st"><option value="todo">Belum mulai</option><option value="prog">Dikerjakan</option><option value="pend">Tertunda</option><option value="done">Selesai</option></select></label>
 <label>Estimasi (menit)<input id="f_est" type="number" min="0"></label>
 <label>Pengingat<select id="f_rem"><option value="-1">Tidak ada</option><option value="0">Saat deadline</option><option value="5">5 menit sebelum</option><option value="15">15 menit sebelum</option><option value="30">30 menit sebelum</option><option value="60">1 jam sebelum</option></select></label>
@@ -622,7 +623,7 @@ const PC={high:'var(--acc)',med:'var(--acc2)',low:'var(--mu)'};
 const THEMES=[['blue','Neon Blue','#4D4DFF','#89CFF0','#0A1930','Tenang'],['red','Crimson Red','#FE2E4B','#FF8A9A','#0F0E0E','Aktif'],['pink','Rose Pink','#D95B96','#F3ADC9','#270D20','Lembut'],['emerald','Emerald Teal','#12DCEF','#5DFFD9','#070707','Segar']];
 const QUOTES=['Satu langkah kecil hari ini lebih baik dari rencana besar besok.','Fokus, selesaikan satu per satu.','Konsistensi mengalahkan intensitas.','Kerja bagus dimulai dari persiapan bagus.','Lu udah lebih jauh dari kemarin.','Jangan nunggu motivasi, mulai aja dulu.','Waktu terbaik buat mulai adalah sekarang.'];
 const QUOTE_DAY=(()=>{const d=new Date();return QUOTES[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%QUOTES.length]})();
-let S,Q='',F='all',CM=new Date(),pend=null,undoBuf=null,ptrStart=0,ptrPulled=0,ptrActive=false;
+let S,Q='',F='all',CM=new Date(),pend=null,undoBuf=null,ptrStart=0,ptrPulled=0,ptrActive=false,draft=null;
 const CH_KEY='workmate_chat',USER_KEY='workmate_user',ACC_KEY='workmate_account';
 let CH=JSON.parse(localStorage.getItem(CH_KEY)||'null')||[{u:0,t:'Halo! Saya Asisten kamu sob 👋 Tanyakan pekerjaan hari ini, atau katakan: "Tambahkan task laporan marketing besok jam 10 pagi".'}];
 let lastRef=null,lastParse=null,lastAct=null,voiceLoop=false;
@@ -695,7 +696,7 @@ const bars=(a,l)=>{const m=Math.max(1,...a);return `<div class="bars">${a.map((v
 const stat=(n,l)=>`<div class="st"><b data-count="${n}">0</b><small>${l}</small></div>`;
 function wk(){const a=[],l=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=ymd(d);a.push(S.tasks.filter(t=>t.done&&t.done.slice(0,10)==k).length);l.push(d.toLocaleDateString('id-ID',{weekday:'short'}))}return[a,l]}
 function sums(){const T=S.tasks,dn=T.filter(t=>t.status=='done').length,ov=T.filter(t=>st(t)=='over').length,rate=T.length?Math.round(dn/T.length*100):0,score=T.length?Math.round(rate*.7+(100-Math.min(100,ov*25))*.3):0;return{T,dn,ov,pe:T.length-dn,rate,score}}
-const rowInner=t=>{const s=st(t),c=cc(t);return `<button class="ck ${s=='done'?'on':''}" onclick="event.stopPropagation();tog(${t.id})" aria-label="Tandai selesai">${s=='done'?CHECK:''}</button><div class="gr"><b class="${s=='done'?'dn':''}">${esc(t.title)}</b><small>${esc(t.desc)}</small><div class="tags"><i style="--c:${c}">${s=='done'?'✅ Done':PL[t.pri]}</i><i>${esc(t.cat)}</i><i style="--c:${c}">${SL[s]}</i>${t.due?`<i>⏰ ${fd(t.due)}</i>`:''}${t.rem>=0?'<i style="--c:var(--acc2)">🔔 Pengingat</i>':''}${t.est?`<i>⏱ ${t.est} mnt</i>`:''}${t.rep&&t.rep!='none'?`<i style="--c:var(--acc2)">🔁 ${t.rep}</i>`:''}</div></div><button class="ic" onclick="event.stopPropagation();openTask(${t.id})" aria-label="Edit">${EDIT}</button><button class="ic" onclick="event.stopPropagation();del(${t.id})" aria-label="Hapus">${XI}</button>`};
+const rowInner=t=>{const s=st(t),c=cc(t);return `<button class="ck ${s=='done'?'on':''}" onclick="event.stopPropagation();tog(${t.id})" aria-label="Tandai selesai">${s=='done'?CHECK:''}</button><div class="gr"><b class="${s=='done'?'dn':''}">${esc(t.title)}</b><small>${esc(t.desc)}</small><div class="tags"><i style="--c:${c}">${s=='done'?'✅ Done':PL[t.pri]}</i><i>${esc(t.cat)}</i><i style="--c:${c}">${SL[s]}</i>${t.due?`<i>⏰ ${fd(t.due)}</i>`:''}${t.rem>=0?'<i style="--c:var(--acc2)">🔔 Pengingat</i>':''}${t.est?`<i>⏱ ${t.est} mnt</i>`:''}${t.rep&&t.rep!='none'?`<i style="--c:var(--acc2)">🔁 ${t.rep}</i>`:''}${t.pic?`<i style="--c:var(--acc2)">👤 ${esc(t.pic)}</i>`:''}</div></div><button class="ic" onclick="event.stopPropagation();openTask(${t.id})" aria-label="Edit">${EDIT}</button><button class="ic" onclick="event.stopPropagation();del(${t.id})" aria-label="Hapus">${XI}</button>`};
 const row=t=>`<div class="swipe-wrap" data-id="${t.id}"><div class="swipe-bg"><span class="left">✓ Selesai</span><span class="right">Hapus ✕</span></div><div class="row" onclick="openSheet(${t.id})" ondragstart="drag(event,${t.id})">${rowInner(t)}</div></div>`;
 const empty=(emo,msg,sub)=>`<div class="empty"><span class="emo">${emo}</span><b>${msg}</b><small>${sub||''}</small></div>`;
 const greeting=()=>{const H=now().getHours();return H<11?'Selamat pagi':H<15?'Selamat siang':H<19?'Selamat sore':'Selamat malam'};
@@ -829,7 +830,7 @@ function parseTaskCommand(q){
   };
 }
 function findTaskByText(q){const l=q.toLowerCase();let best=null,score=0;S.tasks.forEach(t=>{const words=t.title.toLowerCase().split(/\s+/).filter(w=>w.length>2);let s=0;words.forEach(w=>{if(l.includes(w))s++});if(s>score){score=s;best=t}});return score>0?best:null}
-function parseIntent(q){const l=q.toLowerCase().trim();if(/^(ya|iya|ok|oke|yes|lanjut|boleh|gas|setuju)\b/.test(l))return 'confirm';if(/^(tidak|gak|nggak|no|batal|jangan|cancel)\b/.test(l))return 'cancel';if(/^(ulangi|ulang|repeat|lagi)\b/.test(l))return 'repeat';if(/^(batalin|batalkan|undo|gajadi|ga jadi)\b/.test(l))return 'undo';if(/^\/today\b|^hari ini\b|^jadwal hari ini\b|^apa.*hari ini\b|^agenda hari ini\b|^kerjaan hari ini\b|^task hari ini\b/.test(l))return 'today';if(/^\/tomorrow\b|^besok\b/.test(l))return 'tomorrow';if(/^\/week\b|^minggu ini\b|^jadwal minggu ini\b|^rekap minggu\b|^laporan minggu\b|^agenda minggu ini\b|^kerjaan minggu ini\b/.test(l))return 'week';if(/^\/nextweek\b|^minggu depan\b/.test(l))return 'nextweek';if(/^\/pending\b|belum selesai|pending|belum kelar|masih belum/.test(l))return 'pending';if(/^\/done\b|tugas selesai|udah selesai|yang selesai/.test(l))return 'doneList';if(/^\/overdue\b|terlambat|telat|lewat deadline|overdue/.test(l))return 'overdue';if(/^\/urgent\b|mendesak|prioritas|urgent|paling penting/.test(l))return 'urgent';if(/^\/stats\b|statistik|performa|rekap|ringkasan|gimana kerja|gimana performa|berapa task|total task/.test(l))return 'stats';if(/paling produktif|jam berapa|hari apa|kapan.*produktif/.test(l))return 'insightTime';if(/paling sering.*tunda|sering ditunda|postpone/.test(l))return 'insightPostpone';if(/^\/clear\b|hapus.*riwayat|reset chat|bersihin chat/.test(l))return 'clearChat';if(/^\/help\b|bantuan|bisa apa|command|perintah/.test(l))return 'help';if(/semangat|motivasi|quote|kata.*mutiara/.test(l))return 'motivasi';if(/\b(pecah|subtask|breakdown|rinci)\b/.test(l)&&/task|tugas/.test(l))return 'subtask';if(/\b(susun|rencana|jadwal harian|time block|agenda besok)\b/.test(l))return 'plan';if(/cari\s+|search\s+/.test(l))return 'search';if(/kategori\s+|proyek\s+|project\s+/.test(l))return 'byCategory';const hasDate = /tanggal\s*\d{1,2}|tgl\s*\d{1,2}|\d{1,2}\s*(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)|(senin|selasa|rabu|kamis|jumat|sabtu|minggu)\s*(depan|ini)?|besok|lusa|hari ini/.test(l);const askSchedule = /(kerjaan|tugas|task|jadwal|agenda|ada apa|ngapain|aktivitas|kegiatan)/.test(l);if(hasDate && askSchedule && !/\b(tambah|buat|jadwalkan|ingatkan|add|create|schedule|remind|hapus|delete|tandai|selesai)\b/.test(l)) return 'dateLookup';if(/\b(tandai|selesai|done|complete|centang)\b/.test(l))return 'markDone';if(/\b(hapus|delete|remove|buang)\b/.test(l))return 'deleteTask';if(/\b(pindah|geser|ganti.*jam|ubah.*jam|reschedule|move)\b/.test(l))return 'reschedule';if(/\b(ubah|ganti).*prioritas\b/.test(l))return 'setPriority';if(/\b(tambah|buat|jadwalkan|ingatkan|add|create|schedule|remind)\b/.test(l))return 'addTask';if(/\b(ganti nama|rename)\b/.test(l))return 'rename';if(/deadline.*terdekat|terdekat.*deadline|paling deket|paling cepat.*deadline|due.*terdekat|next deadline|deadline paling dekat/.test(l))return 'nearestDeadline';if(/^\/month\b|^bulan ini\b|^jadwal bulan ini\b|^agenda bulan ini\b|^kerjaan bulan ini\b/.test(l))return 'month';if(/^\/nextmonth\b|^bulan depan\b|^jadwal bulan depan\b/.test(l))return 'nextMonth';if(/deadline/.test(l)&&/(minggu ini|bulan ini|hari ini)/.test(l))return 'deadlineRange';return 'unknown'}
+function parseIntent(q){const l=q.toLowerCase().trim();if(/^(ya|iya|ok|oke|yes|lanjut|boleh|gas|setuju)\b/.test(l))return 'confirm';if(/^(tidak|gak|nggak|no|batal|jangan|cancel)\b/.test(l))return 'cancel';if(/^(ulangi|ulang|repeat|lagi)\b/.test(l))return 'repeat';if(/^(batalin|batalkan|undo|gajadi|ga jadi)\b/.test(l))return 'undo';if(/^\/today\b|^hari ini\b|^jadwal hari ini\b|^apa.*hari ini\b|^agenda hari ini\b|^kerjaan hari ini\b|^task hari ini\b/.test(l))return 'today';if(/^\/tomorrow\b|^besok\b/.test(l))return 'tomorrow';if(/^\/week\b|^minggu ini\b|^jadwal minggu ini\b|^rekap minggu\b|^laporan minggu\b|^agenda minggu ini\b|^kerjaan minggu ini\b/.test(l))return 'week';if(/^\/nextweek\b|^minggu depan\b/.test(l))return 'nextweek';if(/^\/pending\b|belum selesai|pending|belum kelar|masih belum/.test(l))return 'pending';if(/^\/done\b|tugas selesai|udah selesai|yang selesai/.test(l))return 'doneList';if(/^\/overdue\b|terlambat|telat|lewat deadline|overdue/.test(l))return 'overdue';if(/^\/urgent\b|mendesak|prioritas|urgent|paling penting/.test(l))return 'urgent';if(/^\/stats\b|statistik|performa|rekap|ringkasan|gimana kerja|gimana performa|berapa task|total task/.test(l))return 'stats';if(/paling produktif|jam berapa|hari apa|kapan.*produktif/.test(l))return 'insightTime';if(/paling sering.*tunda|sering ditunda|postpone/.test(l))return 'insightPostpone';if(/^\/clear\b|hapus.*riwayat|reset chat|bersihin chat/.test(l))return 'clearChat';if(/^\/help\b|bantuan|bisa apa|command|perintah/.test(l))return 'help';if(/semangat|motivasi|quote|kata.*mutiara/.test(l))return 'motivasi';if(/\b(pecah|subtask|breakdown|rinci)\b/.test(l)&&/task|tugas/.test(l))return 'subtask';if(/\b(susun|rencana|jadwal harian|time block|agenda besok)\b/.test(l))return 'plan';if(/cari\s+|search\s+/.test(l))return 'search';if(/kategori\s+|proyek\s+|project\s+/.test(l))return 'byCategory';const hasDate = /tanggal\s*\d{1,2}|tgl\s*\d{1,2}|\d{1,2}\s*(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)|(senin|selasa|rabu|kamis|jumat|sabtu|minggu)\s*(depan|ini)?|besok|lusa|hari ini/.test(l);const askSchedule = /(kerjaan|tugas|task|jadwal|agenda|ada apa|ngapain|aktivitas|kegiatan)/.test(l);if(hasDate && askSchedule && !/\b(tambah|buat|jadwalkan|ingatkan|add|create|schedule|remind|hapus|delete|tandai|selesai)\b/.test(l)) return 'dateLookup';if(/\b(tandai|selesai|done|complete|centang)\b/.test(l))return 'markDone';if(/\b(hapus|delete|remove|buang)\b/.test(l))return 'deleteTask';if(/\b(pindah|geser|ganti.*jam|ubah.*jam|reschedule|move)\b/.test(l))return 'reschedule';if(/\b(ubah|ganti).*prioritas\b/.test(l))return 'setPriority';if(/\b(tambah|tambahkan|buat|buatkan|bikin|bikinin|jadwalkan|ingatkan|add|create|schedule|remind)\b/.test(l))return 'addTask';if(/\b(ganti nama|rename)\b/.test(l))return 'rename';if(/deadline.*terdekat|terdekat.*deadline|paling deket|paling cepat.*deadline|due.*terdekat|next deadline|deadline paling dekat/.test(l))return 'nearestDeadline';if(/^\/month\b|^bulan ini\b|^jadwal bulan ini\b|^agenda bulan ini\b|^kerjaan bulan ini\b/.test(l))return 'month';if(/^\/nextmonth\b|^bulan depan\b|^jadwal bulan depan\b/.test(l))return 'nextMonth';if(/deadline/.test(l)&&/(minggu ini|bulan ini|hari ini)/.test(l))return 'deadlineRange';return 'unknown'}
 
 const V={
 dash(){const{T,dn,pe,rate,score}=sums(),n=now(),g=greeting(),ov=T.filter(t=>st(t)=='over').length,td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(n)).sort(byDue),up=T.filter(t=>t.status!='done'&&t.due&&new Date(t.due)>n).sort(byDue),w=wk();
@@ -1070,7 +1071,7 @@ function openSheet(id){
   $('#sheetBody').innerHTML=`
     <div class="sheet-title">${esc(t.title)}</div>
     ${t.desc?`<p style="color:var(--mu);font-size:13px;margin:0 0 12px">${esc(t.desc)}</p>`:''}
-    <div class="sheet-meta"><span class="tags"><i style="--c:${c}">${PL[t.pri]}</i></span><span class="tags"><i>${esc(t.cat)}</i></span><span class="tags"><i style="--c:${c}">${SL[s]}</i></span>${t.due?`<span class="tags"><i>⏰ ${fd(t.due)}</i></span>`:''}${t.rem>=0?`<span class="tags"><i style="--c:var(--acc2)">🔔 Pengingat</i></span>`:''}</div>
+    <div class="sheet-meta"><span class="tags"><i style="--c:${c}">${PL[t.pri]}</i></span><span class="tags"><i>${esc(t.cat)}</i></span><span class="tags"><i style="--c:${c}">${SL[s]}</i></span>${t.due?`<span class="tags"><i>⏰ ${fd(t.due)}</i></span>`:''}${t.rem>=0?`<span class="tags"><i style="--c:var(--acc2)">🔔 Pengingat</i></span>`:''}${t.pic?`<span class="tags"><i style="--c:var(--acc2)">👤 ${esc(t.pic)}</i></span>`:''}</div>
     <div class="sheet-actions">
       <button class="b" onclick="tog(${t.id});closeSheet()">${s=='done'?'↩ Batal selesai':'✓ Selesai'}</button>
       <button class="g" onclick="closeSheet();openTask(${t.id})">✎ Edit</button>
@@ -1102,8 +1103,8 @@ function logout(){try{localStorage.removeItem(USER_KEY)}catch(e){}S.logged=false
 function drag(e,id){e.dataTransfer.setData('t',id)}
 function dropS(e,s){e.preventDefault();const t=find(e.dataTransfer.getData('t'));if(!t)return;t.status=s;t.done=s=='done'?iso(now()):null;save();render()}
 function dropD(e,k){e.preventDefault();const t=find(e.dataTransfer.getData('t'));if(!t)return;t.due=k+'T'+(t.due||'09:00').slice(11);t.fired=0;save();render()}
-function openTask(id,day,cat){vib(8);const t=id?find(id):{title:'',desc:'',pri:'med',due:(day||ymd(now()))+'T09:00',cat:cat||'Umum',status:'todo',rem:S.off,est:30,rep:'none'};$('#dt').textContent=id?'Edit Task ✏️':'Task Baru ✨';dlg.dataset.id=id||'';$('#f_title').value=t.title;$('#f_desc').value=t.desc;$('#f_due').value=t.due||'';$('#f_pri').value=t.pri;$('#f_cat').value=t.cat;$('#f_st').value=t.status;$('#f_est').value=t.est||'';const std=[-1,0,5,15,30,60].includes(t.rem);$('#f_rem').value=std?t.rem:-1;$('#f_remc').value=std?'':t.rem;$('#f_rep').value=t.rep||'none';dlg.showModal()}
-function saveTask(){const title=$('#f_title').value.trim();if(!title){toast('Isi judul task dulu 😅');return}const c=$('#f_remc').value;const o={title,desc:$('#f_desc').value,due:$('#f_due').value,pri:$('#f_pri').value,cat:normCat($('#f_cat').value),status:$('#f_st').value,est:+$('#f_est').value||0,rem:c!==''?+c:+$('#f_rem').value,fired:0,snz:0,rep:$('#f_rep').value};const id=dlg.dataset.id;if(id){const t=find(id);Object.assign(t,o);t.done=o.status=='done'?(t.done||iso(now())):null}else S.tasks.push({...o,id:S.id++,cr:iso(now()),done:o.status=='done'?iso(now()):null});save();dlg.close();render();toast('💾 Task disimpan!')}
+function openTask(id,day,cat){vib(8);const t=id?find(id):{title:'',desc:'',pri:'med',due:(day||ymd(now()))+'T09:00',cat:cat||'Umum',status:'todo',rem:S.off,est:30,rep:'none',pic:'',start:''};$('#dt').textContent=id?'Edit Task ✏️':'Task Baru ✨';dlg.dataset.id=id||'';$('#f_title').value=t.title;$('#f_desc').value=t.desc;$('#f_due').value=t.due||'';$('#f_pri').value=t.pri;$('#f_cat').value=t.cat;$('#f_st').value=t.status;$('#f_est').value=t.est||'';$('#f_pic').value=t.pic||'';const std=[-1,0,5,15,30,60].includes(t.rem);$('#f_rem').value=std?t.rem:-1;$('#f_remc').value=std?'':t.rem;$('#f_rep').value=t.rep||'none';dlg.showModal()}
+function saveTask(){const title=$('#f_title').value.trim();if(!title){toast('Isi judul task dulu 😅');return}const c=$('#f_remc').value;const o={title,desc:$('#f_desc').value,due:$('#f_due').value,pri:$('#f_pri').value,cat:normCat($('#f_cat').value),status:$('#f_st').value,est:+$('#f_est').value||0,rem:c!==''?+c:+$('#f_rem').value,fired:0,snz:0,rep:$('#f_rep').value,pic:$('#f_pic').value.trim(),start:''};const id=dlg.dataset.id;if(id){const t=find(id);Object.assign(t,o);t.done=o.status=='done'?(t.done||iso(now())):null}else S.tasks.push({...o,id:S.id++,cr:iso(now()),done:o.status=='done'?iso(now()):null});save();dlg.close();render();toast('💾 Task disimpan!')}
 function npToggle(){const p=$('#np');if(p.hidden){p.innerHTML='<h4>🔔 Notifikasi</h4>'+(S.nt.map(n=>`<div class="row"><div class="gr">${esc(n.m)}<small>${fd(n.t)}</small></div></div>`).join('')||empty('💤','Belum ada notifikasi'));p.hidden=false;S.nt.forEach(n=>n.r=1);save();const b=$('#bd');if(b)b.hidden=true}else p.hidden=true}
 function askNotif(){if(S.browser){S.browser=false;save();render();return}if(!window.Notification){toast('Browser tidak mendukung notifikasi');return}Notification.requestPermission().then(r=>{S.browser=r=='granted';save();render();toast(r=='granted'?'🔔 Notifikasi aktif!':'Izin ditolak')})}
 function wave(on){document.body.classList.toggle('wv',!!on)}
@@ -1288,31 +1289,222 @@ function parseColor(c){
   return null;
 }
 
+/* ===== SMART TASK DRAFT HELPERS ===== */
+const BLANK='Belum ditentukan';
+
+function draftHasTitle(d){
+  return d && d.title && d.title.trim().length >= 3 && !/^(task|tugas|baru|new|buat|bikin)$/i.test(d.title.trim());
+}
+function draftToTask(d){
+  return {
+    title: d.title || BLANK,
+    desc: d.desc || '',
+    due: d.due || '',
+    start: d.start || '',
+    pic: d.pic || '',
+    pri: d.pri || 'med',
+    cat: d.cat || 'Umum',
+    status: d.status || 'todo',
+    est: d.est ?? 30,
+    rem: d.rem ?? S.off,
+    remc: d.remc ?? '',
+    rep: d.rep || 'none',
+    cr: iso(now()),
+    done: d.status === 'done' ? iso(now()) : null,
+    fired: 0,
+    snz: 0
+  };
+}
+function draftSummary(d){
+  const lines=[
+    `• Judul: ${d.title || BLANK}`,
+    `• Deskripsi: ${d.desc || BLANK}`,
+    `• Deadline: ${d.due ? fd(d.due) : BLANK}`,
+    `• Prioritas: ${d.pri ? PL[d.pri] : BLANK}`,
+    `• Status: ${d.status ? SL[d.status] : BLANK}`,
+    `• Kategori: ${d.cat || BLANK}`
+  ];
+  if(d.start) lines.splice(2,0,`• Mulai: ${fd(d.start)}`);
+  if(d.pic) lines.splice(3,0,`• PIC: ${d.pic}`);
+  if(d.est) lines.push(`• Estimasi: ${d.est} menit`);
+  if(d.rem>=0) lines.push(`• Pengingat: ${d.rem===0?'Saat deadline':d.rem+' menit sebelum'}`);
+  if(d.rep && d.rep!=='none') lines.push(`• Ulangi: ${d.rep}`);
+  return lines.join('\n');
+}
+function draftIsDuplicate(d){
+  if(!draftHasTitle(d)) return null;
+  const t=d.title.toLowerCase().trim();
+  return S.tasks.find(x=>x.title.toLowerCase().trim()===t);
+}
+function draftIsComplete(d){
+  return draftHasTitle(d) && d.due;
+}
+function draftFill(d, text){
+  const l=text.toLowerCase();
+  const dt=parseDate(text);
+  if(dt) d.due=iso(dt);
+  const tm=parseTime(text);
+  if(tm && d.due){
+    const base=new Date(d.due); base.setHours(tm.h,tm.m,0,0);
+    d.due=iso(base);
+  }
+  if(/tinggi|high|urgent|mendesak|penting/.test(l)) d.pri='high';
+  else if(/rendah|low|santai/.test(l)) d.pri='low';
+  else if(/sedang|med|normal/.test(l)) d.pri='med';
+  const cm=l.match(/(?:kategori|project|proyek)\s+([a-z0-9 ]{2,30})/i);
+  if(cm) d.cat=normCat(cm[1]);
+  if(/\b(done|selesai|udah selesai|sudah selesai)\b/.test(l)) d.status='done';
+  else if(/\b(progress|prog|sedang dikerjakan|dikerjakan)\b/.test(l)) d.status='prog';
+  else if(/\b(pending|tertunda|ditunda)\b/.test(l)) d.status='pend';
+  const em=l.match(/(?:estimasi|est)\s*(\d+)\s*(menit|jam|mnt|m)?/);
+  if(em){ const v=+em[1]; d.est=/jam/.test(em[2]||'')?v*60:v; }
+  const rm=l.match(/pengingat\s*(\d+)\s*(menit|jam)?\s*(sebelum)?/);
+  if(rm){ const v=+rm[1]; d.rem=/jam/.test(rm[2]||'')?v*60:v; d.remc=d.rem; }
+  else if(/tanpa pengingat|no reminder/.test(l)){ d.rem=-1; d.remc=''; }
+  else if(/saat deadline/.test(l)){ d.rem=0; d.remc=0; }
+  if(/setiap hari|harian|daily/.test(l)) d.rep='daily';
+  else if(/setiap minggu|mingguan|weekly/.test(l)) d.rep='weekly';
+  else if(/setiap bulan|bulanan|monthly/.test(l)) d.rep='monthly';
+  const pm=text.match(/(?:pic|penanggung jawab|yang ngurus|dipegang|oleh)\s*[:\-]?\s*([A-Za-z0-9 .'-]{2,30})/i);
+  if(pm) d.pic=pm[1].trim();
+  const dm=text.match(/(?:deskripsi|desc|detail)\s*[:\-]?\s*([^.]+)/i);
+  if(dm) d.desc=dm[1].trim();
+  const sm=l.match(/(?:mulai|start)\s*(?:tanggal|tgl)?\s*([^.]+)/);
+  if(sm){
+    const sd=parseDate(sm[1]);
+    if(sd) d.start=iso(sd);
+  }
+  return d;
+}
+function extractTitleFromText(text){
+  let t=text
+    .replace(/^(tolong|please|dong|ya|bro|bos|kak|min)[,\s]*/i,'')
+    .replace(/(buatkan|buat|bikin|tambahkan|tambah|add|create|jadwalkan|ingatkan)\s*/i,'')
+    .replace(/(sebuah\s*)?(task|tugas|jadwal|pekerjaan)\s*(baru)?\s*/i,'')
+    .replace(/\b(yang|untuk|buat|tentang|mengenai)\b/ig,'')
+    .replace(/(hari ini|besok|lusa|minggu ini|minggu depan|akhir bulan|akhir tahun)/ig,'')
+    .replace(/(tanggal|tgl)\s*\d{1,2}(\s*(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember))?(\s*\d{4})?/ig,'')
+    .replace(/(?:jam|pukul|at)\s*\d{1,2}(?:[.:]\d{2})?\s*(pagi|siang|sore|malam|am|pm)?/ig,'')
+    .replace(/\b(pagi|siang|sore|malam|subuh|maghrib)\b/ig,'')
+    .replace(/\b(prioritas\s*)?(tinggi|sedang|rendah|high|low)\b/ig,'')
+    .replace(/\b(deadline|tenggat|due)\b/ig,'')
+    .replace(/\s+/g,' ')
+    .trim();
+  t=t.replace(/^[-:,.\s]+|[-:,.\s]+$/g,'');
+  if(t.length<3) return '';
+  return t.charAt(0).toUpperCase()+t.slice(1);
+}
+function isGenericAddCommand(q){
+  const l=q.toLowerCase().trim();
+  return /^(tolong\s+)?(buatkan|buat|bikin|tambahkan|tambah|add|create)\s+(sebuah\s+)?(task|tugas|jadwal|pekerjaan)?\s*(baru)?\s*[.!]?$/i.test(l)
+    || /^(buatkan|buat|bikin|tambah|tambahkan)\s+(task|tugas)\s*(baru)?\s*$/i.test(l);
+}
+function isYes(q){ return /^(ya|iya|ok|oke|yes|lanjut|boleh|gas|setuju|betul|benar|simpan|sip|mantap|udah|sudah)\b/i.test(q.trim()); }
+function isNo(q){ return /^(tidak|gak|nggak|no|batal|jangan|cancel|salah|ubah|ganti|revisi|edit)\b/i.test(q.trim()); }
+
 function ask(q,v){
-  q=(q||'').trim();if(!q)return;
+  q=(q||'').trim(); if(!q) return;
   say(1,q);
+
+  const l=q.toLowerCase().trim();
+  let a='', chips=[];
+
+  /* ===== 1. ADA DRAFT AKTIF ===== */
+  if(draft){
+    if(isYes(q) && draftIsComplete(draft)){
+      const dup=draftIsDuplicate(draft);
+      if(dup && !draft._allowDup){
+        a=`Task serupa udah ada: "${dup.title}" (${fd(dup.due)}). Tetap simpan yang baru? (ya/tidak)`;
+        draft._allowDup=true;
+        chips=['Ya','Batal'];
+        say(0,a); if(chips.length)sayChips(chips);
+        return;
+      }
+      const task=draftToTask(draft);
+      S.tasks.push({...task, id:S.id++});
+      save();
+      a=`✅ Task berhasil dibuat dan masuk ke daftar pekerjaan kamu!\n• ${task.title}\n• Deadline: ${task.due?fd(task.due):BLANK}`;
+      draft=null; render();
+      say(0,a); if(v||S.aiv)speak(a);
+      return;
+    }
+    if(isNo(q)){
+      if(/ubah|ganti|revisi|edit/.test(l)){
+        a='Oke, mau ubah bagian mana? Sebutin misalnya "ubah deadline jadi 30 desember" atau "prioritas tinggi".';
+        chips=['Batal'];
+        say(0,a); if(chips.length)sayChips(chips);
+        return;
+      }
+      draft=null;
+      a='Baik, pembuatan task dibatalkan. Nggak ada yang disimpan.';
+      say(0,a); if(v||S.aiv)speak(a);
+      return;
+    }
+    const before={...draft};
+    draftFill(draft, q);
+    const looksLikeTitle = !parseDate(q) && !parseTime(q) && !/tinggi|rendah|sedang|high|low|prioritas/.test(l) && q.length>3;
+    if(looksLikeTitle && (!draftHasTitle(draft) || /^(ubah|ganti|judul|nama)\b/i.test(l))){
+      const t=extractTitleFromText(q.replace(/^(ubah|ganti)\s*(judul|nama)?\s*(jadi)?\s*/i,''));
+      if(t) draft.title=t;
+    }
+    if(draftIsComplete(draft)){
+      a=`Siap! Berikut detail task yang akan dibuat:\n\n${draftSummary(draft)}\n\nApakah task ini sudah sesuai dan boleh disimpan?`;
+      chips=['Ya','Batal','Ubah'];
+      say(0,a); if(chips.length)sayChips(chips);
+      if(v||S.aiv)speak('Task siap disimpan. Konfirmasi ya.');
+      return;
+    }
+    if(!draftHasTitle(draft)){
+      a='Pekerjaan apa yang ingin kamu masukkan ke daftar task?';
+    } else if(!draft.due){
+      a=`Baik, "${draft.title}" sudah gue catat. Kapan deadline pekerjaan tersebut?`;
+    } else {
+      a=`Oke, "${draft.title}" deadline ${fd(draft.due)}. Ada info lain? (prioritas / kategori / PIC) atau ketik "simpan"`;
+      chips=['Simpan','Batal'];
+    }
+    say(0,a); if(chips.length)sayChips(chips);
+    if(v||S.aiv)speak(a);
+    return;
+  }
+
+  /* ===== 2. TIDAK ADA DRAFT — DETEKSI INTENT ===== */
   const intent=parseIntent(q);
-  let a='',chips=[];
-  const l=q.toLowerCase();
   const T=S.tasks;
   const open=T.filter(t=>t.status!='done');
   const list=arr=>arr.map(t=>`• ${t.title} (${fd(t.due)})`).join('\n');
-  if(pend && (intent==='confirm'||intent==='cancel')){
-    if(intent==='confirm'){
-      if(pend.type==='add'){
-        S.tasks.push({...pend.task, id:S.id++});
-        save();
-        a=sayPersona('ok',`Task "${pend.task.title}" sudah dibuat untuk ${fd(pend.task.due)} dengan prioritas ${PL[pend.task.pri]}, kategori ${pend.task.cat}.`);
-      }
-      else if(pend.type==='del'){const t=find(pend.id);if(t){S.tasks=S.tasks.filter(x=>x.id!=t.id);save();a=`Task "${t.title}" sudah dihapus.`}else a='Task-nya udah nggak ada.'}
-      else if(pend.type==='done'){const t=find(pend.id);if(t){t.status='done';t.done=iso(now());save();a=`Task "${t.title}" ditandai selesai. 🎉`}else a='Task-nya nggak ketemu.'}
-      else if(pend.type==='resched'){const t=find(pend.id);if(t){t.due=pend.due;save();a=`"${t.title}" dijadwalin ulang ke ${fd(pend.due)}.`}else a='Task-nya nggak ketemu.'}
-      else if(pend.type==='rename'){S.name=pend.name;save();a=`Nama diganti jadi ${pend.name}.`}
-      render();lastAct=pend.type;pend=null;
-    } else {a='Baik, dibatalkan. Nggak ada yang diubah.';pend=null}
-    say(0,a);if(v||S.aiv)speak(a);return;
+
+  if(isGenericAddCommand(q) || (intent==='addTask' && !extractTitleFromText(q))){
+    draft={};
+    a='Siap! Pekerjaan apa yang ingin kamu masukkan ke dalam daftar task?';
+    chips=['Batal'];
+    say(0,a); if(chips.length)sayChips(chips);
+    if(v||S.aiv)speak(a);
+    return;
   }
-  if(intent==='cancel'){pend=null;a='Oke, nggak ada yang diubah.'}
+
+  if(intent==='addTask'){
+    const title=extractTitleFromText(q);
+    draft={ title };
+    draftFill(draft, q);
+    if(!draft.title || draft.title.length<3){
+      draft=null;
+      a='Judul task-nya belum jelas nih. Coba sebutin pekerjaannya, misal "buat laporan mingguan".';
+      say(0,a); if(v||S.aiv)speak(a);
+      return;
+    }
+    if(draftIsComplete(draft)){
+      a=`Siap! Berikut detail task yang akan dibuat:\n\n${draftSummary(draft)}\n\nApakah task ini sudah sesuai dan boleh disimpan?`;
+      chips=['Ya','Batal','Ubah'];
+    } else {
+      a=`Baik, gue bantu buatkan task "${draft.title}". Kapan deadline pekerjaan tersebut?`;
+      chips=['Batal'];
+    }
+    say(0,a); if(chips.length)sayChips(chips);
+    if(v||S.aiv)speak(a);
+    return;
+  }
+
+  if(intent==='cancel'){draft=null;a='Oke, nggak ada yang diubah.'}
   else if(intent==='repeat' && lastAct){a='Aksi terakhir: '+lastAct+'. Mau ulang?';pend={type:lastAct}}
   else if(intent==='undo'){if(undoBuf){undoDel();a='Aksi terakhir dibatalin.'}else a='Nggak ada aksi yang bisa dibatalin.'}
   else if(intent==='dateLookup'){const d=parseDate(q);if(!d){a='Tanggalnya nggak kebaca, coba sebutin lagi (misal "21 desember").';}else{const k=ymd(d), td=T.filter(t=>t.due&&t.due.slice(0,10)==k).sort(byDue);const label=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(td.length){a=`📅 ${label}, ada ${td.length} kerjaan:\n${td.map(t=>`• ${t.title} — ${new Date(t.due).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}${t.cat?` (${t.cat})`:''}${t.status=='done'?' ✅':''}`).join('\n')}`;}else{a=`📅 ${label}, belum ada kerjaan dijadwalin. Mau gue bikinin?`;chips=['Tambah task'];}}}
@@ -1338,12 +1530,6 @@ function ask(q,v){
   else if(intent==='subtask'){const t=findTaskByText(q)||lastRef;if(t){const steps=['Riset & kumpulin bahan','Draft awal','Desain / finishing','Review & revisi','Latihan / final check'];t.desc=(t.desc?t.desc+'\n':'')+'Checklist:\n'+steps.map((s,i)=>`${i+1}. ${s}`).join('\n');save();a=`Subtask buat "${t.title}" udah ditambahin ke deskripsi:\n`+steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}else a='Task mana yang mau dipecah jadi subtask?'}
   else if(intent==='plan'){const d=parseDate(q)||new Date(now().setDate(now().getDate()+1));const k=ymd(d);const td=T.filter(t=>t.due&&t.due.slice(0,10)==k).sort(byDue);if(!td.length){a=`Belum ada task buat ${k}.`}else{let h=8;const plan=td.map(t=>{const dur=Math.max(30,t.est||45);const s=pad(Math.floor(h/60))+':'+pad(h%60);h+=dur;return `• ${s} — ${t.title} (${dur}m)`}).join('\n');a=`Rencana ${k}:\n${plan}`}}
   else if(intent==='rename'){const m=q.match(/(?:ganti nama|rename)\s+(?:jadi\s+)?(.+)/i);const nm=(m?m[1]:'').trim();if(nm){pend={type:'rename',name:nm};a=`Ganti nama jadi "${nm}"? (ya/tidak)`}else a='Mau ganti nama jadi apa?'}
-  else if(intent==='addTask'){
-    const task=parseTaskCommand(q);
-    pend={type:'add',task};
-    a=`Saya akan bikin task:\n• Judul: ${task.title}\n• Deadline: ${fd(task.due)}\n• Prioritas: ${PL[task.pri]}\n• Kategori: ${task.cat}\n• Status: ${SL[task.status]}\n• Estimasi: ${task.est} menit\n• Pengingat: ${task.rem>=0?task.rem+' menit sebelum':'tidak ada'}\n• Ulangi: ${task.rep}\n• Deskripsi: ${task.desc}\n\nLanjut? (ya/tidak)`;
-    chips=['Ya','Batal'];
-  }
   else if(intent==='nearestDeadline'){
     const open2=T.filter(t=>t.status!='done'&&t.due).sort(byDue);
     if(!open2.length){a='Nggak ada task yang punya deadline. Semua aman! 🎉'}
@@ -1380,9 +1566,8 @@ function ask(q,v){
     const td=T.filter(t=>t.due&&new Date(t.due)>=start&&new Date(t.due)<=end&&t.status!='done').sort(byDue);
     a=td.length?`⏰ Deadline ${label} (${td.length}):\n${list(td)}`:`Nggak ada deadline ${label}. Santai! 😎`;
   }
-  else{a='Hmm, gue belum paham maksud lu. Coba bilang "tambah task meeting besok jam 10", atau ketik "bantuan" buat lihat perintah.';chips=['Hari ini','Tambah task','Bantuan']}
-  if(pend)lastParse=pend;
-  lastRef=findTaskByText(q)||lastRef;
+  else{a='Hmm, gue belum paham maksud lu. Coba bilang "buatkan task meeting besok jam 10", atau ketik "bantuan" buat lihat perintah.';chips=['Hari ini','Tambah task','Bantuan']}
+
   say(0,a);
   if(chips.length)sayChips(chips);
   if(v||S.aiv)speak(a.replace(/\n•/g,'. ').replace(/\n/g,'. '));
