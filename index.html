@@ -13,7 +13,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+
 <style>
+
+/* ===== LUCIDE ICON SIZE FIX ===== */
+button i[data-lucide] svg{width:18px!important;height:18px!important}
+.ic i[data-lucide] svg{width:18px!important;height:18px!important}
+.ck i[data-lucide] svg{width:14px!important;height:14px!important}
+#fab i[data-lucide] svg{width:24px!important;height:24px!important}
+.ai-chip i[data-lucide] svg{width:16px!important;height:16px!important}
+.hdr-search-ico svg{width:17px!important;height:17px!important}
+
 /* ===== HEADER ===== */
 .hdr-search{position:relative;flex:1;min-width:0;display:flex;align-items:center}
 .hdr-search-ico{position:absolute;left:14px;width:17px!important;height:17px!important;color:var(--mu);pointer-events:none}
@@ -609,19 +620,19 @@ const IC={
   ai:'sparkles',
   set:'settings'
 };
-const MIC='mic';
-const BELL='bell';
-const EDIT='pencil';
-const XI='x';
-const CHECK='check';
-const SEND='send';
-const CLOCK='clock';
-const PLUS='plus';
-const CALI='calendar';
-const AGENDA='list';
-const SUN='sun';
-const CHART='bar-chart-3';
-const HELP='help-circle';
+const MIC='<i data-lucide="mic"></i>';
+const BELL='<i data-lucide="bell"></i>';
+const EDIT='<i data-lucide="pencil"></i>';
+const XI='<i data-lucide="x"></i>';
+const CHECK='<i data-lucide="check"></i>';
+const SEND='<i data-lucide="send"></i>';
+const CLOCK='<i data-lucide="clock"></i>';
+const PLUS='<i data-lucide="plus"></i>';
+const CALI='<i data-lucide="calendar"></i>';
+const AGENDA='<i data-lucide="list"></i>';
+const SUN='<i data-lucide="sun"></i>';
+const CHART='<i data-lucide="bar-chart-3"></i>';
+const HELP='<i data-lucide="help-circle"></i>';
 
 const PL={high:'🔴 Tinggi',med:'🟡 Sedang',low:'🔵 Rendah'},SL={todo:'Belum mulai',prog:'Dikerjakan',pend:'Tertunda',done:'Selesai',over:'Terlambat'};
 const PC={high:'var(--acc)',med:'var(--acc2)',low:'var(--mu)'};
@@ -839,9 +850,9 @@ function parseIntent(q){const l=q.toLowerCase().trim();if(/^(ya|iya|ok|oke|yes|l
 
 const V={
 dash(){const{T,dn,pe,rate,score}=sums(),n=now(),g=greeting(),ov=T.filter(t=>st(t)=='over').length,td=T.filter(t=>t.due&&t.due.slice(0,10)==ymd(n)).sort(byDue),up=T.filter(t=>t.status!='done'&&t.due&&new Date(t.due)>n).sort(byDue),w=wk();
-return `<div class="hb">${S.hero?`<div class="hb-img" style="background-image:url(${S.hero})"></div>`:''}<label class="hb-cam" aria-label="Ganti gambar banner">📷<input type="file" accept="image/*" hidden onchange="setHero(this)"></label><div class="hb-in"><h1>${g}<br><span>${esc(S.name)}</span></h1><p>${td.length?`💪 ${td.length} task dijadwalkan hari ini`:'✨ Belum ada task hari ini'}${ov?`, ${ov} terlambat`:''}${S.streak?` · 🔥 Streak ${S.streak} hari`:''}</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small><div class="hb-quote">"${QUOTE_DAY}"</div></div></div><div class="hero"><div class="stats">${stat(td.length,'📅 Task hari ini')}${stat(pe,'⏳ Tertunda')}${stat(dn,'✅ Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'⚡ Deadline 7 hari')}</div></div>
-<div class="g3"><div class="glass p"><h3>📊 Penyelesaian task</h3>${ring(rate)}</div><div class="glass p"><h3>📈 Produktivitas 7 hari</h3>${bars(w[0],w[1])}</div><div class="glass p"><h3>🏆 Skor produktivitas</h3>${ring(Math.max(0,score))}<div class="pr"><i style="width:${rate}%"></i></div><small>${dn} dari ${T.length} task beres, ${pe} pending</small></div></div>
-<div class="g2"><div class="glass p"><h3>📌 Task hari ini</h3>${td.map(row).join('')||empty('🎉','Belum ada task hari ini','Tekan “+ Task” buat mulai')}</div><div class="glass p"><h3>🗓 Jadwal mendatang</h3><div class="tl">${up.slice(0,6).map(t=>`<div><b>${esc(t.title)}</b><small style="display:block">${fd(t.due)}, ${esc(t.cat)}</small></div>`).join('')||empty('🌈','Belum ada jadwal','Santai dulu atau tambah task')}</div></div></div>`},
+return `<div class="hb">${S.hero?`<div class="hb-img" style="background-image:url(${S.hero})"></div>`:''}<label class="hb-cam" aria-label="Ganti gambar banner">📷<input type="file" accept="image/*" hidden onchange="setHero(this)"></label><div class="hb-in"><h1>${g}<br><span>${esc(S.name)}</span></h1><p>${td.length?`${td.length} task dijadwalkan hari ini`:'✨ Belum ada task hari ini'}${ov?`, ${ov} terlambat`:''}${S.streak?` · Streak ${S.streak} hari`:''}</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small><div class="hb-quote">"${QUOTE_DAY}"</div></div></div><div class="hero"><div class="stats">${stat(td.length,'Task hari ini')}${stat(pe,'Tertunda')}${stat(dn,'Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'Deadline 7 hari')}</div></div>
+<div class="g3"><div class="glass p"><h3>Penyelesaian task</h3>${ring(rate)}</div><div class="glass p"><h3>Produktivitas 7 hari</h3>${bars(w[0],w[1])}</div><div class="glass p"><h3>Skor produktivitas</h3>${ring(Math.max(0,score))}<div class="pr"><i style="width:${rate}%"></i></div><small>${dn} dari ${T.length} task beres, ${pe} pending</small></div></div>
+<div class="g2"><div class="glass p"><h3>Task hari ini</h3>${td.map(row).join('')||empty('Belum ada task hari ini','Tekan “+ Task” buat mulai')}</div><div class="glass p"><h3>Jadwal mendatang</h3><div class="tl">${up.slice(0,6).map(t=>`<div><b>${esc(t.title)}</b><small style="display:block">${fd(t.due)}, ${esc(t.cat)}</small></div>`).join('')||empty('Belum ada jadwal','Santai dulu atau tambah task')}</div></div></div>`},
 
 tasks(){
   let T=S.tasks.filter(t=>(F=='all'||st(t)==F)&&(!Q||(t.title+t.desc+t.cat).toLowerCase().includes(Q.toLowerCase()))).sort(byDue);
@@ -858,11 +869,11 @@ tasks(){
   else if(S.tv==='over'){ T=T.filter(t=>st(t)==='over').sort(byDue); }
   else if(S.tv==='all'){ T=T.filter(t=>st(t)!=='done').sort(byDue); }
 
-  const body=`<div class="col">${T.map(row).join('')||empty('🔍','Tidak ada task yang cocok','Coba kata kunci lain atau ganti filter')}</div>`;
+  const body=`<div class="col">${T.map(row).join('')||empty('Tidak ada task yang cocok','Coba kata kunci lain atau ganti filter')}</div>`;
 
   return `<div class="tb">
-    ${[['focus','🎯 Fokus'],['all','📋 Semua'],['over','⚠️ Overdue']].map(([k,n])=>`<button class="g ${S.tv===k?'on':''}" onclick="S.tv='${k}';save();render()">${n}</button>`).join('')}
-    <button class="g" onclick="go('cal')">📅 Kalender</button>
+    ${[['focus','Fokus'],['all','Semua'],['over','Overdue']].map(([k,n])=>`<button class="g ${S.tv===k?'on':''}" onclick="S.tv='${k}';save();render()">${n}</button>`).join('')}
+    <button class="g" onclick="go('cal')">Kalender</button>
     <select style="width:auto" onchange="F=this.value;render()">
       ${['all','todo','prog','pend','done','over'].map(k=>`<option value="${k}" ${F==k?'selected':''}>${k=='all'?'Semua status':SL[k]}</option>`).join('')}
     </select>
