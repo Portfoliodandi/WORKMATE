@@ -675,10 +675,10 @@ function load(){try{S=JSON.parse(localStorage.getItem('workmate')||'null')}catch
 if(S&&!Array.isArray(S.tasks))S=null;
 if(!S){const at=(d,h,m=0)=>{const x=new Date();x.setDate(x.getDate()+d);x.setHours(h,m,0,0);return iso(x)};
 const T=(id,title,desc,pri,due,cat,status,rem,est,done)=>({id,title,desc,pri,due,cat,status,rem,est,cr:at(-6,9),done:done||null});
-S={mb:true,mbt:'07:00',rate:.95,pitch:1,vn:'',mbd:'',name:'Pengguna',theme:'blue',mode:'dark',glass:true,col:false,lang:'id',gender:'f',vol:.8,off:15,rep:0,sound:true,voice:true,browser:false,aiv:false,view:'dash',tv:'list',id:20,nt:[],logged:false,streak:0,lastDone:'',
+S={mb:true,mbt:'07:00',rate:.95,pitch:1,vn:'',mbd:'',name:'Pengguna',theme:'blue',mode:'dark',glass:true,col:false,lang:'id',gender:'f',vol:.8,off:15,rep:0,sound:true,voice:true,browser:false,aiv:false,view:'dash',tv:'focus',id:20,nt:[],logged:false,streak:0,lastDone:'',
 tasks:[T(1,'Finalisasi desain presentasi','Slide untuk review klien','high',at(0,23,30),'Design','prog',30,90),T(2,'Meeting tim Business Development','Bahas target kuartal','med',at(0,23,0),'Meeting','todo',15,45),T(3,'Follow up client','Kirim penawaran revisi','high',at(1,11),'Sales','todo',5,30),T(4,'Laporan marketing mingguan','Ringkas performa kampanye','med',at(1,10),'Marketing','todo',15,60),T(5,'Review proposal vendor','Bandingkan 3 penawaran','low',at(3,13),'Operasional','pend',60,45),
 T(6,'Update roadmap produk','','med',at(-1,15),'Design','done',-1,60,at(-1,15)),T(7,'Rapikan arsip dokumen','','low',at(-2,12),'Operasional','done',-1,30,at(-2,12)),T(8,'Kirim invoice','','high',at(-3,10),'Sales','done',-1,20,at(-3,10)),T(9,'Standup mingguan','','low',at(-3,9),'Meeting','done',-1,15,at(-3,9)),T(10,'Riset kompetitor','','med',at(-5,14),'Marketing','done',-1,90,at(-5,14))]}}
-if(!S.theme)S.theme='blue';if(!S.mode)S.mode='dark';if(S.streak==null)S.streak=0;if(!S.mbt)S.mbt='07:00';if(!S.persona)S.persona='santai';if(S.mem==null)S.mem=true;if(!S.memdb)S.memdb={};if(!S.lastBackup)S.lastBackup='';if(!S.lastExport)S.lastExport='';
+if(!S.theme)S.theme='blue';if(!S.mode)S.mode='dark';if(S.streak==null)S.streak=0;if(!S.mbt)S.mbt='07:00';if(!S.persona)S.persona='santai';if(S.mem==null)S.mem=true;if(!S.memdb)S.memdb={};if(!S.lastBackup)S.lastBackup='';if(!S.lastExport)S.lastExport='';if(!S.tv||!['focus','all','over'].includes(S.tv))S.tv='focus';
 S.tasks.forEach(t=>{t.cat=normCat(t.cat);if(!t.rep)t.rep='none'});
 autoBackup();S.logged=false;
 }
@@ -837,9 +837,34 @@ dash(){const{T,dn,pe,rate,score}=sums(),n=now(),g=greeting(),ov=T.filter(t=>st(t
 return `<div class="hb">${S.hero?`<div class="hb-img" style="background-image:url(${S.hero})"></div>`:''}<label class="hb-cam" aria-label="Ganti gambar banner">📷<input type="file" accept="image/*" hidden onchange="setHero(this)"></label><div class="hb-in"><h1>${g}<br><span>${esc(S.name)}</span></h1><p>${td.length?`💪 ${td.length} task dijadwalkan hari ini`:'✨ Belum ada task hari ini'}${ov?`, ${ov} terlambat`:''}${S.streak?` · 🔥 Streak ${S.streak} hari`:''}</p><small>${n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, <span id="clk"></span></small><div class="hb-quote">"${QUOTE_DAY}"</div></div></div><div class="hero"><div class="stats">${stat(td.length,'📅 Task hari ini')}${stat(pe,'⏳ Tertunda')}${stat(dn,'✅ Selesai')}${stat(up.filter(t=>new Date(t.due)-n<6048e5).length,'⚡ Deadline 7 hari')}</div></div>
 <div class="g3"><div class="glass p"><h3>📊 Penyelesaian task</h3>${ring(rate)}</div><div class="glass p"><h3>📈 Produktivitas 7 hari</h3>${bars(w[0],w[1])}</div><div class="glass p"><h3>🏆 Skor produktivitas</h3>${ring(Math.max(0,score))}<div class="pr"><i style="width:${rate}%"></i></div><small>${dn} dari ${T.length} task beres, ${pe} pending</small></div></div>
 <div class="g2"><div class="glass p"><h3>📌 Task hari ini</h3>${td.map(row).join('')||empty('🎉','Belum ada task hari ini','Tekan “+ Task” buat mulai')}</div><div class="glass p"><h3>🗓 Jadwal mendatang</h3><div class="tl">${up.slice(0,6).map(t=>`<div><b>${esc(t.title)}</b><small style="display:block">${fd(t.due)}, ${esc(t.cat)}</small></div>`).join('')||empty('🌈','Belum ada jadwal','Santai dulu atau tambah task')}</div></div></div>`},
-tasks(){let T=S.tasks.filter(t=>(F=='all'||st(t)==F)&&(!Q||(t.title+t.desc+t.cat).toLowerCase().includes(Q.toLowerCase()))).sort(byDue);
-const body=S.tv=='kan'?`<div class="kan">${[['todo','Belum mulai'],['prog','Dikerjakan'],['pend','Tertunda'],['done','Selesai']].map(([k,n])=>`<div class="col glass" ondragover="event.preventDefault()" ondrop="dropS(event,'${k}')"><h4>${n} <small>${T.filter(t=>t.status==k).length}</small></h4>${T.filter(t=>t.status==k).map(row).join('')||empty('✨','Kosong')}</div>`).join('')}</div>`:`<div class="${S.tv=='grid'?'cards':''}">${T.map(row).join('')||empty('🔍','Tidak ada task yang cocok','Coba kata kunci lain atau ganti filter')}</div>`;
-return `<div class="tb">${[['list','📋 List'],['grid','🔲 Grid'],['kan','📊 Kanban']].map(([k,n])=>`<button class="g ${S.tv==k?'on':''}" onclick="S.tv='${k}';save();render()">${n}</button>`).join('')}<button class="g" onclick="go('cal')">📅 Kalender</button><select style="width:auto" onchange="F=this.value;render()">${['all','todo','prog','pend','done','over'].map(k=>`<option value="${k}" ${F==k?'selected':''}>${k=='all'?'Semua status':SL[k]}</option>`).join('')}</select><button class="b" onclick="openTask()">+ Task baru</button></div>${body}`},
+
+tasks(){
+  let T=S.tasks.filter(t=>(F=='all'||st(t)==F)&&(!Q||(t.title+t.desc+t.cat).toLowerCase().includes(Q.toLowerCase()))).sort(byDue);
+
+  // Filter mode fokus (tv)
+  if(S.tv==='focus'){
+    const besok=ymd(new Date(Date.now()+864e5));
+    T=T.filter(t=>{
+      if(st(t)==='done')return false;
+      if(!t.due)return false;
+      return t.due.slice(0,10)<=besok;
+    }).sort(byDue);
+  }
+  else if(S.tv==='over'){ T=T.filter(t=>st(t)==='over').sort(byDue); }
+  else if(S.tv==='all'){ T=T.filter(t=>st(t)!=='done').sort(byDue); }
+
+  const body=`<div class="col">${T.map(row).join('')||empty('🔍','Tidak ada task yang cocok','Coba kata kunci lain atau ganti filter')}</div>`;
+
+  return `<div class="tb">
+    ${[['focus','🎯 Fokus'],['all','📋 Semua'],['over','⚠️ Overdue']].map(([k,n])=>`<button class="g ${S.tv===k?'on':''}" onclick="S.tv='${k}';save();render()">${n}</button>`).join('')}
+    <button class="g" onclick="go('cal')">📅 Kalender</button>
+    <select style="width:auto" onchange="F=this.value;render()">
+      ${['all','todo','prog','pend','done','over'].map(k=>`<option value="${k}" ${F==k?'selected':''}>${k=='all'?'Semua status':SL[k]}</option>`).join('')}
+    </select>
+    <button class="b" onclick="openTask()">+ Task baru</button>
+  </div>${body}`;
+},
+
 cal(){const y=CM.getFullYear(),m=CM.getMonth(),f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();let c=['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(d=>`<small style="text-align:center">${d}</small>`).join('')+'<div class="dc e"></div>'.repeat(f);
 for(let d=1;d<=dim;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`,ts=S.tasks.filter(t=>t.due&&t.due.slice(0,10)==k).sort(byDue);
 c+=`<div class="dc ${k==ymd(now())?'td':''}" ondragover="event.preventDefault()" ondrop="dropD(event,'${k}')" onclick="openTask(0,'${k}')"><b>${d}</b>${ts.slice(0,3).map(t=>`<span class="ch" draggable="true" style="--c:${cc(t)}" ondragstart="drag(event,${t.id});event.stopPropagation()" onclick="event.stopPropagation();openTask(${t.id})">${t.due.slice(11)} ${esc(t.title)}</span>`).join('')}${ts.length>3?`<small>+${ts.length-3} lagi</small>`:''}</div>`}
