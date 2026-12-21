@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kerja-dan-v35';
+const CACHE_NAME = 'kerja-dan-v36';
 const ASSETS = ['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install', e => {
