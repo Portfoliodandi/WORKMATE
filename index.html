@@ -102,7 +102,7 @@ button:active{transform:scale(.96)}
 .hb-cam{position:absolute;z-index:3;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid var(--ed);backdrop-filter:blur(10px);display:grid;place-items:center;font-size:16px;cursor:pointer;color:#fff}
 .hb-quote{position:relative;z-index:2;font-size:11.5px;font-style:italic;color:var(--acc2);margin-top:8px;opacity:.9}
 
-/* ===== LOGIN (LAMP 3D + DECK PIN ANIMATION PERSIS INDEX.HTML) ===== */
+/* ===== LOGIN (LAMP 3D + DECK PIN ANIMATION) ===== */
 #app.locked{display:none!important}
 #login{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:#0b0d0d;overflow-y:auto;overflow-x:hidden;transition:opacity .5s ease,visibility .5s}
 #login.hide{opacity:0;visibility:hidden;pointer-events:none}
@@ -110,19 +110,19 @@ button:active{transform:scale(.96)}
 #login::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(0,0,0,.75));pointer-events:none;z-index:0}
 .login-wrap{position:relative;z-index:1;min-height:100svh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 20px;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;color:#f2fffb}
 .login-card{position:relative;width:min(100%,900px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:34px;overflow:hidden;background:linear-gradient(160deg,#0c3128,#061a15);box-shadow:0 0 0 1px rgba(107,255,214,.28),0 0 24px rgba(45,226,176,.22),0 0 70px rgba(45,226,176,.14),0 0 90px rgba(0,0,0,.6)}
-.login-left{position:relative;min-height:520px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 0l28 16.5v33L28 66.5 0 49.5v-33zM28 66.5V100M0 49.5v34M56 49.5v34' fill='none' stroke='white' stroke-opacity='.06'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(24,120,92,.4),rgba(8,60,46,.28))}
-.login-cone{position:absolute;left:50%;margin-left:-150px;top:112px;bottom:0;width:300px;clip-path:polygon(calc(50% - 68px) 0,calc(50% + 68px) 0,100% 100%,0 100%);background:linear-gradient(to bottom,rgba(120,255,220,.7),rgba(45,226,176,.35) 40%,rgba(45,226,176,.06) 90%);filter:blur(2px);transform-origin:50% -112px;transform:translateY(var(--dy,0px)) rotate(var(--sw,0deg));will-change:transform,opacity;opacity:var(--lit,0)}
-.login-glow{position:absolute;left:50%;margin-left:-100px;top:98px;width:200px;height:64px;background:radial-gradient(ellipse,rgba(170,255,232,.6),transparent 70%);transform-origin:50% -98px;transform:translateY(var(--dy,0px)) rotate(var(--sw,0deg));will-change:transform,opacity;opacity:var(--lit,0)}
-.login-man{position:absolute;left:0;right:0;margin:0 auto;bottom:5%;height:clamp(220px,58%,350px);width:auto;max-width:92%;object-fit:contain;opacity:0;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5));transition:filter .45s}
+.login-left{position:relative;min-height:520px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 0l28 16.5v33L28 66.5 0 49.5v-33zM28 66.5V100M0 49.5v34M56 49.5v34' fill='none' stroke='white' stroke-opacity='.06'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(24,120,92,.4),rgba(8,60,46,.28))}
+.login-cone{position:absolute;left:50%;margin-left:-150px;top:112px;bottom:0;width:300px;z-index:1;clip-path:polygon(calc(50% - 68px) 0,calc(50% + 68px) 0,100% 100%,0 100%);background:linear-gradient(to bottom,rgba(120,255,220,.7),rgba(45,226,176,.35) 40%,rgba(45,226,176,.06) 90%);filter:blur(2px);transform-origin:50% -112px;transform:translateY(var(--dy,0px)) rotate(var(--sw,0deg));will-change:transform,opacity;opacity:var(--lit,0);pointer-events:none}
+.login-glow{position:absolute;left:50%;margin-left:-100px;top:98px;width:200px;height:64px;z-index:1;background:radial-gradient(ellipse,rgba(170,255,232,.6),transparent 70%);transform-origin:50% -98px;transform:translateY(var(--dy,0px)) rotate(var(--sw,0deg));will-change:transform,opacity;opacity:var(--lit,0);pointer-events:none}
+.login-man{position:absolute;left:0;right:0;margin:0 auto;bottom:5%;height:clamp(220px,58%,350px);width:auto;max-width:92%;z-index:2;object-fit:contain;opacity:0;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5));transition:filter .45s}
 .login-left.off .login-man{filter:drop-shadow(0 12px 18px rgba(0,0,0,.5)) brightness(.4) saturate(.6)}
-#loginGl{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
-.login-panel{position:relative;margin:16px 16px 16px 0;padding:clamp(22px,4vw,34px) clamp(20px,4vw,34px) 22px;border-radius:18px;opacity:0;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:center}
+#loginGl{position:absolute;inset:0;width:100%;height:100%;z-index:3;display:block;touch-action:manipulation}
+.login-panel{position:relative;z-index:4;margin:16px 16px 16px 0;padding:clamp(26px,4vw,38px) clamp(20px,4vw,34px) 28px;border-radius:18px;opacity:0;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:center}
 .login-panel h1{font-size:clamp(28px,6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;color:#f2fffb}
 .login-panel h1 b{color:var(--mint)}
 .login-panel h1.good{color:#5dff9a}
-.login-sub{font-size:12.5px;color:#9fb8b1;margin:6px 0 18px}
-.login-pinlab{display:block;font-size:9.5px;font-weight:700;letter-spacing:.12em;margin:0 0 9px;color:#9fb8b1}
-.login-pinrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.login-sub{font-size:12.5px;color:#9fb8b1;margin:6px 0 20px}
+.login-pinlab{display:block;font-size:9.5px;font-weight:700;letter-spacing:.12em;margin:0 0 10px;color:#9fb8b1}
+.login-pinrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px}
 .login-pinrow .login-f{position:relative;margin:0}
 .login-pb{position:relative}
 .login-pb input.login-pin{width:100%;height:48px;padding:0;text-align:center;font:700 20px 'Plus Jakarta Sans',sans-serif;border-radius:9px;border:1px solid rgba(45,226,176,.55);background:rgba(3,18,14,.55);color:#f2fffb;outline:none;transition:box-shadow .25s,border-color .25s,color .2s}
@@ -134,7 +134,7 @@ button:active{transform:scale(.96)}
 .login-tr .tl{stroke:rgba(45,226,176,.7);stroke-width:1.4;stroke-dasharray:100 200;stroke-dashoffset:100}
 .login-tr .hd{stroke:#dcfff7;stroke-width:2.4;stroke-dasharray:14 200;stroke-dashoffset:14;filter:drop-shadow(0 0 5px #2de2b0)}
 .login-tr .b{transform:scaleY(-1);transform-box:fill-box;transform-origin:center}
-.login-ctr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.login-ctr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}
 .login-ctr .tl{stroke-width:2}.login-ctr .hd{stroke-width:3.5;filter:drop-shadow(0 0 7px #2de2b0) drop-shadow(0 0 14px #2de2b0)}
 .login-zap{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .login-zap rect{fill:none;stroke:#bafff0;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:28 72;opacity:0;filter:drop-shadow(0 0 6px #2de2b0)}
@@ -144,16 +144,10 @@ button:active{transform:scale(.96)}
 .login-pinrow.ok .login-pb:last-child::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font:800 22px 'Plus Jakarta Sans',sans-serif;color:#5dff9a;animation:loginPop .45s cubic-bezier(.2,1.8,.4,1) both}
 @keyframes loginPop{from{transform:scale(0)}to{transform:none}}
 .login-bit{position:absolute;width:4px;height:4px;margin:-2px;border-radius:50%;background:#8dffc0;box-shadow:0 0 8px #5dff9a;pointer-events:none}
-.login-btn{position:relative;width:100%;height:42px;margin-top:4px;border:0;border-radius:9px;font:700 12.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;color:var(--ink);cursor:pointer;background:linear-gradient(90deg,var(--mint),var(--mint2));box-shadow:0 0 22px rgba(45,226,176,.55);overflow:hidden;transition:transform .2s}
+.login-btn{position:relative;width:100%;height:44px;margin-top:2px;border:0;border-radius:10px;font:700 13px 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;color:var(--ink);cursor:pointer;background:linear-gradient(90deg,var(--mint),var(--mint2));box-shadow:0 0 22px rgba(45,226,176,.55);overflow:hidden;transition:transform .2s}
 .login-btn:hover{transform:translateY(-1px) scale(1.01)}
 .login-btn::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg)}
-.login-or{text-align:center;font-size:10px;color:#9fb8b1;margin:9px 0}
-.login-soc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.login-soc button{height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#f2fffb;font:600 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .2s}
-.login-soc button:hover{background:rgba(255,255,255,.12)}
-.login-su{text-align:center;font-size:11px;color:#9fb8b1;margin-top:12px}.login-su a{color:var(--mint2);cursor:pointer}
-.login-forgot{text-align:right;font-size:10.5px;color:#9fb8b1;margin:-2px 0 12px}.login-forgot a{color:var(--mint2);cursor:pointer}
-.login-err{color:#ff7a85;font-size:12px;font-weight:600;margin-top:8px;text-align:center;min-height:16px}
+.login-err{color:#ff7a85;font-size:12px;font-weight:600;margin-top:10px;text-align:center;min-height:16px}
 .login-rim{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 1px rgba(160,255,228,.3),inset 0 0 34px rgba(45,226,176,.2)}
 .login-spk{position:absolute;width:3px;height:3px;border-radius:50%;background:#9dffe6;box-shadow:0 0 6px #2de2b0;opacity:0;pointer-events:none}
 #loginReplay{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#9fb8b1;font:500 12px 'Plus Jakarta Sans',sans-serif;padding:8px 16px;border-radius:99px;cursor:pointer}
@@ -162,7 +156,7 @@ button:active{transform:scale(.96)}
 .login-pinrow.err input.login-pin{border-color:#ff7a85;box-shadow:0 0 12px rgba(255,90,110,.4)}
 @keyframes loginShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 
-/* Timeline Animasi Masuk Persis Index.html */
+/* Timeline Animasi Masuk */
 .login-card.play{animation:loginIgnite 1s 1.3s both}
 .login-card.play .login-ctr .tl{animation:loginTrl 1.5s .1s cubic-bezier(.5,0,.3,1) both}
 .login-card.play .login-ctr .hd{animation:loginTrh 1.5s .1s cubic-bezier(.5,0,.3,1) both}
@@ -172,9 +166,9 @@ button:active{transform:scale(.96)}
 .login-card.play .login-man.hop{animation:loginManIn .9s 3.6s cubic-bezier(.2,1.4,.4,1) both,loginBob 3.2s 4.5s ease-in-out infinite,loginHop .7s ease}
 .login-card.play .login-panel{animation:loginSlide .9s 4.7s cubic-bezier(.2,.9,.3,1) both}
 .login-card.play .login-rise{animation:loginRise .6s var(--d) both}
-.login-card.play .login-btn{animation:loginGrow .9s 7.3s cubic-bezier(.2,.9,.3,1) both}
-.login-card.play .login-btn::after{animation:loginSweep 1.2s 8.1s both}
-.login-card.play .login-rim{animation:loginFade 1.2s 7.6s both}
+.login-card.play .login-btn{animation:loginGrow .9s 7.1s cubic-bezier(.2,.9,.3,1) both}
+.login-card.play .login-btn::after{animation:loginSweep 1.2s 7.9s both}
+.login-card.play .login-rim{animation:loginFade 1.2s 7.4s both}
 .login-card.play .login-spk{animation:loginSpk 1.1s var(--sd) both}
 .login-card.play .login-fld .login-tr{animation:loginTrf .3s calc(var(--d) + 1.05s) both}
 .login-card.play .login-fld .tl{animation:loginTrl .75s calc(var(--d) + .05s) cubic-bezier(.5,0,.3,1) both}
@@ -197,10 +191,92 @@ button:active{transform:scale(.96)}
 @keyframes loginInp{0%{opacity:0}30%{opacity:1}45%{opacity:.2}65%{opacity:1}100%{opacity:1}}
 @keyframes loginCb{50%{opacity:0}}
 @keyframes loginCvis{from{visibility:hidden}to{visibility:visible}}
+
+/* ===== RESPONSIVE LOGIN MOBILE ===== */
 @media (max-width:720px){
-  .login-card{grid-template-columns:1fr;border-radius:28px}
-  .login-left{min-height:390px}.login-panel{margin:0 12px 12px;border-radius:16px}
-  @keyframes loginSlide{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  #login{
+    align-items: center !important;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  }
+  .login-wrap{
+    min-height: 100dvh;
+    padding: 16px 14px;
+    gap: 14px;
+    justify-content: center;
+  }
+  .login-card{
+    grid-template-columns: 1fr;
+    border-radius: 28px;
+    width: 100%;
+  }
+  .login-left{
+    min-height: 300px !important;
+    height: 300px !important;
+    max-height: 310px;
+  }
+  .login-cone{
+    top: 96px;
+    width: 210px;
+    margin-left: -105px;
+    clip-path: polygon(calc(50% - 48px) 0, calc(50% + 48px) 0, 100% 100%, 0 100%);
+    transform-origin: 50% -96px;
+  }
+  .login-glow{
+    top: 84px;
+    width: 140px;
+    margin-left: -70px;
+    transform-origin: 50% -84px;
+  }
+  .login-glow{
+    top: 72px;
+    width: 160px;
+    margin-left: -80px;
+    transform-origin: 50% -72px;
+  }
+  .login-man{
+    height: 175px !important;
+    bottom: 16px !important;
+  }
+  .login-panel{
+    margin: -10px 12px 12px !important;
+    padding: 24px 18px 20px !important;
+    border-radius: 18px;
+  }
+  .login-panel h1{
+    font-size: 27px !important;
+  }
+  .login-sub{
+    font-size: 12.5px;
+    margin: 5px 0 18px;
+  }
+  .login-pinrow{
+    gap: 6px !important;
+    margin-bottom: 16px;
+  }
+  .login-pb input.login-pin{
+    height: 46px !important;
+    font-size: 19px !important;
+    border-radius: 9px;
+  }
+  .login-btn{
+    height: 44px;
+    font-size: 13px;
+  }
+  #loginReplay{
+    padding: 8px 18px;
+    font-size: 12px;
+  }
+  @keyframes loginSlide{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:none}
+  }
+}
+
+@media (max-width:360px){
+  .login-left{ min-height: 265px !important; height: 265px !important; }
+  .login-man{ height: 155px !important; }
+  .login-pinrow{ gap: 4px !important; }
+  .login-pb input.login-pin{ height: 42px !important; font-size: 17px !important; }
 }
 
 body::before,body::after,#app::before{content:"";position:fixed;border-radius:50%;filter:blur(90px);z-index:-1;pointer-events:none}
@@ -612,14 +688,7 @@ html[data-mode=light] .ai-bar{background:rgba(255,255,255,.92);box-shadow:0 10px
           <div class="login-fld login-pb" style="--d:6.52s"><div class="login-f"><svg class="login-tr" viewBox="0 0 54 48"><rect class="tl" x=".5" y=".5" width="53" height="47" rx="9" pathLength="100"/><rect class="hd" x=".5" y=".5" width="53" height="47" rx="9" pathLength="100"/><rect class="tl b" x=".5" y=".5" width="53" height="47" rx="9" pathLength="100"/><rect class="hd b" x=".5" y=".5" width="53" height="47" rx="9" pathLength="100"/></svg><input class="login-pin" type="password" inputmode="numeric" maxlength="1" placeholder=" " autocomplete="off" aria-label="PIN digit 5"><i class="login-caret"></i></div></div>
           <div class="login-fld login-pb" style="--d:6.60s"><div class="login-f"><svg class="login-tr" viewBox="0 0 54 48"><rect class="tl" x=".5" y=".5" width="53" height="47" rx="9" pathLength="100"/><rect class="hd" x=".5" y=".5" width="53" height="47" rx="9" pathLength="100"/><rect class="tl b" x=".5" y=".5" width="53" height="47" rx="9" pathLength="100"/><rect class="hd b" x=".5" y=".5" width="53" height="47" rx="9" pathLength="100"/></svg><input class="login-pin" type="password" inputmode="numeric" maxlength="1" placeholder=" " autocomplete="off" aria-label="PIN digit 6"><i class="login-caret"></i></div></div>
         </div>
-        <p class="login-forgot login-rise" style="--d:7.2s"><a onclick="forgotPin()">Lupa PIN?</a></p>
         <button class="login-btn" id="loginGo" type="submit">SIGN IN →</button>
-        <div class="login-or login-rise" style="--d:8.2s">or</div>
-        <div class="login-soc login-rise" style="--d:8.4s">
-          <button type="button" onclick="fpLogin()">🔒 Fingerprint</button>
-          <button type="button" onclick="createPin()">Buat PIN</button>
-        </div>
-        <p class="login-su login-rise" style="--d:8.7s">Belum punya PIN? <a onclick="createPin()">Daftar</a></p>
         <div class="login-err" id="loginErr"></div>
       </form>
       <div class="login-rim"></div>
@@ -681,6 +750,8 @@ html[data-mode=light] .ai-bar{background:rgba(255,255,255,.92);box-shadow:0 10px
 </div>
 <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end"><button class="g" onclick="dlg.close()">Batal</button><button class="b" onclick="saveTask()">Simpan ✓</button></div></dialog>
 <script>
+const FIXED_PIN = '010400'; // <-- Ganti 6 digit PIN pakem lu di sini
+
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),now=()=>new Date();
 const setText=(sel,v)=>{const el=typeof sel==='string'?$(sel):sel;if(el)el.textContent=v;return el};
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`,ymd=d=>iso(d).slice(0,10);
@@ -728,15 +799,6 @@ const DEBUG=location.search.includes('debug=1');
 function logDebug(...a){if(DEBUG){console.log('[Kerja,Dan]',...a);const d=$('#dbg');if(d){d.classList.add('show');d.textContent=a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ')}}}
 function debouncedSearch(){clearTimeout(searchTimer);searchTimer=setTimeout(()=>{if(S.view!=='tasks')go('tasks');else render()},220)}
 
-async function hashStr(str){
-  if(window.crypto&&crypto.subtle){
-    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(str)));
-    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-  }
-  let h=0;for(let i=0;i<str.length;i++){h=((h<<5)-h)+str.charCodeAt(i);h|=0}
-  return 'h_'+h;
-}
-
 window.addEventListener('error',e=>{toast('⚠️ '+(e.message||'unknown')+' @ line '+(e.lineno||'?'));logDebug('ERR',e.message,e.filename,e.lineno,e.colno)});
 window.addEventListener('unhandledrejection',e=>{logDebug('REJ',e.reason)});
 
@@ -755,12 +817,12 @@ window.addEventListener('appinstalled',()=>{const b=$('#installBtn');if(b)b.clas
 function doInstall(){if(!deferredPrompt){toast('Gunakan menu browser → Add to Home Screen');return}deferredPrompt.prompt();deferredPrompt.userChoice.then(c=>{if(c.outcome==='accepted')toast('Installing…');deferredPrompt=null;const b=$('#installBtn');if(b)b.classList.remove('show')})}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const nw=reg.installing;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){toast('✨ Versi baru tersedia',['Reload',`location.reload()`])}})})}).catch(()=>{})})}
 
-/* ===== LOGIN UI, TIMELINE, DECK PIN ANIMATION & 3D LAMP (INDEX.HTML + VIDEO_1) ===== */
+/* ===== LOGIN UI, TIMELINE, DECK PIN ANIMATION & 3D LAMP ===== */
 const LoginUI = (function(){
   const card=$('#loginCard'),left=$('#loginLeft'),form=$('#loginForm'),goBtn=$('#loginGo'),man=$('#loginMan'),ctr=$('#loginCtr');
   const head=form.querySelector('h1'),sub=form.querySelector('.login-sub');
   const boxes=[...form.querySelectorAll('.login-pb')],pins=[...form.querySelectorAll('.login-pin')],row=$('#loginPin');
-  let defaultHeadHTML=head.innerHTML, defaultSubText=sub.textContent;
+  const defaultHeadHTML=head.innerHTML, defaultSubText=sub.textContent;
   let busy=false,run=0,anims=[];
   const spd=matchMedia('(prefers-reduced-motion:reduce)').matches?.05:1;
   const wait=ms=>new Promise(r=>setTimeout(r,ms*spd));
@@ -783,13 +845,12 @@ const LoginUI = (function(){
   }
   new ResizeObserver(cardFit).observe(card);
 
-  // Sparks di atas tombol SIGN IN
   const sparks=[];
   for(let i=0;i<16;i++){
     const d=document.createElement('i');
     d.className='login-spk';
     d.style.setProperty('--dx',(Math.random()*30-15)+'px');
-    d.style.setProperty('--sd',(7.4+Math.random()*1.2)+'s');
+    d.style.setProperty('--sd',(7.2+Math.random()*1.2)+'s');
     form.appendChild(d);
     sparks.push(d);
   }
@@ -801,7 +862,6 @@ const LoginUI = (function(){
   }
   new ResizeObserver(()=>{trFit();place()}).observe(form);
 
-  // SVG Zap Border pada tiap kotak PIN
   boxes.forEach(b=>b.insertAdjacentHTML('beforeend','<svg class="login-zap" aria-hidden="true"><rect x="1" y="1" rx="9" pathLength="100"/></svg>'));
   function zap(i,loops=1){
     const b=boxes[i],r=b.querySelector('.login-zap rect');
@@ -819,7 +879,6 @@ const LoginUI = (function(){
     sub.textContent=d;
   }
 
-  // Caret | tunggal hanya pada kotak aktif
   function updateCaret(){
     let idx=pins.findIndex(p=>!p.value);
     if(idx===-1) idx=pins.length-1;
@@ -861,11 +920,6 @@ const LoginUI = (function(){
 
   async function verify(){
     if(busy||pinVal().length<pins.length)return;
-    const acc=getPinAccount();
-    if(!acc){
-      showLoginError('Belum ada PIN. Klik "Buat PIN" dulu.');
-      return;
-    }
     showLoginError('');
     busy=true;
     const me=++run,live=()=>me===run;
@@ -876,26 +930,23 @@ const LoginUI = (function(){
     const mid=row.clientWidth/2;
     const off=boxes.map(b=>mid-(b.offsetLeft-row.offsetLeft+b.offsetWidth/2));
 
-    // 1. Mekar seperti kartu (Deck Fan)
     row.classList.add('deck');
     const fan=boxes.map((b,i)=>{const k=i-2.5;return 'translate('+off[i]*.22+'px,'+(k*k*2.4-8)+'px) rotate('+k*8+'deg)'});
     boxes.forEach((b,i)=>anim(b,[{transform:'none'},{transform:fan[i]}],{duration:450,delay:i*35,easing:'cubic-bezier(.2,1.5,.4,1)'}));
     await wait(1000);if(!live())return;
 
-    // 2. Menumpuk jadi satu kartu di tengah (Stack)
     row.classList.add('stack');
     boxes.forEach((b,i)=>anim(b,[{transform:fan[i]},{transform:'translate('+off[i]+'px,'+(i-5)+'px) scale(1.12)'}],{duration:420,delay:i*45,easing:'cubic-bezier(.6,0,.3,1)'}));
     await wait(700);if(!live())return;
     boxes.slice(0,-1).forEach(b=>anim(b,[{opacity:1},{opacity:0}],{duration:200}));
 
-    // 3. Sedang dicek + verifikasi hash PIN asli
     sayHdr('Checking your PIN','One moment, we’re confirming it.');
     goBtn.textContent='SIGNING IN…';
-    const [hash]=await Promise.all([hashStr(pinVal()), zap(5,2) && wait(1400)]);
+    const isOk = pinVal() === FIXED_PIN;
+    await Promise.all([zap(5,2), wait(1400)]);
     if(!live())return;
 
-    if(hash===acc.pin){
-      // 4. Berhasil (Verified ✓ + Partikel Hijau + Lompat)
+    if(isOk){
       row.classList.add('ok');
       sayHdr('Verified','Setting up your session…');
       head.classList.add('good');
@@ -915,7 +966,6 @@ const LoginUI = (function(){
       resetState();
       unlockApp(S.name||'Pengguna');
     }else{
-      // PIN Salah -> kembalikan kartu & shake error
       resetState();
       pins.forEach(p=>p.value='');
       updateCaret();
@@ -952,18 +1002,6 @@ const LoginUI = (function(){
     card.classList.add('play');
   }
 
-  function setPromptMode(hasPin){
-    if(!hasPin){
-      defaultHeadHTML='Buat <b>PIN.</b>';
-      defaultSubText='Klik "Buat PIN" untuk membuat 6 digit PIN';
-    }else{
-      defaultHeadHTML='Welcome <b>Back.</b>';
-      defaultSubText='Pull the cord to illuminate your path';
-    }
-    head.innerHTML=defaultHeadHTML;
-    sub.textContent=defaultSubText;
-  }
-
   form.addEventListener('submit',e=>{
     e.preventDefault();
     if(busy)return;
@@ -979,10 +1017,10 @@ const LoginUI = (function(){
   man.addEventListener('animationend',e=>{if(e.animationName==='loginHop')man.classList.remove('hop')});
   $('#loginReplay').onclick=replay;
 
-  return { replay, resetState, setPromptMode, updateCaret, verify };
+  return { replay, resetState, updateCaret, verify };
 })();
 
-// 3D Hanging Lamp (Three.js - Persis Index.html)
+// 3D Hanging Lamp (Three.js - Responsive Desktop & Mobile)
 (function(){
   if(!window.THREE)return;
   const cvs=$('#loginGl'),left=$('#loginLeft');
@@ -991,7 +1029,16 @@ const LoginUI = (function(){
   try{R=new THREE.WebGLRenderer({canvas:cvs,alpha:true,antialias:true})}catch(e){return}
   R.outputEncoding=THREE.sRGBEncoding;R.setClearColor(0,0);
   let W=310,H=520;const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,W/H,10,3000),TH=Math.tan(14*Math.PI/180);
-  function fit(){W=left.clientWidth||W;H=left.clientHeight||H;R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(W,H,false);cam.aspect=W/H;cam.position.set(0,0,H/2/TH);cam.updateProjectionMatrix()}
+  function fit(){
+    const nw=left.clientWidth,nh=left.clientHeight;
+    if(!nw||!nh)return;
+    W=nw;H=nh;
+    R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+    R.setSize(W,H,false);
+    cam.aspect=W/H;
+    cam.position.set(0,0,H/2/TH);
+    cam.updateProjectionMatrix();
+  }
   new ResizeObserver(fit).observe(left);fit();
   sc.add(new THREE.AmbientLight(0x2a7a64,.9));
   const key=new THREE.DirectionalLight(0xffffff,.8);key.position.set(-200,200,400);sc.add(key);
@@ -1011,7 +1058,7 @@ const LoginUI = (function(){
   const bglow=spr(120,70,0xbafff0,.9);bglow.position.set(0,-116,8);lamp.add(bglow);
   const bl=new THREE.PointLight(0x7dffd6,1.3,900,1);bl.position.set(0,-116,30);lamp.add(bl);
   let t0=performance.now()-(matchMedia('(prefers-reduced-motion:reduce)').matches?12000:0),on=true,L=0,pullT=-9,lt=2.4,ld=1.4;
-  window.glReset=()=>{t0=performance.now();on=true;L=0;lt=2.4;ld=1.4};
+  window.glReset=()=>{t0=performance.now();on=true;L=0;lt=2.4;ld=1.4;fit()};
   const eo=k=>{const c=1.70158;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
   const FT=[0,.12,.2,.34,.46,.7,1],FV=[0,.7,.1,.9,.25,1,1];
   function flick(x){if(x<=0)return 0;if(x>=1)return 1;for(let i=1;i<FT.length;i++)if(x<=FT[i]){const a=(x-FT[i-1])/(FT[i]-FT[i-1]);return FV[i-1]+(FV[i]-FV[i-1])*a}return 1}
@@ -1021,12 +1068,17 @@ const LoginUI = (function(){
   cvs.addEventListener('pointerdown',e=>{if(hit(e)){on=!on;left.classList.toggle('off',!on);pullT=(performance.now()-t0)/1000;if(on){lt=pullT;ld=.5}vib(10)}});
   function loop(now){
     if(!$('#login').classList.contains('hide')){
+      if(left.clientWidth && (left.clientWidth!==W || left.clientHeight!==H)) fit();
       const t=(now-t0)/1000,tl=t-1.3;
-      pivot.position.y=tl<0?H/2+200:H/2+(1-eo(Math.min(1,tl/1.1)))*190;
+      const isMobile=window.innerWidth<=720;
+      const scLamp=isMobile?0.72:1;
+      lamp.scale.set(scLamp,scLamp,scLamp);
+      const topAnchor = isMobile ? (H / 2) - 16 : (H / 2);
+      pivot.position.y=tl<0?topAnchor+200:topAnchor+(1-eo(Math.min(1,tl/1.1)))*190;
       lamp.rotation.z=tl>0?Math.sin(tl*1.3)*.05*Math.min(1,tl/1.5):0;
       const pk=t-pullT;lamp.position.y=pk>=0&&pk<.5?-Math.sin(pk/.5*Math.PI)*8:0;
       const dt=Math.min(.1,(now-(window.__ln||now))/1000);window.__ln=now;L+=((on?1:0)-L)*(1-Math.exp(-dt*9));const f=flick((t-lt)/ld)*L;
-      left.style.setProperty('--lit',f.toFixed(3));left.style.setProperty('--dy',((H/2-pivot.position.y)-lamp.position.y).toFixed(2)+'px');left.style.setProperty('--sw',(-lamp.rotation.z*180/Math.PI).toFixed(3)+'deg');
+      left.style.setProperty('--lit',f.toFixed(3));left.style.setProperty('--dy',((topAnchor-pivot.position.y)-lamp.position.y).toFixed(2)+'px');left.style.setProperty('--sw',(-lamp.rotation.z*180/Math.PI).toFixed(3)+'deg');
       bl.intensity=1.3*f;bglow.material.opacity=.9*f;bulbM.color.setRGB(.1+.9*f,.16+.84*f,.15+.8*f);disc.material.color.setRGB(.05+.19*f,.2+.74*f,.15+.58*f);
       R.render(sc,cam);
     }
@@ -1035,8 +1087,6 @@ const LoginUI = (function(){
   requestAnimationFrame(loop);
 })();
 
-function getPinAccount(){try{return JSON.parse(localStorage.getItem('workmate_pin')||'null')}catch(e){return null}}
-async function savePinAccount(pin){try{localStorage.setItem('workmate_pin',JSON.stringify({pin:await hashStr(pin),created:Date.now()}))}catch(e){}}
 function getAccount(){try{return JSON.parse(localStorage.getItem(ACC_KEY)||'null')}catch(e){return null}}
 function saveAccount(a){try{localStorage.setItem(ACC_KEY,JSON.stringify(a))}catch(e){}}
 function showLoginError(msg){setText('#loginErr',msg||'')}
@@ -1045,8 +1095,6 @@ function lockApp(){
   S.logged=false;save();
   const app=$('#app');if(app)app.classList.add('locked');
   const login=$('#login');if(login){login.classList.remove('hide');login.style.display='flex'}
-  const acc=getPinAccount();
-  LoginUI.setPromptMode(!!acc);
   LoginUI.replay();
 }
 function unlockApp(name){
@@ -1061,34 +1109,6 @@ function unlockApp(name){
   render();
   checkBackupReminder();
   (async()=>{try{if('storage' in navigator&&'persist' in navigator.storage){storagePersisted=await navigator.storage.persist()}}catch(e){}})();
-}
-
-async function createPin(){
-  const acc=getPinAccount();
-  if(acc){toast('PIN udah ada. Pakai login biasa.');return}
-  const pin=prompt('Buat PIN 6 digit angka:');
-  if(!pin||!/^\d{6}$/.test(pin)){toast('PIN harus 6 digit angka');return}
-  await savePinAccount(pin);
-  toast('✅ PIN dibuat. Silakan masukkan PIN.');
-  showLoginError('');
-  LoginUI.setPromptMode(true);
-  LoginUI.updateCaret();
-  const first=$('#loginPin .login-pin');if(first)first.focus();
-}
-function fpLogin(){
-  const acc=getPinAccount();
-  if(!acc){showLoginError('Belum ada PIN. Klik "Buat PIN" dulu.');vib(30);return}
-  toast('🔒 Verifikasi sidik jari…');
-  setTimeout(()=>unlockApp(S.name||'Pengguna'),600);
-}
-function forgotPin(){
-  const acc=getPinAccount();
-  if(!acc){toast('Belum ada PIN');return}
-  if(confirm('Reset PIN? Data task tetap aman.')){
-    localStorage.removeItem('workmate_pin');
-    toast('PIN direset. Silakan buat PIN baru.');
-    lockApp();
-  }
 }
 
 function load(){
@@ -2045,7 +2065,7 @@ function handleHash(){
 load();
 render();
 lucideRefresh();
-if(S.logged && getPinAccount()){
+if(S.logged){
   unlockApp(S.name);
 }else{
   lockApp();
